@@ -3,543 +3,606 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#F3F4F1" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111317" media="(prefers-color-scheme: dark)">
 <title>일본쇼핑리스트</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css">
 <style>
+/* ── 색 ───────────────────────────────────────────────
+   종이(바탕) · 먹(글자) · 남색(담기) · 노랑(한국보다 싼 물건) */
+:root {
+  --paper: #F3F4F1;
+  --paper-2: #E8EAE5;
+  --card: #FFFFFF;
+  --seg-on: #FFFFFF;
+  --ink: #17191E;
+  --ink-2: #565B65;
+  --ink-3: #8C919A;
+  --line: #E2E4DF;
+  --line-2: #CBCFC9;
+  --ai: #233F78;
+  --ai-fill: #233F78;
+  --on-ai: #FFFFFF;
+  --ai-soft: #E5EAF4;
+  --ai-ring: rgba(35, 63, 120, 0.32);
+  --pick-bg: #F2F5FA;
+  --pop: #FFE45A;
+  --on-pop: #17191E;
+  --warn-bg: #EFEBE2;
+  --warn-ink: #5F4E2E;
+  --danger: #B0301D;
+  --bar: #17191E;
+  --on-bar: #FFFFFF;
+  --on-bar-2: #B7BCC5;
+  --bar-btn: #FFFFFF;
+  --on-bar-btn: #17191E;
+  --shadow-bar: 0 10px 28px rgba(23, 25, 30, 0.20), 0 2px 6px rgba(23, 25, 30, 0.12);
+  --shadow-sheet: 0 -10px 36px rgba(23, 25, 30, 0.18);
+  --shadow-seg: 0 1px 3px rgba(23, 25, 30, 0.14);
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
   :root {
-    --bg: #f8f6f2;
-    --surface: #ffffff;
-    --surface-sub: #f1ede6;
-    --text: #1c1917;
-    --muted: #78716c;
-    --border: #e5dfd5;
-    --accent: #0f766e;
-    --accent-soft: #ccfbf1;
-    --warm: #d97706;
-    --warm-soft: #fef3c7;
-    --rose: #e11d48;
-    --shadow: 0 2px 10px rgba(28,25,23,0.05);
+    --paper: #111317;
+    --paper-2: #1F2227;
+    --card: #1A1D22;
+    --seg-on: #30343C;
+    --ink: #ECEEF1;
+    --ink-2: #A5ABB5;
+    --ink-3: #6F7580;
+    --line: #2A2E35;
+    --line-2: #3B4049;
+    --ai: #A3B8EC;
+    --ai-fill: #3D5BA3;
+    --on-ai: #FFFFFF;
+    --ai-soft: #222E48;
+    --ai-ring: rgba(163, 184, 236, 0.40);
+    --pick-bg: #1C2230;
+    --pop: #EBCD4C;
+    --on-pop: #17191E;
+    --warn-bg: #2B2822;
+    --warn-ink: #D3C3A2;
+    --danger: #F2907E;
+    --bar: #ECEEF1;
+    --on-bar: #17191E;
+    --on-bar-2: #4C525D;
+    --bar-btn: #17191E;
+    --on-bar-btn: #ECEEF1;
+    --shadow-bar: 0 10px 28px rgba(0, 0, 0, 0.55);
+    --shadow-sheet: 0 -10px 36px rgba(0, 0, 0, 0.55);
+    --shadow-seg: 0 1px 2px rgba(0, 0, 0, 0.5);
   }
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --bg: #141311;
-      --surface: #1f1d1a;
-      --surface-sub: #292622;
-      --text: #f5f5f4;
-      --muted: #a8a29e;
-      --border: #332f2a;
-      --accent: #2dd4bf;
-      --accent-soft: #134e4a;
-      --warm: #fbbf24;
-      --warm-soft: #451a03;
-      --rose: #fb7185;
-      --shadow: 0 2px 12px rgba(0,0,0,0.35);
-    }
-  }
-  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-  html, body {
-    margin: 0; padding: 0;
-    background: var(--bg); color: var(--text);
-    font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
-    line-height: 1.45;
-  }
-  .wrap {
-    max-width: 920px;
-    margin: 0 auto;
-    padding: 18px 16px calc(92px + env(safe-area-inset-bottom));
-  }
-  header {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-end;
-    gap: 10px;
-    margin-bottom: 14px;
-    flex-wrap: wrap;
-  }
-  header h1 { margin: 0; font-size: 22px; font-weight: 800; letter-spacing: -0.02em; }
-  header p { margin: 4px 0 0; font-size: 13px; color: var(--muted); }
-  .add-btn {
-    border: none;
-    background: var(--accent);
-    color: #fff;
-    border-radius: 12px;
-    padding: 9px 14px;
-    font-size: 13px;
-    font-weight: 700;
-    cursor: pointer;
-  }
+}
 
-  .stats {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 8px;
-    margin-bottom: 12px;
-  }
-  .stat {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 14px;
-    padding: 10px 8px;
-    text-align: center;
-    box-shadow: var(--shadow);
-  }
-  .stat .num {
-    display: block;
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 17px;
-    font-weight: 800;
-  }
-  .stat .sub { font-size: 11px; color: var(--muted); display: block; margin-top: 2px; }
-  .stat .lbl { font-size: 11px; color: var(--muted); }
+/* ── 바탕 ─────────────────────────────────────────── */
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+html.lock { overflow: hidden; }
+html, body { margin: 0; padding: 0; background: var(--paper); color: var(--ink); }
+body {
+  font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", "Noto Sans CJK KR", sans-serif;
+  font-size: 14.5px;
+  line-height: 1.5;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  caret-color: var(--ai);
+}
+::selection { background: var(--ai-soft); color: var(--ink); }
+button, input, select { font: inherit; color: inherit; }
+button { cursor: pointer; }
+button:disabled { cursor: default; }
+:focus { outline: none; }
+:focus-visible { outline: 2.5px solid var(--ai); outline-offset: 2px; border-radius: 8px; }
+a { color: inherit; }
+[hidden] { display: none !important; }
+.num { font-variant-numeric: tabular-nums; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
+.ico { width: 20px; height: 20px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 
-  .buy-sum {
-    margin: 0 0 12px; padding: 11px 14px; border-radius: 14px;
-    background: var(--accent-soft); border: 1px solid var(--accent); box-shadow: var(--shadow);
-  }
-  .buy-sum .bs-main { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; flex-wrap: wrap; }
-  .buy-sum .bs-lbl { font-size: 12px; font-weight: 800; color: var(--accent); }
-  .buy-sum .bs-val { font-family: 'JetBrains Mono', monospace; font-size: 15.5px; font-weight: 800; }
-  .buy-sum .bs-val #buy-krw { font-family: 'Pretendard', sans-serif; font-size: 12px; font-weight: 600; color: var(--muted); }
-  .buy-sum .bs-note { margin-top: 4px; font-size: 11.5px; color: var(--muted); word-break: keep-all; }
+.app { max-width: 1040px; margin: 0 auto; padding-bottom: calc(104px + env(safe-area-inset-bottom)); }
+.view-narrow { max-width: 760px; }
 
-  .route {
-    margin: 0 0 12px; padding: 12px 14px; border-radius: 16px;
-    background: var(--surface); border: 1px solid var(--border); box-shadow: var(--shadow);
-  }
-  .route-head { font-size: 13px; font-weight: 800; margin-bottom: 6px; }
-  .route-steps { list-style: none; margin: 0; padding: 0; }
-  .route-steps li { display: flex; gap: 9px; padding: 7px 0; border-top: 1px dashed var(--border); font-size: 12.5px; }
-  .route-steps li:first-child { border-top: 0; }
-  .route-steps .rt-time { flex: 0 0 88px; font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 700; color: var(--warm); line-height: 1.5; }
-  .route-steps .rt-place { flex: 1; min-width: 0; }
-  .route-tip { margin: 8px 0 0; font-size: 11.5px; color: var(--muted); word-break: keep-all; line-height: 1.55; }
+/* ── 머리 ─────────────────────────────────────────── */
+.top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; padding: 18px 16px 12px; }
+.top h1 { margin: 0; font-size: 21px; line-height: 1.25; font-weight: 800; letter-spacing: -0.025em; }
+.trip { margin: 3px 0 0; font-size: 13px; color: var(--ink-2); }
+.btn-add {
+  display: inline-flex; align-items: center; gap: 3px; flex: none;
+  height: 40px; padding: 0 14px 0 10px; border: 0; border-radius: 999px;
+  background: var(--ai-soft); color: var(--ai); font-size: 14px; font-weight: 700;
+}
+.btn-add .ico { width: 18px; height: 18px; stroke-width: 2.4; }
 
-  .filter-label {
-    font-size: 11.5px;
-    font-weight: 700;
-    color: var(--muted);
-    margin: 10px 0 6px;
-  }
-  .tabs {
-    display: flex;
-    gap: 7px;
-    overflow-x: auto;
-    padding-bottom: 4px;
-    scrollbar-width: none;
-  }
-  .tabs::-webkit-scrollbar { display: none; }
-  .tab {
-    flex: 0 0 auto;
-    border: 1px solid var(--border);
-    background: var(--surface);
-    color: var(--muted);
-    border-radius: 999px;
-    padding: 6px 12px;
-    font-size: 12.5px;
-    font-weight: 600;
-    cursor: pointer;
-  }
-  .tab.active {
-    background: var(--text);
-    color: var(--bg);
-    border-color: var(--text);
-  }
+.modes {
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2px;
+  max-width: 560px; margin: 0 16px; padding: 3px; border-radius: 13px; background: var(--paper-2);
+}
+.modes button {
+  display: flex; align-items: center; justify-content: center; gap: 5px;
+  height: 38px; padding: 0 4px; border: 0; border-radius: 10px;
+  background: transparent; color: var(--ink-2); font-size: 13.5px; font-weight: 650; white-space: nowrap;
+}
+.modes button[aria-selected="true"] { background: var(--seg-on); color: var(--ink); box-shadow: var(--shadow-seg); }
+.modes .count {
+  min-width: 19px; height: 19px; padding: 0 5px; border-radius: 999px;
+  background: var(--ai-fill); color: var(--on-ai); font-size: 11.5px; font-weight: 800; line-height: 19px; text-align: center;
+}
+.modes .count:empty { display: none; }
 
-  .grid {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 12px;
-    margin-top: 14px;
-  }
-  @media (min-width: 720px) {
-    .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  }
+/* ── 검색·필터 ─────────────────────────────────────── */
+.searchbar {
+  position: sticky; top: 0; z-index: 20;
+  display: flex; gap: 8px; padding: 12px 16px 10px; background: var(--paper);
+  transition: box-shadow 0.2s;
+}
+.searchbar.stuck { box-shadow: 0 1px 0 var(--line), 0 6px 14px -10px rgba(23, 25, 30, 0.25); }
+.searchbar > * { min-width: 0; }
+.search {
+  flex: 1; display: flex; align-items: center; gap: 8px; max-width: 640px;
+  height: 46px; padding: 0 4px 0 12px; border: 1px solid var(--line-2); border-radius: 12px; background: var(--card);
+}
+.search:focus-within { border-color: var(--ai); box-shadow: 0 0 0 3px var(--ai-ring); }
+.search > .ico { color: var(--ink-2); width: 19px; height: 19px; }
+.search input {
+  flex: 1; min-width: 0; height: 100%; padding: 0; border: 0; outline: 0; background: transparent;
+  font-size: 16px; -webkit-appearance: none; appearance: none;
+}
+.search input::placeholder { color: var(--ink-2); opacity: 1; }
+.search input::-webkit-search-cancel-button { display: none; }
+.icon-btn {
+  display: grid; place-items: center; flex: none; width: 40px; height: 40px; padding: 0;
+  border: 0; border-radius: 10px; background: transparent; color: var(--ink-2);
+}
+.btn-filter {
+  display: inline-flex; align-items: center; gap: 6px; flex: none;
+  height: 46px; padding: 0 14px 0 12px; border: 1px solid var(--line-2); border-radius: 12px;
+  background: var(--card); font-size: 14px; font-weight: 650;
+}
+.btn-filter .ico { width: 19px; height: 19px; }
+.btn-filter.on { border-color: var(--ai); color: var(--ai); }
+.badge {
+  min-width: 19px; height: 19px; padding: 0 5px; border-radius: 999px;
+  background: var(--ai-fill); color: var(--on-ai); font-size: 11.5px; font-weight: 800; line-height: 19px; text-align: center;
+}
 
-  .card {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 16px;
-    padding: 14px;
-    box-shadow: var(--shadow);
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    transition: opacity 0.15s ease;
-  }
-  .card.is-bought { opacity: 0.55; }
-  .card-body {
-    display: flex;
-    gap: 12px;
-    align-items: flex-start;
-  }
-  .item-photo {
-    width: 82px;
-    height: 82px;
-    border-radius: 12px;
-    background: var(--surface-sub);
-    border: 1px solid var(--border);
-    overflow: hidden;
-    flex-shrink: 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 28px;
-    cursor: pointer;
-  }
-  .item-photo img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-  }
-  .item-main { flex: 1; min-width: 0; }
-  .card-top {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 6px;
-    flex-wrap: wrap;
-    margin-bottom: 4px;
-  }
-  .cat-tag {
-    font-size: 11px;
-    font-weight: 700;
-    padding: 2px 8px;
-    border-radius: 999px;
-    background: var(--surface-sub);
-    color: var(--text);
-  }
-  .price-tag {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 12.5px;
-    font-weight: 700;
-    color: var(--accent);
-  }
-  .item-title {
-    margin: 0 0 4px;
-    font-size: 15px;
-    font-weight: 700;
-    word-break: keep-all;
-  }
-  .rec-badge { display: inline-block; margin-top: 5px; margin-right: 4px; padding: 3px 8px; border-radius: 6px; background: #fff3e6; color: #c45100; font-size: 11px; font-weight: 700; border: 1px solid #ffd4ab; }
-  .rec-badge.no { background: #eef2f6; color: #64748b; border-color: #cbd5e1; }
-  @media (prefers-color-scheme: dark) { .rec-badge.no { background: #2a3441; color: #94a3b8; border-color: #3d4757; } }
-    .kr-badge { display: inline-block; margin-top: 5px; padding: 3px 8px; border-radius: 6px; background: #eef6ff; color: #1b5ea8; font-size: 11px; font-weight: 600; border: 1px solid #cfe3fc; }
-    .kr-row { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; margin-top: 5px; min-width: 0; }
-    .kr-row > * { max-width: 100%; }
-    .kr-row .kr-badge { margin-top: 0; }
-    .kr-save { display: inline-block; padding: 3px 8px; border-radius: 6px; background: var(--accent-soft); color: var(--accent); font-size: 11px; font-weight: 800; border: 1px solid var(--accent); }
-    .kr-save-amt { font-weight: 600; }
-    .kr-save.muted { background: var(--surface-sub); color: var(--muted); border-color: var(--border); font-weight: 600; }
-    .sort-note { margin: 0 0 10px; padding: 9px 12px; border-radius: 10px; background: var(--surface); border: 1px dashed var(--border); color: var(--muted); font-size: 12px; line-height: 1.5; word-break: keep-all; }
-    .sort-note b { color: var(--text); }
-    .item-desc {
-    margin: 0;
-    font-size: 12.5px;
-    color: var(--muted);
-  }
-  .store-row {
-    font-size: 12px;
-    font-weight: 600;
-    color: var(--text);
-    background: var(--surface-sub);
-    padding: 7px 10px;
-    border-radius: 10px;
-  }
-  .card-foot {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 8px;
-    padding-top: 6px;
-    border-top: 1px dashed var(--border);
-  }
-  .qty-box { display: flex; align-items: center; gap: 6px; }
-  .qty-btn {
-    width: 26px; height: 26px;
-    border-radius: 8px;
-    border: 1px solid var(--border);
-    background: var(--surface-sub);
-    color: var(--text);
-    font-weight: 700;
-    cursor: pointer;
-  }
-  .qty-val {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 13px;
-    font-weight: 700;
-    min-width: 18px;
-    text-align: center;
-  }
-  .buy-btn {
-    border: 1px solid var(--accent);
-    background: transparent;
-    color: var(--accent);
-    border-radius: 10px;
-    padding: 6px 12px;
-    font-size: 12.5px;
-    font-weight: 700;
-    cursor: pointer;
-  }
-  .buy-btn.bought { background: var(--accent); color: #fff; }
-  .del-btn {
-    border: none; background: transparent; color: var(--rose);
-    font-size: 12px; cursor: pointer; padding: 4px;
-  }
+.city { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; max-width: 760px; padding: 2px 16px 0; }
+.city button {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px;
+  min-height: 52px; padding: 6px 2px; border: 1px solid var(--line-2); border-radius: 12px;
+  background: var(--card); color: var(--ink);
+}
+.city .c-l { font-size: 14px; font-weight: 700; letter-spacing: -0.03em; white-space: nowrap; }
+.city .c-n { font-size: 12px; font-weight: 500; color: var(--ink-2); }
+.city button[aria-checked="true"] { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+.city button[aria-checked="true"] .c-n { color: inherit; opacity: 0.75; }
 
-  .empty {
-    grid-column: 1 / -1;
-    text-align: center;
-    padding: 40px 18px;
-    color: var(--muted);
-    font-size: 14px;
-    background: var(--surface);
-    border: 1px dashed var(--border);
-    border-radius: 16px;
-  }
+.active-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 10px 16px 0; }
+.af {
+  display: inline-flex; align-items: center; gap: 2px;
+  height: 34px; padding: 0 8px 0 13px; border: 0; border-radius: 999px;
+  background: var(--ai-soft); color: var(--ai); font-size: 13.5px; font-weight: 650;
+}
+.af .ico { width: 16px; height: 16px; stroke-width: 2.4; }
+.af-reset {
+  height: 34px; padding: 0 6px; border: 0; background: transparent; color: var(--ink-2);
+  font-size: 13px; font-weight: 600; text-decoration: underline; text-underline-offset: 3px;
+}
 
-  .modal-backdrop {
-    position: fixed; inset: 0;
-    background: rgba(0,0,0,0.75);
-    display: none; align-items: center; justify-content: center;
-    padding: 16px; z-index: 100;
-  }
-  .modal-backdrop.open { display: flex; }
-  .modal-sheet {
-    background: var(--surface);
-    color: var(--text);
-    width: 100%; max-width: 420px;
-    border-radius: 20px;
-    padding: 18px;
-    max-height: 90vh;
-    overflow-y: auto;
-  }
-  .modal-top {
-    display: flex; justify-content: space-between; align-items: center;
-    margin-bottom: 12px;
-  }
-  .modal-top h3 { margin: 0; font-size: 17px; }
-  .close-btn {
-    border: none; background: var(--surface-sub); color: var(--text);
-    border-radius: 999px; width: 30px; height: 30px; cursor: pointer;
-  }
-  .form-field { display: flex; flex-direction: column; gap: 5px; margin-bottom: 10px; }
-  .form-field label { font-size: 12px; font-weight: 700; color: var(--muted); }
-  .form-field input, .form-field select {
-    border: 1px solid var(--border); background: var(--bg); color: var(--text);
-    border-radius: 10px; padding: 9px 10px; font-size: 14px; font-family: inherit;
-  }
-  .primary-btn {
-    width: 100%; border: none; background: var(--text); color: var(--bg);
-    border-radius: 12px; padding: 11px; font-size: 14px; font-weight: 700; cursor: pointer;
-  }
+.result-line { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 8px 6px 16px; }
+.result-line .cnt { margin: 0; font-size: 13.5px; color: var(--ink-2); }
+.result-line .cnt b { color: var(--ink); font-weight: 750; }
+.sort-btn {
+  display: inline-flex; align-items: center; gap: 5px;
+  height: 40px; padding: 0 8px; border: 0; border-radius: 10px; background: transparent;
+  font-size: 13.5px; font-weight: 650; color: var(--ink);
+}
+.sort-btn .ico { width: 17px; height: 17px; color: var(--ink-2); }
+.sort-note {
+  max-width: 728px; margin: 0 16px 10px; padding: 11px 13px; border-radius: 12px;
+  background: var(--paper-2); color: var(--ink-2); font-size: 12.5px; line-height: 1.6;
+}
+.sort-note b { color: var(--ink); }
 
-  .bottom-bar {
-    position: fixed; left: 0; right: 0; bottom: 0;
-    padding: 10px 16px calc(12px + env(safe-area-inset-bottom));
-    background: color-mix(in srgb, var(--bg) 88%, transparent);
-    backdrop-filter: blur(10px);
-    border-top: 1px solid var(--border);
-    display: flex; justify-content: center;
-  }
-  .ask-btn {
-    width: 100%; max-width: 540px; display: block; text-align: center;
-    background: var(--text); color: var(--bg); text-decoration: none;
-    font-weight: 700; font-size: 14px; padding: 12px 16px; border-radius: 14px;
-  }
+/* ── 물건 목록 ─────────────────────────────────────── */
+.list { background: var(--card); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.item {
+  position: relative;
+  display: grid; grid-template-columns: 60px minmax(0, 1fr) 64px; column-gap: 10px; align-items: start;
+  padding: 12px 16px;
+  background: var(--card);
+  content-visibility: auto;              /* 화면 밖 카드는 나중에 그린다 */
+  contain-intrinsic-size: auto 104px;
+}
+.item + .item::before { content: ""; position: absolute; top: 0; left: 86px; right: 0; height: 1px; background: var(--line); }
+.item.in-basket { background: var(--pick-bg); }
 
-  .seg {
-    display: flex; gap: 6px; background: var(--surface-sub);
-    padding: 4px; border-radius: 14px; margin-bottom: 14px;
-  }
-  .seg button {
-    flex: 1; border: none; background: transparent; color: var(--muted);
-    font-size: 13.5px; font-weight: 700; padding: 9px 6px; border-radius: 11px;
-    font-family: inherit; cursor: pointer;
-  }
-  .seg button.on { background: var(--surface); color: var(--text); box-shadow: var(--shadow); }
+.thumb {
+  position: relative; display: block; width: 60px; height: 60px; padding: 0; overflow: hidden;
+  border: 1px solid var(--line); border-radius: 10px; background: var(--paper-2); color: var(--ink-3);
+}
+.thumb .ph { display: block; width: 100%; height: 100%; background-repeat: no-repeat; }
+.thumb img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.thumb > .ico { position: absolute; inset: 0; margin: auto; }
 
-  .cmp { background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
-    padding: 14px; margin-bottom: 12px; box-shadow: var(--shadow); }
-  .cmp h2 { margin: 0 0 8px; font-size: 15px; font-weight: 800; }
-  .cmp .pick { background: var(--warm-soft); color: var(--text); border-radius: 12px;
-    padding: 10px 12px; font-size: 12.5px; line-height: 1.5; margin-bottom: 10px; }
-  .cmp .pick b { color: var(--warm); }
-  .cmp-row { display: flex; gap: 10px; align-items: flex-start; padding: 9px 0;
-    border-top: 1px dashed var(--border); }
-  .cmp-row:first-of-type { border-top: none; }
-  .cmp-thumb { width: 54px; height: 54px; border-radius: 10px; flex-shrink: 0;
-    border: 1px solid var(--border); background: var(--surface-sub); font-size: 20px;
-    display: flex; align-items: center; justify-content: center; overflow: hidden; }
-  .cmp-body { flex: 1; min-width: 0; }
-  .cmp-name { font-size: 13px; font-weight: 700; margin: 0 0 2px; }
-  .cmp-meta { font-size: 11.5px; color: var(--muted); }
-  .cmp-price { font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 12px; color: var(--accent); }
-  .cmp-pick-btn { border: 1px solid var(--accent); background: transparent; color: var(--accent);
-    border-radius: 9px; padding: 5px 9px; font-size: 11.5px; font-weight: 700; cursor: pointer; flex-shrink: 0; }
-  .cmp-pick-btn.bought { background: var(--accent); color: #fff; }
+.item-main {
+  display: block; min-width: 0; margin: 0; padding: 0; border: 0; background: transparent;
+  color: inherit; text-align: left;
+}
+.item-main > span { display: block; }
+.name {
+  display: -webkit-box !important; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+  font-size: 15px; font-weight: 650; line-height: 1.38; letter-spacing: -0.015em;
+}
+.item.open .name { -webkit-line-clamp: unset; }
+.price { display: flex !important; align-items: baseline; gap: 6px; margin-top: 3px; }
+.yen { font-size: 17px; font-weight: 800; letter-spacing: -0.01em; }
+.krw { font-size: 12.5px; color: var(--ink-2); }
+.qtyx { font-size: 12.5px; font-weight: 750; color: var(--ai); }
+.price::after {   /* 펼침 표시 (아이콘 대신 CSS — 카드가 많아도 가볍게) */
+  content: ""; flex: none; align-self: center; width: 7px; height: 7px; margin: 0 5px 4px auto;
+  border-right: 2px solid var(--ink-3); border-bottom: 2px solid var(--ink-3); border-radius: 1px;
+  transform: rotate(45deg); transition: transform 0.24s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.item.open .price::after { transform: translateY(4px) rotate(-135deg); }
+.meta { display: flex !important; flex-wrap: wrap; align-items: center; gap: 4px 6px; margin-top: 4px; font-size: 12.5px; color: var(--ink-2); }
+.tag {
+  display: inline-flex; align-items: center; height: 21px; padding: 0 7px; border-radius: 6px;
+  font-size: 11.5px; font-weight: 700; white-space: nowrap; line-height: 1;
+}
+.tag.pop { background: var(--pop); color: var(--on-pop); }
+.tag.warn { background: var(--warn-bg); color: var(--warn-ink); }
+.tag.line { box-shadow: inset 0 0 0 1px var(--line-2); color: var(--ink-2); }
+.tag.done { background: var(--ink); color: var(--paper); }
+.rec-n { font-weight: 600; }
+.rank {
+  display: inline-flex !important; align-items: center; height: 20px; margin: 0 0 4px; padding: 0 7px; border-radius: 6px;
+  background: var(--paper-2); color: var(--ink-2); font-size: 11.5px; font-weight: 800; width: fit-content;
+}
+.rank.r1 { background: var(--ink); color: var(--paper); }
+.rank.warn { background: var(--warn-bg); color: var(--warn-ink); }
 
-  .basket-sum {
-    background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
-    padding: 14px; margin-bottom: 12px; box-shadow: var(--shadow);
-  }
-  .basket-sum .row { display: flex; justify-content: space-between; align-items: baseline; }
-  .basket-sum .big { font-family: 'JetBrains Mono', monospace; font-size: 20px; font-weight: 800; color: var(--accent); }
-  .basket-sum .sub { font-size: 12px; color: var(--muted); }
-  .basket-store { margin: 14px 0 6px; font-size: 12.5px; font-weight: 800; color: var(--muted); }
-  .basket-empty { text-align:center; padding: 36px 18px; color: var(--muted); font-size: 13.5px;
-    background: var(--surface); border: 1px dashed var(--border); border-radius: 16px; }
-  .done-row { opacity: 0.55; }
-  .mini-btn { border: 1px solid var(--border); background: var(--surface-sub); color: var(--text);
-    border-radius: 9px; padding: 5px 8px; font-size: 11.5px; font-weight: 700; cursor: pointer; margin-top: 5px; }
-  .mini-btn.done { border-color: var(--accent); color: var(--accent); background: transparent; }
-  .rank-badge { display: inline-block; font-size: 10.5px; font-weight: 800; padding: 1px 6px;
-    border-radius: 999px; background: var(--surface-sub); color: var(--muted); margin-right: 3px;
-    vertical-align: 1px; white-space: nowrap; }
-  .rank-badge.r1 { background: var(--warm-soft); color: var(--warm); }
-  .rank-badge.r123 { background: var(--accent-soft); color: var(--accent); }
-  .rank-badge.warn { background: rgba(225,29,72,0.12); color: var(--rose); }
-  .warn-row { opacity: 0.72; }
-  .cmp-legend { background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
-    padding: 10px 12px; margin-bottom: 10px; font-size: 12px; color: var(--muted); box-shadow: var(--shadow); }
-  .cmp-legend b { color: var(--rose); }
-  .cmp-filter { background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
-    padding: 10px 12px 12px; margin-bottom: 10px; box-shadow: var(--shadow); }
-  .cmp-filter-top { display: flex; justify-content: space-between; align-items: baseline;
-    gap: 8px; font-size: 11.5px; font-weight: 800; color: var(--muted); margin-bottom: 7px; }
-  .cmp-filter-top span:first-child { min-width: 0; }
-  .cmp-filter-count { flex: 0 0 auto; font-family: 'JetBrains Mono', monospace; color: var(--accent); }
-  .cmp-select-wrap { position: relative; }
-  .cmp-select { -webkit-appearance: none; appearance: none; display: block; width: 100%;
-    min-height: 48px; padding: 12px 42px 12px 14px;
-    border: 1.5px solid var(--border); border-radius: 12px;
-    background: var(--surface-sub); color: var(--text);
-    font-family: inherit; font-size: 16px; font-weight: 700; line-height: 1.3; cursor: pointer;
-    text-align: left; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .cmp-select:focus { outline: none; border-color: var(--accent); }
-  .cmp-select-wrap::after { content: '▾'; position: absolute; right: 15px; top: 50%;
-    transform: translateY(-50%); pointer-events: none; font-size: 13px; color: var(--muted); }
-  .verify { background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
-    padding: 0; margin: 0 0 14px; box-shadow: var(--shadow); overflow: hidden; }
-  .verify > summary { cursor: pointer; list-style: none; padding: 12px 14px; font-size: 13px;
-    font-weight: 800; display: flex; align-items: center; gap: 6px; }
-  .verify > summary::-webkit-details-marker { display: none; }
-  .verify > summary::after { content: '▾'; margin-left: auto; color: var(--muted); font-size: 11px; }
-  .verify[open] > summary::after { content: '▴'; }
-  .verify-body { padding: 0 14px 13px; }
-  .vfloor { display: flex; gap: 8px; font-size: 12.5px; padding: 5px 0; border-top: 1px dashed var(--border); }
-  .vfloor:first-child { border-top: 0; }
-  .vfloor b { flex: 0 0 46px; color: var(--accent); font-weight: 800; }
-  .vfloor span { color: var(--text); min-width: 0; }
-  .vgap { margin-top: 9px; font-size: 12.5px; line-height: 1.5; color: var(--muted); }
-  .vgap b { color: var(--rose); }
-  .vok b { color: var(--accent); }
+.pick {
+  align-self: center; justify-self: end;
+  display: inline-flex; align-items: center; justify-content: center; gap: 3px;
+  width: 64px; height: 42px; padding: 0 6px; border: 1.5px solid var(--ai); border-radius: 12px;
+  background: var(--card); color: var(--ai); font-size: 14px; font-weight: 750; white-space: nowrap;
+}
+.pick .ico { width: 16px; height: 16px; stroke-width: 2.8; }
+.pick[aria-pressed="true"] { background: var(--ai-fill); border-color: var(--ai-fill); color: var(--on-ai); }
 
-  .search-box {
-    display: flex; align-items: center; gap: 8px;
-    background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
-    padding: 9px 12px; margin: 12px 0 2px; box-shadow: var(--shadow);
-  }
-  .search-box:focus-within { border-color: var(--accent); }
-  .search-box .search-ico { font-size: 14px; opacity: .7; }
-  .search-box input {
-    flex: 1; min-width: 0; border: none; background: transparent; color: var(--text);
-    font-family: inherit; font-size: 14px; outline: none; -webkit-appearance: none;
-  }
-  .search-box input::-webkit-search-cancel-button { display: none; }
-  .search-box input::placeholder { color: var(--muted); }
-  .search-clear {
-    border: none; background: var(--surface-sub); color: var(--muted);
-    width: 22px; height: 22px; border-radius: 999px; font-size: 11px; line-height: 1;
-    cursor: pointer; flex: 0 0 auto;
-  }
-  .search-box.empty .search-clear { display: none; }
-  .search-tip {
-    display: flex; gap: 6px; align-items: flex-start;
-    margin: 7px 2px 0; padding: 8px 10px;
-    background: var(--accent-soft); color: var(--text);
-    border-radius: 10px; font-size: 11.5px; line-height: 1.5;
-  }
-  .search-tip .tip-ico { flex: 0 0 auto; font-size: 12px; }
-  .search-tip b { font-weight: 800; }
-  .basket-tools { display: flex; justify-content: flex-end; margin: 0 0 10px; }
-  .mini-btn.danger { border-color: rgba(225,29,72,.45); color: var(--rose); background: transparent; }
-  .confirm-row {
-    display: flex; align-items: center; gap: 8px; flex-wrap: wrap; justify-content: flex-end;
-    font-size: 12.5px; color: var(--rose); font-weight: 700;
-  }
+/* 펼친 내용 */
+.more { grid-column: 1 / -1; display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.26s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.item.open .more { grid-template-rows: 1fr; }
+.more-inner { min-height: 0; overflow: hidden; }
+.more-pad { padding: 12px 0 2px; }
+.desc { margin: 0 0 12px; font-size: 14px; line-height: 1.65; }
+.facts { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 7px 14px; margin: 0; font-size: 13px; line-height: 1.55; }
+.facts dt { color: var(--ink-2); font-weight: 650; }
+.facts dd { margin: 0; }
+.facts dd .tag { margin-top: 5px; }
+.facts .off { color: var(--ink-2); }
+.more-actions {
+  display: flex; align-items: center; flex-wrap: wrap; gap: 10px 14px;
+  margin-top: 14px; padding-top: 12px; border-top: 1px dashed var(--line-2);
+}
+.qty-lbl { font-size: 13px; font-weight: 650; color: var(--ink-2); }
+.stepper { display: inline-flex; align-items: center; border: 1px solid var(--line-2); border-radius: 12px; background: var(--card); overflow: hidden; }
+.stepper button { display: grid; place-items: center; width: 44px; height: 40px; padding: 0; border: 0; background: transparent; color: var(--ink); }
+.stepper button:disabled { color: var(--ink-3); }
+.stepper .ico { width: 18px; height: 18px; stroke-width: 2.4; }
+.stepper output { min-width: 30px; text-align: center; font-weight: 750; font-variant-numeric: tabular-nums; }
+.stepper.sm button { width: 38px; height: 34px; }
+.subtotal { font-size: 13px; color: var(--ink-2); }
+.subtotal b { color: var(--ink); font-size: 15px; font-weight: 800; }
+.text-btn {
+  height: 36px; padding: 0 4px; border: 0; background: transparent; color: var(--ink-2);
+  font-size: 13.5px; font-weight: 650; text-decoration: underline; text-underline-offset: 3px;
+}
+.text-btn.danger { color: var(--danger); }
+.more-actions .text-btn { margin-left: auto; }
 
-  /* ── 도시(벳푸/후쿠오카) 구분 ── */
-  .filter-hint { font-weight: 600; color: var(--muted); font-size: 10.5px; }
-  .city-tab { font-weight: 700; }
-  .store-row { display: flex; flex-direction: column; gap: 3px; font-weight: 600; }
-  .store-line { font-size: 12px; line-height: 1.45; word-break: keep-all; }
-  .store-line.bp { color: var(--text); }
-  .store-line.bp.off { color: var(--muted); }
-  .store-line.fk { color: var(--muted); }
-  .store-line .sl-k { font-weight: 800; margin-right: 2px; }
-  .buy-sum .bs-row + .bs-row { margin-top: 7px; padding-top: 7px; border-top: 1px dashed var(--accent); }
-  .bs-row.off-row .bs-lbl { color: var(--muted); }
+.empty { max-width: 520px; margin: 0 auto; padding: 44px 20px; text-align: center; color: var(--ink-2); font-size: 14px; line-height: 1.65; }
+.empty p { margin: 0 0 6px; }
+.empty b { color: var(--ink); }
+.empty-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 16px; }
+
+.list-foot {
+  max-width: 728px; margin: 18px 16px 0; padding: 16px; border-radius: 16px; background: var(--paper-2);
+  font-size: 13.5px; line-height: 1.6; color: var(--ink-2);
+}
+.list-foot p { margin: 0 0 12px; }
+.list-foot b { color: var(--ink); }
+.btn-pickle {
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  height: 48px; padding: 0 16px; border-radius: 12px; background: var(--ink); color: var(--paper);
+  font-size: 15px; font-weight: 750; text-decoration: none;
+}
+.btn-pickle .ico { width: 19px; height: 19px; }
+.btn-ghost {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  height: 46px; padding: 0 16px; border: 1px solid var(--line-2); border-radius: 12px;
+  background: var(--card); font-size: 14.5px; font-weight: 650; text-decoration: none;
+}
+.btn-primary {
+  flex: 1; height: 50px; padding: 0 16px; border: 0; border-radius: 12px;
+  background: var(--ink); color: var(--paper); font-size: 15.5px; font-weight: 750;
+}
+
+/* ── 바구니 ─────────────────────────────────────────── */
+.b-summary { margin: 14px 16px 0; padding: 16px 16px 10px; border: 1px solid var(--line); border-radius: 16px; background: var(--card); }
+.b-label { font-size: 13.5px; font-weight: 650; color: var(--ink-2); }
+.b-total { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 10px; margin-top: 2px; }
+.b-total .yen { font-size: 28px; letter-spacing: -0.02em; }
+.b-total .krw { font-size: 14px; }
+.b-sub { margin: 6px 0 0; font-size: 13px; color: var(--ink-2); }
+.b-tools { display: flex; justify-content: flex-end; align-items: center; flex-wrap: wrap; gap: 6px; margin-top: 6px; padding-top: 6px; border-top: 1px solid var(--line); }
+.b-confirm { font-size: 13px; font-weight: 650; color: var(--danger); margin-right: auto; }
+.b-group-h { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; padding: 22px 16px 8px; }
+.b-group-h h2 { margin: 0; font-size: 15.5px; font-weight: 800; letter-spacing: -0.02em; }
+.b-group-h h2 small { font-size: 12.5px; font-weight: 600; color: var(--ink-2); margin-left: 4px; }
+.b-group-h span { font-size: 13px; font-weight: 650; color: var(--ink-2); white-space: nowrap; }
+.b-list { background: var(--card); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.b-row { position: relative; display: grid; grid-template-columns: 44px 52px minmax(0, 1fr); column-gap: 10px; align-items: start; padding: 12px 16px 12px 6px; }
+.b-row + .b-row::before { content: ""; position: absolute; top: 0; left: 60px; right: 0; height: 1px; background: var(--line); }
+.b-row .thumb { width: 52px; height: 52px; }
+.check { display: grid; place-items: center; width: 44px; height: 52px; padding: 0; border: 0; background: transparent; }
+.check .box { display: grid; place-items: center; width: 26px; height: 26px; border: 2px solid var(--line-2); border-radius: 8px; background: var(--card); transition: background 0.15s, border-color 0.15s; }
+.check .ico { width: 17px; height: 17px; stroke-width: 3; color: var(--paper); opacity: 0; }
+.check[aria-checked="true"] .box { background: var(--ink); border-color: var(--ink); }
+.check[aria-checked="true"] .ico { opacity: 1; }
+.b-name { font-size: 14.5px; font-weight: 650; line-height: 1.38; letter-spacing: -0.01em; }
+.b-row.done .b-name { color: var(--ink-2); text-decoration: line-through; text-decoration-color: var(--ink-3); }
+.b-price { margin-top: 2px; font-size: 12.5px; color: var(--ink-2); }
+.b-price b { color: var(--ink); font-size: 15px; font-weight: 800; margin-right: 4px; }
+.b-where { margin-top: 5px; font-size: 12.5px; line-height: 1.5; color: var(--ink-2); }
+.b-where b { color: var(--ink); font-weight: 650; }
+.b-actions { display: flex; align-items: center; gap: 12px; margin-top: 8px; }
+
+/* ── 비교·추천 ─────────────────────────────────────── */
+.cmp-bar { position: sticky; top: 0; z-index: 20; padding: 12px 16px 10px; background: var(--paper); }
+.select { position: relative; display: block; }
+.select select {
+  display: block; width: 100%; height: 48px; padding: 0 42px 0 14px;
+  border: 1px solid var(--line-2); border-radius: 12px; background: var(--card);
+  font-size: 16px; font-weight: 650; -webkit-appearance: none; appearance: none;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.select select:focus-visible { outline: none; border-color: var(--ai); box-shadow: 0 0 0 3px var(--ai-ring); }
+.select .ico { position: absolute; right: 13px; top: 50%; transform: translateY(-50%); pointer-events: none; color: var(--ink-2); }
+.cmp-legend { margin: 0 16px; font-size: 13px; line-height: 1.6; color: var(--ink-2); }
+.cmp-group { margin-top: 22px; }
+.cmp-group h2 { margin: 0; padding: 0 16px; font-size: 17px; font-weight: 800; letter-spacing: -0.02em; }
+.cmp-group h2 .n { margin-left: 6px; font-size: 13px; font-weight: 600; color: var(--ink-2); letter-spacing: 0; }
+.cmp-pick { margin: 8px 16px 12px; padding: 12px 14px; border-radius: 12px; background: var(--ai-soft); font-size: 13.5px; line-height: 1.65; }
+.cmp-pick b { color: var(--ai); font-weight: 750; }
+
+/* ── 동선·매장 ─────────────────────────────────────── */
+.g-sec { margin: 14px 16px 0; padding: 18px 16px 8px; border: 1px solid var(--line); border-radius: 16px; background: var(--card); }
+.g-sec h2 { margin: 0; font-size: 18px; font-weight: 800; letter-spacing: -0.025em; }
+.g-sub { margin: 2px 0 12px; font-size: 13px; color: var(--ink-2); }
+.g-text { margin: 8px 0 12px; font-size: 13.5px; line-height: 1.7; color: var(--ink-2); }
+.g-text b { color: var(--ink); }
+.route-steps { list-style: none; margin: 0; padding: 0; }
+.route-steps li { display: grid; grid-template-columns: 84px minmax(0, 1fr); gap: 12px; padding: 11px 0; border-top: 1px solid var(--line); }
+.route-steps li:first-child { border-top: 0; padding-top: 4px; }
+.rt-time { font-size: 12.5px; font-weight: 700; line-height: 1.55; color: var(--ai); font-variant-numeric: tabular-nums; }
+.rt-place { font-size: 14px; line-height: 1.6; }
+.route-tip { margin: 4px 0 12px; padding: 12px 13px; border-radius: 12px; background: var(--paper-2); font-size: 13px; line-height: 1.65; color: var(--ink-2); }
+.g-more { border-top: 1px solid var(--line); }
+.g-more > summary {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  min-height: 52px; list-style: none; font-size: 14.5px; font-weight: 700; cursor: pointer;
+}
+.g-more > summary::-webkit-details-marker { display: none; }
+.g-more > summary .ico { color: var(--ink-2); transition: transform 0.2s; }
+.g-more[open] > summary .ico { transform: rotate(180deg); }
+.g-more-body { padding: 0 0 10px; }
+.vfloor { display: grid; grid-template-columns: minmax(72px, 28%) minmax(0, 1fr); gap: 12px; padding: 9px 0; border-top: 1px solid var(--line); font-size: 13px; line-height: 1.6; }
+.vfloor:first-child { border-top: 0; padding-top: 0; }
+.vfloor > b { font-weight: 750; }
+.vfloor > span { color: var(--ink-2); }
+.vfloor > span b { color: var(--ink); font-weight: 650; }
+.vgap { margin: 10px 0 0; font-size: 13px; line-height: 1.65; color: var(--ink-2); }
+.vgap b { color: var(--ink); }
+.vgap.vok > b:first-child { color: var(--ai); }
+.stats { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 10px 14px; margin: 0 0 12px; font-size: 13.5px; line-height: 1.6; }
+.stats dt { font-weight: 750; }
+.stats dd { margin: 0; color: var(--ink-2); }
+.stats dd b { color: var(--ink); }
+.stats small { display: block; font-size: 12.5px; }
+
+/* ── 영수증 바 (담은 합계) ─────────────────────────── */
+.receipt {
+  position: fixed; left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom)); z-index: 30;
+  display: flex; align-items: center; gap: 12px; max-width: 560px; margin: 0 auto;
+  padding: 9px 9px 9px 18px; border-radius: 18px; background: var(--bar); color: var(--on-bar); box-shadow: var(--shadow-bar);
+  transition: transform 0.36s cubic-bezier(0.2, 0.9, 0.25, 1), opacity 0.2s;
+}
+.receipt[data-hidden] { transform: translateY(calc(100% + 28px)); opacity: 0; pointer-events: none; }
+.r-text { flex: 1; min-width: 0; display: flex; flex-direction: column; line-height: 1.3; }
+.r-n { font-size: 12.5px; font-weight: 600; color: var(--on-bar-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.r-sum { display: flex; align-items: baseline; gap: 7px; white-space: nowrap; }
+.r-sum b { font-size: 19px; font-weight: 800; letter-spacing: -0.01em; transform-origin: left center; }
+.r-sum .krw { color: var(--on-bar-2); font-size: 12.5px; font-weight: 600; }
+.receipt.bump .r-sum b { animation: bump 0.3s ease-out; }
+@keyframes bump { 40% { transform: scale(1.08); } }
+.r-go {
+  display: inline-flex; align-items: center; gap: 6px; flex: none;
+  height: 46px; padding: 0 16px 0 13px; border: 0; border-radius: 12px;
+  background: var(--bar-btn); color: var(--on-bar-btn); font-size: 14.5px; font-weight: 750;
+}
+.r-go .ico { width: 19px; height: 19px; }
+
+.toast {
+  position: fixed; left: 50%; bottom: calc(92px + env(safe-area-inset-bottom)); z-index: 80;
+  max-width: calc(100% - 32px); padding: 11px 16px; border-radius: 12px;
+  background: var(--bar); color: var(--on-bar); font-size: 14px; font-weight: 650; box-shadow: var(--shadow-bar);
+  transform: translate(-50%, 10px); opacity: 0; pointer-events: none; transition: opacity 0.2s, transform 0.2s;
+}
+.toast.show { transform: translate(-50%, 0); opacity: 1; }
+
+/* ── 아래에서 올라오는 시트 ────────────────────────── */
+.scrim { position: fixed; inset: 0; z-index: 50; background: rgba(17, 19, 23, 0.46); opacity: 0; pointer-events: none; transition: opacity 0.22s; }
+.scrim.open { opacity: 1; pointer-events: auto; }
+.sheet {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 60;
+  display: flex; flex-direction: column; max-width: 640px; max-height: 88vh; margin: 0 auto;
+  border-radius: 22px 22px 0 0; background: var(--card); box-shadow: var(--shadow-sheet);
+  transform: translateY(104%); visibility: hidden;
+  transition: transform 0.3s cubic-bezier(0.2, 0.9, 0.25, 1), visibility 0s linear 0.3s;
+}
+.sheet.open { transform: none; visibility: visible; transition: transform 0.3s cubic-bezier(0.2, 0.9, 0.25, 1), visibility 0s; }
+.sheet:focus-visible { outline: none; }
+.grab { width: 40px; height: 4px; margin: 8px auto 0; border-radius: 2px; background: var(--line-2); flex: none; }
+.sheet-head { display: flex; align-items: center; justify-content: space-between; padding: 6px 8px 2px 20px; flex: none; }
+.sheet-head h2 { margin: 0; font-size: 18px; font-weight: 800; letter-spacing: -0.02em; }
+.sheet-body { overflow-y: auto; overscroll-behavior: contain; padding: 0 20px 18px; }
+.sheet-body h3 { margin: 18px 0 9px; font-size: 14px; font-weight: 750; color: var(--ink-2); }
+.sheet-foot { display: flex; gap: 8px; flex: none; padding: 12px 20px calc(12px + env(safe-area-inset-bottom)); border-top: 1px solid var(--line); }
+.opt-grid { display: flex; flex-wrap: wrap; gap: 7px; }
+.opt {
+  display: inline-flex; align-items: center; gap: 5px;
+  height: 40px; padding: 0 14px; border: 1px solid var(--line-2); border-radius: 999px;
+  background: var(--card); font-size: 14px; font-weight: 600;
+}
+.opt .n { font-size: 12.5px; font-weight: 500; color: var(--ink-2); }
+.opt[aria-checked="true"] { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+.opt[aria-checked="true"] .n { color: inherit; opacity: 0.75; }
+.opt:disabled { opacity: 0.38; }
+.radio-list { display: flex; flex-direction: column; padding-top: 6px; }
+.radio {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  min-height: 56px; padding: 8px 2px; border: 0; border-bottom: 1px solid var(--line); background: transparent;
+  text-align: left; font-size: 15.5px; font-weight: 650;
+}
+.radio:last-child { border-bottom: 0; }
+.radio small { display: block; margin-top: 1px; font-size: 12.5px; font-weight: 500; color: var(--ink-2); }
+.radio .ico { color: var(--ai); visibility: hidden; stroke-width: 2.6; }
+.radio[aria-checked="true"] { color: var(--ai); }
+.radio[aria-checked="true"] .ico { visibility: visible; }
+
+.ask-box { margin-top: 8px; padding: 14px; border-radius: 14px; background: var(--paper-2); font-size: 13.5px; line-height: 1.6; color: var(--ink-2); }
+.ask-box p { margin: 0 0 12px; }
+.ask-box b { color: var(--ink); }
+.form-field { display: flex; flex-direction: column; gap: 5px; margin-bottom: 12px; min-width: 0; }
+.form-field label { font-size: 13px; font-weight: 650; color: var(--ink-2); }
+.form-field input, .form-field select {
+  width: 100%; height: 46px; padding: 0 12px; border: 1px solid var(--line-2); border-radius: 11px;
+  background: var(--paper); font-size: 16px;
+}
+.form-field input[type="file"] { height: auto; padding: 10px 12px; font-size: 14px; }
+.form-field input:focus-visible, .form-field select:focus-visible { outline: none; border-color: var(--ai); box-shadow: 0 0 0 3px var(--ai-ring); }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.form-err { margin: 0 0 8px; font-size: 13px; font-weight: 650; color: var(--danger); }
+
+/* ── 사진 크게 보기 ─────────────────────────────────── */
+.zoom { position: fixed; inset: 0; z-index: 90; display: none; align-items: center; justify-content: center; padding: 24px; background: rgba(17, 19, 23, 0.84); }
+.zoom.open { display: flex; }
+.zoom figure { width: 100%; max-width: 380px; margin: 0; padding: 12px; border-radius: 20px; background: var(--card); }
+.zimg { width: 100%; aspect-ratio: 1 / 1; border-radius: 12px; background-color: var(--paper-2); background-repeat: no-repeat; overflow: hidden; }
+.zimg img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.zoom figcaption { padding: 12px 4px 4px; font-size: 15px; font-weight: 700; line-height: 1.45; }
+.zjp { display: block; margin-top: 2px; font-size: 13px; font-weight: 500; color: var(--ink-2); }
+
+/* ── 넓은 화면 ─────────────────────────────────────── */
+@media (min-width: 700px) {
+  .top { padding-top: 24px; }
+  .list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; padding: 0 16px; background: transparent; border: 0; }
+  .item { border: 1px solid var(--line); border-radius: 16px; }
+  .item + .item::before { display: none; }
+  .view-narrow .list { grid-template-columns: 1fr; }
+  .b-list { margin: 0 16px; border: 1px solid var(--line); border-radius: 16px; overflow: hidden; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+}
 </style>
 </head>
 <body>
-<div class="wrap">
-  <header>
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></symbol>
+  <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></symbol>
+  <symbol id="i-sort" viewBox="0 0 24 24"><path d="M8 5v14M4.5 8.5 8 5l3.5 3.5M16 19V5M12.5 15.5 16 19l3.5-3.5"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="m6.5 9.5 5.5 5.5 5.5-5.5"/></symbol>
+  <symbol id="i-bag" viewBox="0 0 24 24"><path d="M5.5 8.5h13l-1.1 10.6a2 2 0 0 1-2 1.9H8.6a2 2 0 0 1-2-1.9L5.5 8.5Z"/><path d="M9 8.5V7a3 3 0 0 1 6 0v1.5"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4.5 5.5h15v10h-9l-4.5 3.5v-3.5H4.5z"/><path d="M8.5 10.5h7"/></symbol>
+  <symbol id="i-image" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><circle cx="9" cy="10" r="1.8"/><path d="m20.5 16-4.5-4.5-8.5 8"/></symbol>
+</svg>
+
+<div class="app">
+  <header class="top">
     <div>
       <h1>일본쇼핑리스트</h1>
-      <p>2027.01.18~01.22 · ♨️ 벳푸 1/18~20 + ✈️ 후쿠오카 1/20~22 · 유튜브 4편+쇼츠 7편 + X(트위터)·블로그 추천 정리 · 👗 스트레이트 체형 옷(유니클로 19·GU) · ☕ 칼디 24선 + 말똥 화장품 리스트 · 김치류·계절한정 6종 제외 <b>560종</b> · 가격 税込(세금 포함) 기준 · 매장 확인 2026.12.16 재점검</p>
+      <p class="trip">벳푸 1/18~20 → 후쿠오카 1/20~22</p>
     </div>
-    <button class="add-btn" onclick="openAddModal()">+ 물건 추가</button>
+    <button type="button" class="btn-add" data-act="open" data-sheet="add"><svg class="ico"><use href="#i-plus"/></svg>추가</button>
   </header>
 
+  <nav class="modes" role="tablist" aria-label="보기 전환">
+    <button type="button" role="tab" id="tab-shop" aria-controls="shop-view" aria-selected="true" data-act="mode" data-v="shop">목록</button>
+    <button type="button" role="tab" id="tab-basket" aria-controls="basket-view" aria-selected="false" data-act="mode" data-v="basket">바구니<span class="count num" id="basket-n"></span></button>
+    <button type="button" role="tab" id="tab-compare" aria-controls="compare-view" aria-selected="false" data-act="mode" data-v="compare">비교·추천</button>
+    <button type="button" role="tab" id="tab-guide" aria-controls="guide-view" aria-selected="false" data-act="mode" data-v="guide">동선·매장</button>
+  </nav>
 
-  <div class="seg" id="mode-seg">
-    <button class="on" data-mode="shop">🛍️ 전체 목록</button>
-    <button data-mode="basket">🧺 내 바구니 <span id="basket-n">(0)</span></button>
-    <button data-mode="compare">⚖️ 비교·추천</button>
-  </div>
-  <div id="shop-view">
-  <section class="stats">
-    <div class="stat">
-      <span class="num" id="cnt-rem">0</span>
-      <span class="lbl">남은 품목</span>
+  <!-- 목록 -->
+  <section id="shop-view" role="tabpanel" aria-labelledby="tab-shop">
+    <div class="searchbar" id="searchbar">
+      <label class="search" id="search-box">
+        <svg class="ico"><use href="#i-search"/></svg>
+        <span class="sr">물건 검색</span>
+        <input id="search-input" type="search" inputmode="search" autocomplete="off" enterkeyhint="search" placeholder="제품명·일본어명·매장 검색">
+        <button type="button" class="icon-btn" id="search-clear" data-act="search-clear" aria-label="검색어 지우기" hidden><svg class="ico"><use href="#i-x"/></svg></button>
+      </label>
+      <button type="button" class="btn-filter" id="filter-btn" data-act="open" data-sheet="filter"><svg class="ico"><use href="#i-sliders"/></svg>필터<span class="badge num" id="filter-n" hidden></span></button>
     </div>
-    <div class="stat">
-      <span class="num" id="sum-jpy">¥0</span>
-      <span class="lbl">전체 합계</span>
-      <span class="sub" id="sum-krw">약 0원</span>
+    <div class="city" id="city-grid" role="radiogroup" aria-label="도시"></div>
+    <div class="active-row" id="active-row" hidden></div>
+    <div class="result-line">
+      <p class="cnt" id="result-count" aria-live="polite"></p>
+      <button type="button" class="sort-btn" data-act="open" data-sheet="sort"><svg class="ico"><use href="#i-sort"/></svg><span id="sort-label"></span></button>
     </div>
-    <div class="stat">
-      <span class="num" id="bought-jpy">¥0</span>
-      <span class="lbl">담은/산 금액</span>
-    </div>
+    <p class="sort-note" id="sort-note" hidden><b>한국 대비 가성비순</b> — 한국 정식 판매가보다 <b>실제로 얼마나 싸게 사는지(절감액·원)</b>가 큰 순서예요. 절감액이 같으면 절감률이 높은 순. ①일본이 더 쌈 → ②한국과 비슷하거나 더 쌈 → ③한국 미판매 → ④비추·참고 순으로 내려갑니다. 환율 ¥1 = 9원 · 모든 가격은 税込(세금 포함) 기준이에요.</p>
+    <div class="list" id="list"></div>
+    <aside class="list-foot">
+      <p><b>목록에 없는 물건이 있나요?</b><br>링크나 캡처를 보내면 피클이 살 수 있는 곳·가격·설명·사진까지 찾아서 넣어 줘요.</p>
+      <a class="btn-pickle" href="prompt:일본쇼핑리스트에 물건 추가해 줘"><svg class="ico"><use href="#i-chat"/></svg>피클에게 링크·캡처 보내기</a>
+    </aside>
   </section>
 
-  <section class="buy-sum" id="buy-box"></section>
+  <!-- 바구니 -->
+  <section id="basket-view" class="view-narrow" role="tabpanel" aria-labelledby="tab-basket" hidden></section>
 
-  <section class="route" id="route-bp">
-    <div class="route-head">🧭 벳푸 쇼핑 동선 — 영업시간 순서대로</div>
-    <ol class="route-steps">
+  <!-- 비교·추천 -->
+  <section id="compare-view" class="view-narrow" role="tabpanel" aria-labelledby="tab-compare" hidden>
+    <div class="cmp-bar">
+      <label class="select"><span class="sr">비교·추천 그룹 고르기</span><select id="cmp-select"></select><svg class="ico"><use href="#i-chev"/></svg></label>
+    </div>
+    <p class="cmp-legend">그룹마다 추천 순서대로 놓았어요. 위에서부터 고르면 되고, 비추·참고는 맨 아래에 있어요.</p>
+    <div id="cmp-groups"></div>
+  </section>
+
+  <!-- 동선·매장 -->
+  <section id="guide-view" class="view-narrow" role="tabpanel" aria-labelledby="tab-guide" hidden>
+    <section class="g-sec">
+      <h2>벳푸 쇼핑 동선</h2>
+      <p class="g-sub">1/18~20 · 영업시간 순서대로</p>
+      <ol class="route-steps">
       <li><span class="rt-time">10:00~19:00</span><span class="rt-place"><b>토키와 벳푸점</b> — 로프트(동관 2F)·세리아(4F)·무인양품(1F)·코코카라파인 드럭(1F). <b>화장품·의류는 여기서 먼저!</b></span></li>
       <li><span class="rt-time">10:00~21:00</span><span class="rt-place"><b>유메타운 벳푸</b> — 칼디·다이소·드럭스토어(1F) / GU(2F) / 유니클로(3F). 저녁 9시까지 여유.</span></li>
       <li><span class="rt-time">21:00~새벽 2:00</span><span class="rt-place"><b>모리 드럭스토어 루카와점</b>(9:00~24:00) → <b>돈키호테 벳푸점</b>(9:00~02:00). 식후 마무리 쇼핑.</span></li>
     </ol>
     <p class="route-tip">낮에는 19시에 닫는 토키와·로프트를 먼저 돌고, 21시까지 하는 유메타운(칼디·다이소·GU·유니클로)으로 이동한 뒤 밤에 모리 드럭스토어·돈키호테에서 간식·의약품·생활용품을 채우면 하루에 다 볼 수 있어요. 돈키호테는 새벽 2시까지라 마지막 코스로 딱.</p>
-  </section>
-
-  <section class="route" id="route-fk">
-    <div class="route-head">🧭 후쿠오카 쇼핑 동선 — 하카타에서 텐진으로 (1/20~22)</div>
-    <ol class="route-steps">
-      <li><span class="rt-time">도착일<br>10:00~20:00</span><span class="rt-place"><b>하카타 한큐</b> B1F 식품·1F 화장품 — 하카타역 직결. 명품 화장품(슈에무라·디올·데코르테·SUQQU·RMK)과 선물 과자(하라다)를 여기서.</span></li>
-      <li><span class="rt-time">10:00~20:00</span><span class="rt-place"><b>미나 텐진</b> — 유니클로(1~2F)·GU(3F)·로프트(4F)·세리아(6F)·마츠키요(B1F). 옷·생활잡화를 한 건물에서.</span></li>
-      <li><span class="rt-time">10:00~21:00</span><span class="rt-place"><b>텐진 지하상가</b> — 칼디(동11번가)·러쉬(4번가)·마츠키요(서11번가·22:30까지). 비 오는 날도 OK.</span></li>
-      <li><span class="rt-time">24시간</span><span class="rt-place"><b>돈키호테 텐진본점·나카스점</b> — 마지막 밤에 간식·의약품·생활용품 몰아 담기. 나카스점은 나카스카와바타역 직결.</span></li>
-    </ol>
-    <p class="route-tip">후쿠오카는 벳푸보다 매장이 넓게 흩어져 있어요. 하카타역(한큐·아뮤플라자 Hands) → 지하철 3분 → 텐진(미나·지하상가) 순서로 묶으면 하루에 다 돌 수 있습니다. 백화점·로프트는 20시에 닫고, 돈키호테·마츠키요만 밤까지 열어요.</p>
-  </section>
-
-  <details class="verify">
-    <summary>🏬 벳푸 실제 입점 매장 (2026.12.15 재확인)</summary>
-    <div class="verify-body">
-      <div class="vfloor"><b>토키와 B1F</b><span>토키와 식품관(デパ地下) · 화과자·명품 코너 · 푸드코트 '유케무리요코초' · 족탕(고장으로 휴지)</span></div>
+      <details class="g-more">
+        <summary>벳푸 실제 입점 매장 (2026.12.15 재확인)<svg class="ico"><use href="#i-chev"/></svg></summary>
+        <div class="g-more-body"><div class="vfloor"><b>토키와 B1F</b><span>토키와 식품관(デパ地下) · 화과자·명품 코너 · 푸드코트 '유케무리요코초' · 족탕(고장으로 휴지)</span></div>
       <div class="vfloor"><b>토키와 1F</b><span>화장품·헬스&amp;뷰티(동관: 시세이도·에스티로더·클리닉·샤넬·클레드포·커버마크) · <b>무인양품</b> · <b>코코카라파인</b>(백화점 안 드럭스토어 · 10:00~19:00) · 오미야게·온센이치바(서관)</span></div>
       <div class="vfloor"><b>토키와 2F</b><span>백화점 의류 · <b>벳푸 로프트</b>(동관 2F · 763㎡·약 17,100품목 · 10:00~19:00 면세)</span></div>
       <div class="vfloor"><b>토키와 3F</b><span>에디온 · ABC마트 · 라이트온 · 주얼카페</span></div>
@@ -548,14 +611,22 @@
       <div class="vfloor"><b>벳푸 시내 드럭스토어</b><span><b>모리 드럭스토어</b> 4곳 — 루카와(벳푸역 도보 8분 · 9:00~24:00)·우에노구치·쓰루미·쇼엔 / 돈키호테 벳푸점(9:00~02:00) / 코코카라파인(토키와 1F)</span></div>
       <p class="vgap vok"><b>벳푸에 실제로 있음</b> — 로프트·세리아·무인양품(토키와 1F)·코코카라파인(토키와 1F)·다이소(유메타운 1F)·칼디(유메타운 1F)·GU(유메타운 2F)·유니클로(유메타운 3F)·돈키호테·모리 드럭스토어</p>
       <p class="vgap"><b>벳푸엔 없음</b> — 디올·슈에무라·스리(THREE)·폴앤조 등 백화점 화장품 → 오이타역 아뮤플라자 1F 'Fruit GATHERING' 또는 토키와 본점(오이타시) 1F · <b>러쉬는 벳푸에 없고 오이타역 아뮤플라자 2F</b>(10:00~20:00)에 있음, 후쿠오카는 텐진(天神地下街·파르코)·하카타(아뮤에스트). 오이타에 '아뮤플라자 로프트'·'PLAZA' 매장은 없음(오이타 로프트는 토키와 와사다타운 2F)</p>
-      <p class="vgap">토키와 벳푸점 지하·4층엔 다이소가 없습니다(지하는 식품관, 4층은 세리아). 로프트·드럭스토어는 품목별 재고 차이가 크니 원하는 색·사이즈는 방문 전 확인 — 벳푸 로프트 0977-23-6210, 토키와 벳푸점 0977-23-1111.</p>
-    </div>
-  </details>
-
-  <details class="verify" id="verify-fk">
-    <summary>✈️ 후쿠오카 실제 입점 매장 (2026.12.16 확인)</summary>
-    <div class="verify-body">
-      <div class="vfloor"><b>하카타 한큐</b><span>하카타역 직결 · 10:00~20:00(1/1 휴점·1/2 10:00~18:00) · <b>1F 화장품</b>: 슈에무라·디올·코스메 데코르테·SUQQU·RMK·샤넬·SK-II·시세이도·입생로랑·리파 / <b>B1F 식품</b>: 가토페스타 하라다·고디바·명란·과자</span></div>
+      <p class="vgap">토키와 벳푸점 지하·4층엔 다이소가 없습니다(지하는 식품관, 4층은 세리아). 로프트·드럭스토어는 품목별 재고 차이가 크니 원하는 색·사이즈는 방문 전 확인 — 벳푸 로프트 0977-23-6210, 토키와 벳푸점 0977-23-1111.</p></div>
+      </details>
+    </section>
+    <section class="g-sec">
+      <h2>후쿠오카 쇼핑 동선</h2>
+      <p class="g-sub">1/20~22 · 하카타에서 텐진으로</p>
+      <ol class="route-steps">
+      <li><span class="rt-time">도착일<br>10:00~20:00</span><span class="rt-place"><b>하카타 한큐</b> B1F 식품·1F 화장품 — 하카타역 직결. 명품 화장품(슈에무라·디올·데코르테·SUQQU·RMK)과 선물 과자(하라다)를 여기서.</span></li>
+      <li><span class="rt-time">10:00~20:00</span><span class="rt-place"><b>미나 텐진</b> — 유니클로(1~2F)·GU(3F)·로프트(4F)·세리아(6F)·마츠키요(B1F). 옷·생활잡화를 한 건물에서.</span></li>
+      <li><span class="rt-time">10:00~21:00</span><span class="rt-place"><b>텐진 지하상가</b> — 칼디(동11번가)·러쉬(4번가)·마츠키요(서11번가·22:30까지). 비 오는 날도 OK.</span></li>
+      <li><span class="rt-time">24시간</span><span class="rt-place"><b>돈키호테 텐진본점·나카스점</b> — 마지막 밤에 간식·의약품·생활용품 몰아 담기. 나카스점은 나카스카와바타역 직결.</span></li>
+    </ol>
+    <p class="route-tip">후쿠오카는 벳푸보다 매장이 넓게 흩어져 있어요. 하카타역(한큐·아뮤플라자 Hands) → 지하철 3분 → 텐진(미나·지하상가) 순서로 묶으면 하루에 다 돌 수 있습니다. 백화점·로프트는 20시에 닫고, 돈키호테·마츠키요만 밤까지 열어요.</p>
+      <details class="g-more">
+        <summary>후쿠오카 실제 입점 매장 (2026.12.16 확인)<svg class="ico"><use href="#i-chev"/></svg></summary>
+        <div class="g-more-body"><div class="vfloor"><b>하카타 한큐</b><span>하카타역 직결 · 10:00~20:00(1/1 휴점·1/2 10:00~18:00) · <b>1F 화장품</b>: 슈에무라·디올·코스메 데코르테·SUQQU·RMK·샤넬·SK-II·시세이도·입생로랑·리파 / <b>B1F 식품</b>: 가토페스타 하라다·고디바·명란·과자</span></div>
       <div class="vfloor"><b>미나 텐진</b><span>텐진 4-3-8 · 10:00~20:00(B1F 7:00~22:00) · 1~2F <b>유니클로</b> · 3F <b>GU</b> · 4F <b>텐진 로프트</b> · 6F <b>세리아</b> · B1F <b>마츠키요</b>·3COINS+plus</span></div>
       <div class="vfloor"><b>텐진 지하상가</b><span>10:00~20:00(점포별 상이) · <b>칼디</b> 동11번가(10:00~21:00) · <b>마츠키요</b> 서11번가(9:00~22:30) · <b>러쉬</b> 4번가(10:00~20:00) · 고디바·치롤·프레스버터샌드</span></div>
       <div class="vfloor"><b>아뮤플라자 하카타</b><span>하카타역 직결 · <b>Hands</b> 1~5F(10:00~20:00, 3F 코스메 약 6,000종) · <b>아뮤에스트 하카타</b>에 유니클로</span></div>
@@ -564,153 +635,93 @@
       <div class="vfloor"><b>드럭스토어</b><span><b>다이코쿠</b> 텐진빌딩점(9:05~22:20) · <b>드럭일레븐</b> 텐진켄고점·텐진이마이즈미점(10:00~23:00) · 마츠키요(미나 B1F·지하상가)</span></div>
       <div class="vfloor"><b>다이소·세리아</b><span><b>다이소</b> 라식 후쿠오카 텐진 9F(10:00~20:00) · 하카타 버스터미널 5F(9:00~21:00) · <b>세리아</b> 하카타 마루이(KITTE) 4F</span></div>
       <div class="vfloor"><b>몽벨·백화점</b><span><b>몽벨</b> 후쿠오카텐진점(텐진 2-4-38 1F · 10:30~21:00) · 캐널시티 2F / 백화점은 <b>하카타 한큐</b>·<b>이와타야</b>·<b>미쓰코시</b>(텐진)</span></div>
-      <p class="vgap vok"><b>벳푸에 없어 후쿠오카에서 사는 품목</b> — 슈에무라·디올·스리·데코르테·SUQQU·RMK·카네보 등 백화점 화장품, 러쉬, 몽벨, 스핀즈, 3COINS, 터프한 문구·잡화. 카드에 <b>♨️ 벳푸 미입점</b>으로 표시돼요.</p>
-      <p class="vgap">후쿠오카 공항 면세점은 국제선 3F 출국심사 후(7:00~최종편), 도착 1F은 8:00~21:00. 하카타 한큐·로프트는 20시에 닫으니 첫날 낮에 먼저 돌고, 밤은 돈키호테·마츠키요·다이코쿠로 채우세요.</p>
-    </div>
-  </details>
-
-  <div class="search-box empty" id="search-box">
-    <span class="search-ico">🔍</span>
-    <input id="search-input" type="search" inputmode="search" autocomplete="off" enterkeyhint="search"
-      placeholder="제품명·일본어명·설명·매장·카테고리 검색">
-    <button class="search-clear" id="search-clear" onclick="clearSearch()" aria-label="검색어 지우기">✕</button>
-  </div>
-  <div class="search-tip"><span class="tip-ico">💡</span><span><b>구매 전 팁:</b> '모구모(MOGUMO)' 앱으로 바코드나 제품 사진을 찍으면 일본어 제품명·사용법·성분·후기를 바로 한국어로 확인할 수 있으니 현지에서 사기 전에 한 번 더 검색해 보세요!</span></div>
-
-  <div class="filter-label">🗾 도시별 <span class="filter-hint">— 벳푸 1/18~20 · 후쿠오카 1/20~22</span></div>
-  <nav class="tabs" id="city-tabs">
-    <button class="tab city-tab active" data-city="all">전체 <span id="cnt-all"></span></button>
-    <button class="tab city-tab" data-city="beppu">♨️ 벳푸 (1/18~20) <span id="cnt-bp"></span></button>
-    <button class="tab city-tab" data-city="fukuoka">✈️ 후쿠오카 (1/20~22) <span id="cnt-fk"></span></button>
-    <button class="tab city-tab" data-city="fkuonly">✈️ 후쿠오카에서만 <span id="cnt-fku"></span></button>
-  </nav>
-
-  <div class="filter-label">🏬 살 수 있는 곳별</div>
-  <nav class="tabs" id="store-tabs">
-    <button class="tab active" data-store="all">전체 매장</button>
-    <button class="tab" data-store="donki">🐧 돈키호테</button>
-    <button class="tab" data-store="drug">💊 드럭스토어</button>
-    <button class="tab" data-store="mart">🛒 마트</button>
-    <button class="tab" data-store="dept">🏬 백화점·로프트</button>
-    <button class="tab" data-store="daiso">💯 다이소</button>
-    <button class="tab" data-store="muji">🧺 무인양품</button>
-    <button class="tab" data-store="kaldi">☕ 칼디</button>
-    <button class="tab" data-store="cvs">🏪 편의점</button>
-    <button class="tab" data-store="gu">👕 GU (유메타운 2F)</button>
-    <button class="tab" data-store="uniqlo">🧵 유니클로 (유메타운 3F)</button>
-    <button class="tab" data-store="other">✈️ 기타·공항·온천</button>
-  </nav>
-
-  <div class="filter-label">🏷️ 카테고리별</div>
-  <nav class="tabs" id="cat-tabs">
-    <button class="tab active" data-cat="all">전체</button>
-    <button class="tab" data-cat="skincare">🧴 기초화장품</button>
-    <button class="tab" data-cat="cleansing">🫧 얼굴 클렌징</button>
-    <button class="tab" data-cat="body">🛁 바디</button>
-    <button class="tab" data-cat="makeup">💄 색조화장품</button>
-    <button class="tab" data-cat="hair">💇 헤어</button>
-    <button class="tab" data-cat="med">💊 의약·건강</button>
-    <button class="tab" data-cat="oral">🦷 구강</button>
-    <button class="tab" data-cat="food">🍫 간식·식품</button>
-    <button class="tab" data-cat="etc">🧻 생활·잡화</button>
-    <button class="tab" data-cat="fashion">👗 의류·패션</button>
-  </nav>
-
-  <div class="filter-label">🔀 정렬</div>
-  <nav class="tabs" id="sort-tabs">
-    <button class="tab" data-sort="newest">🆕 등록순</button>
-    <button class="tab" data-sort="rec_jp">🔥 일본 강추순 (한국 미판매)</button>
-    <button class="tab" data-sort="kr_value">💸 한국 대비 가성비순</button>
-    <button class="tab active" data-sort="price_asc">💸 낮은 가격순 ↑</button>
-    <button class="tab" data-sort="price_desc">💎 높은 가격순 ↓</button>
-    <button class="tab" data-sort="default">📋 기본순</button>
-  </nav>
-
-  <div class="sort-note" id="sort-note" style="display:none;">💸 <b>한국 대비 가성비순</b> — 한국 정식 판매가보다 <b>실제로 얼마나 싸게 사는지(절감액·원)</b>가 큰 순서예요. 절감액이 같으면 절감률이 높은 순. ①일본이 더 쌈 → ②한국과 비슷하거나 더 쌈 → ③한국 미판매 → ④비추·참고 순으로 내려갑니다. 환율 ¥1 = 9원 · 모든 가격은 税込(세금 포함) 기준이에요.</div>
-
-  <main class="grid" id="list"></main>
-  </div>
-
-  <div id="basket-view" style="display:none"></div>
-
-  <div id="compare-view" style="display:none">
-    <div id="cmp-filter-bar"></div>
-    <div id="cmp-groups"></div>
-  </div>
+      <p class="vgap vok"><b>벳푸에 없어 후쿠오카에서 사는 품목</b> — 슈에무라·디올·스리·데코르테·SUQQU·RMK·카네보 등 백화점 화장품, 러쉬, 몽벨, 스핀즈, 3COINS, 터프한 문구·잡화. 카드에 <b>후쿠오카만</b>으로 표시돼요.</p>
+      <p class="vgap">후쿠오카 공항 면세점은 국제선 3F 출국심사 후(7:00~최종편), 도착 1F은 8:00~21:00. 하카타 한큐·로프트는 20시에 닫으니 첫날 낮에 먼저 돌고, 밤은 돈키호테·마츠키요·다이코쿠로 채우세요.</p></div>
+      </details>
+    </section>
+    <section class="g-sec">
+      <h2>사기 전에</h2>
+      <p class="g-text">'모구모(MOGUMO)' 앱으로 바코드나 제품 사진을 찍으면 일본어 제품명·사용법·성분·후기를 바로 한국어로 확인할 수 있으니 현지에서 사기 전에 한 번 더 검색해 보세요!</p>
+    </section>
+    <section class="g-sec">
+      <h2>이 목록에 대해</h2>
+      <p class="g-text">2027.01.18~01.22 · ♨️ 벳푸 1/18~20 + ✈️ 후쿠오카 1/20~22 · 유튜브 4편+쇼츠 7편 + X(트위터)·블로그 추천 정리 · 👗 스트레이트 체형 옷(유니클로 19·GU) · ☕ 칼디 24선 + 말똥 화장품 리스트 · 김치류·계절한정 6종 제외 <b>560종</b> · 가격 税込(세금 포함) 기준 · 매장 확인 2026.12.16 재점검</p>
+      <dl class="stats" id="guide-stats"></dl>
+    </section>
+  </section>
 </div>
 
-<div class="bottom-bar">
-  <a class="ask-btn" href="prompt:일본쇼핑리스트에 물건 추가해 줘">피클에게 링크·캡처 보내고 추가하기</a>
+<!-- 담은 합계 -->
+<div class="receipt" id="receipt" data-hidden>
+  <div class="r-text"><span class="r-n" id="r-n"></span><span class="r-sum"><b class="num" id="r-jpy"></b><span class="krw num" id="r-krw"></span></span></div>
+  <button type="button" class="r-go" id="r-go" data-act="mode" data-v="basket"><svg class="ico"><use href="#i-bag"/></svg>바구니</button>
 </div>
 
-<!-- Photo Zoom Modal -->
-<div class="modal-backdrop" id="photo-modal" onclick="this.classList.remove('open')">
-  <div class="modal-sheet" style="text-align:center;">
-    <div id="zoom-img" style="display:flex;justify-content:center;"></div>
-    <div id="zoom-cap" style="margin-top:8px;font-size:14px;font-weight:700;"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="scrim" id="scrim" data-act="close"></div>
+
+<!-- 필터 -->
+<div class="sheet" id="sheet-filter" role="dialog" aria-modal="true" aria-labelledby="sf-title" aria-hidden="true" tabindex="-1">
+  <div class="grab"></div>
+  <div class="sheet-head"><h2 id="sf-title">필터</h2><button type="button" class="icon-btn" data-act="close" aria-label="닫기"><svg class="ico"><use href="#i-x"/></svg></button></div>
+  <div class="sheet-body">
+    <h3>살 수 있는 곳</h3>
+    <div class="opt-grid" id="f-stores" role="radiogroup" aria-label="살 수 있는 곳"></div>
+    <h3>카테고리</h3>
+    <div class="opt-grid" id="f-cats" role="radiogroup" aria-label="카테고리"></div>
   </div>
+  <div class="sheet-foot"><button type="button" class="btn-ghost" data-act="reset-filters">초기화</button><button type="button" class="btn-primary" id="f-apply" data-act="close">결과 보기</button></div>
 </div>
 
-<!-- Add Item Modal -->
-<div class="modal-backdrop" id="add-modal" onclick="if(event.target===this)closeAddModal()">
-  <div class="modal-sheet">
-    <div class="modal-top">
-      <h3>🛍️ 쇼핑 항목 추가</h3>
-      <button class="close-btn" onclick="closeAddModal()">✕</button>
+<!-- 정렬 -->
+<div class="sheet" id="sheet-sort" role="dialog" aria-modal="true" aria-labelledby="ss-title" aria-hidden="true" tabindex="-1">
+  <div class="grab"></div>
+  <div class="sheet-head"><h2 id="ss-title">정렬</h2><button type="button" class="icon-btn" data-act="close" aria-label="닫기"><svg class="ico"><use href="#i-x"/></svg></button></div>
+  <div class="sheet-body"><div class="radio-list" id="sort-list" role="radiogroup" aria-labelledby="ss-title"></div></div>
+</div>
+
+<!-- 물건 추가 -->
+<div class="sheet" id="sheet-add" role="dialog" aria-modal="true" aria-labelledby="sa-title" aria-hidden="true" tabindex="-1">
+  <div class="grab"></div>
+  <div class="sheet-head"><h2 id="sa-title">물건 추가</h2><button type="button" class="icon-btn" data-act="close" aria-label="닫기"><svg class="ico"><use href="#i-x"/></svg></button></div>
+  <div class="sheet-body">
+    <div class="ask-box">
+      <p><b>피클에게 맡기기</b><br>링크나 캡처를 보내면 살 수 있는 곳·가격·설명·사진까지 찾아서 넣어 줘요.</p>
+      <a class="btn-pickle" href="prompt:일본쇼핑리스트에 물건 추가해 줘"><svg class="ico"><use href="#i-chat"/></svg>피클에게 링크·캡처 보내기</a>
     </div>
-    <div class="form-field">
-      <label>물건 이름</label>
-      <input type="text" id="f-name" placeholder="예: 로이스 생초콜릿">
+    <h3>직접 입력</h3>
+    <div class="form-field"><label for="f-name">물건 이름</label><input type="text" id="f-name" placeholder="예: 로이스 생초콜릿"></div>
+    <div class="form-row">
+      <div class="form-field"><label for="f-cat">카테고리</label>
+        <select id="f-cat">
+          <option value="skincare">기초화장품</option><option value="cleansing">얼굴 클렌징</option><option value="body">바디</option>
+          <option value="makeup">색조화장품</option><option value="hair">헤어</option><option value="med">의약·건강</option>
+          <option value="oral">구강</option><option value="food">간식·식품</option><option value="etc">생활·잡화</option><option value="fashion">의류·패션</option>
+        </select>
+      </div>
+      <div class="form-field"><label for="f-store-type">구매처 구분</label>
+        <select id="f-store-type">
+          <option value="donki">돈키호테</option><option value="drug">드럭스토어</option><option value="mart">마트</option>
+          <option value="dept">백화점·로프트</option><option value="daiso">다이소</option><option value="muji">무인양품</option>
+          <option value="kaldi">칼디</option><option value="cvs">편의점</option><option value="gu">GU (유메타운 2F)</option>
+          <option value="uniqlo">유니클로 (유메타운 3F)</option><option value="other">기타·공항·온천</option>
+        </select>
+      </div>
     </div>
-    <div class="form-field">
-      <label>카테고리</label>
-      <select id="f-cat">
-        <option value="skincare">🧴 기초화장품</option>
-        <option value="cleansing">🫧 얼굴 클렌징</option>
-        <option value="body">🛁 바디</option>
-        <option value="makeup">💄 색조화장품</option>
-        <option value="hair">💇 헤어</option>
-        <option value="med">💊 의약·건강</option>
-        <option value="oral">🦷 구강</option>
-        <option value="food">🍫 간식·식품</option>
-        <option value="etc">🧻 생활·잡화</option>
-        <option value="fashion">👗 의류·패션</option>
-      </select>
+    <div class="form-field"><label for="f-store">살 수 있는 곳 (매장)</label><input type="text" id="f-store" placeholder="예: 돈키호테 벳푸점, 유메타운 벳푸"></div>
+    <div class="form-row">
+      <div class="form-field"><label for="f-price">예상 가격 (엔)</label><input type="number" id="f-price" placeholder="예: 864" inputmode="numeric" min="0"></div>
+      <div class="form-field"><label for="f-desc">메모</label><input type="text" id="f-desc" placeholder="예: 오레 맛 추천"></div>
     </div>
-    <div class="form-field">
-      <label>주요 구매처 구분</label>
-      <select id="f-store-type">
-        <option value="donki">🐧 돈키호테</option>
-        <option value="drug">💊 드럭스토어</option>
-        <option value="mart">🛒 마트</option>
-        <option value="dept">🏬 백화점·로프트</option>
-        <option value="daiso">💯 다이소</option>
-        <option value="muji">🧺 무인양품</option>
-        <option value="kaldi">☕ 칼디</option>
-        <option value="cvs">🏪 편의점</option>
-        <option value="gu">👕 GU (유메타운 2F)</option>
-        <option value="uniqlo">🧵 유니클로 (유메타운 3F)</option>
-        <option value="other">✈️ 기타·공항·온천</option>
-      </select>
-    </div>
-    <div class="form-field">
-      <label>살 수 있는 곳 (구체적 매장)</label>
-      <input type="text" id="f-store" placeholder="예: 돈키호테 벳푸점, 유메타운 벳푸">
-    </div>
-    <div class="form-field">
-      <label>예상 가격 (엔 ¥)</label>
-      <input type="number" id="f-price" placeholder="예: 864" inputmode="numeric">
-    </div>
-    <div class="form-field">
-      <label>설명 / 메모</label>
-      <input type="text" id="f-desc" placeholder="예: 오레 맛 추천">
-    </div>
-    <div class="form-field">
-      <label>상품 사진 첨부 (선택)</label>
-      <input type="file" id="f-file" accept="image/*">
-    </div>
-    <button class="primary-btn" onclick="saveItem()">리스트에 추가</button>
+    <div class="form-field"><label for="f-file">사진 (선택)</label><input type="file" id="f-file" accept="image/*"></div>
+    <p class="form-err" id="f-err" hidden>물건 이름을 적어 주세요.</p>
   </div>
+  <div class="sheet-foot"><button type="button" class="btn-primary" data-act="save-item">리스트에 추가</button></div>
+</div>
+
+<!-- 사진 크게 보기 -->
+<div class="zoom" id="zoom" data-act="zoom-close" role="dialog" aria-modal="true" aria-label="사진 크게 보기">
+  <figure><div class="zimg" id="zoom-img"></div><figcaption id="zoom-cap"></figcaption></figure>
 </div>
 
 <script>
@@ -721,12 +732,65 @@ const PRESET_ITEMS = [{"id":"x_facetowel","cat":"etc","catLabel":"🧻 생활·�
 
 
 const CAT_LABELS = { skincare: "🧴 기초화장품", cleansing: "🫧 얼굴 클렌징", body: "🛁 바디", makeup: "💄 색조화장품", hair: "💇 헤어", med: "💊 의약·건강", oral: "🦷 구강", food: "🍫 간식·식품", etc: "🧻 생활·잡화", fashion: "👗 의류·패션" };
-let currentStore = "all";
-let currentCity = "all";   // all | beppu(1/18~20) | fukuoka(1/20~22)
-let currentCat = "all";
-let currentSort = "price_asc";
 
-// ── 🇰🇷 한국 대비 가성비 계산 ───────────────────────────────────
+// 비교·추천 그룹 (그룹마다 추천 순서대로 id를 넣고, 비추·참고는 warn에)
+const CMP_GROUPS = [{"e":"💧","t":"인공눈물·안약","ids":["x_lycee","v2_eyedrop","b_namida5","ex_qz_digiaipc","x_vrohto","x_sante","t1_c3cube","t1_lycee_contact","b_rohto_cool40","b_rohto_vita40","y_youjunsui","y_lycee_rich","ig4_meme"],"pick":"피클의 선택 — <b>일상·메이크업엔 로토 리세 글로우</b>(부드럽고 눈에 쏙), <b>렌즈 낀 채 촉촉함 오래 = 나미다 로토 드라이에이드 콘택트</b>, <b>무방부제·개별포장 = 나미다 로토 파이브</b>, <b>PC·스마트폰 장시간 = 로토 디지아이 PC</b>, <b>눈 피로 확실히 = V로토 프리미엄</b>. 11개나 되니 하나만 고르면 드라이에이드 콘택트 + V로토 조합. 렌즈를 낄 때는 <b>로토 me:me 수광동 장착액</b>(880엔)까지 있으면 더 편해요."},{"e":"🩸","t":"생리대","ids":["x_slimguard","x_centerin","yt_sofy_organic","s3_sofy_tampon","s3_sofy_syncro","ig4_sofy_sheet"],"pick":"피클의 선택 — <b>피부 자극 최소화·일본인 최애 = 소피 오가닉 코튼</b>(빨간 표기=슬림형), <b>양 많은 날엔 로리에 슬림가드</b>, <b>휴대·냄새 커버엔 소피 Center-in 금목서향</b>."},{"e":"✨","t":"미백세럼","ids":["v1_haku","v1_melanoshot","v1_obagi","so_melanocc_premium","gy_kansosan_brightening","yt_transino"],"pick":"피클의 선택 — <b>효과·신뢰 1순위는 하쿠 멜라노포커스 EV</b>(시세이도, 21년 1위). <b>절반 가격으로 코직산 제대로 = 원바이코세 멜라노샷 W</b>. 오바지 C10은 '원조' 상징성일 뿐 지금은 우선순위 낮음."},{"e":"🧼","t":"클렌징·세안","ids":["v1_shu","x_suisai_gold","sh_biore_oil","sh_bifesta","d_senka","m_kissme_cleanser","ex_cx_biore_clay","b_biore_gel","bb_curel_milk_cleanser","bb_norganic_gel","ig_orbis_oil","rb_curel_foam","gy_clayge_balm","so_arouge_cleansing","yt3_duo_black","ig4_softymo","ig4_rosette","md_suisai_pastewash","yt_naturedeau"],"pick":"피클의 선택 — <b>진짜 메이크업까지 = 슈에무라 알티움8∞</b>(한국 수입 중단, 백화점·면세), <b>여행·모공관리 = 수이사이 골드</b>, <b>10통 넘게 쓴 픽 = 비오레 퍼펙트 클렌징 오일</b>(젖은 손·얼굴도 OK), <b>아침 세안 편하게 = 비페스타 탄산포</b>(파랑·초록), <b>블랙헤드 = 비오레 딥클레이</b>. <b>2026 @cosme 1위 = 오르비스 더 클렌징 오일</b>(모공·메이크업 세정력 최고). <b>대용량 가성비 클렌징 오일 = 소프티모 스피디 230mL</b>(600엔대, 📸 @eunhalu_), <b>국민 세안제 = 로제트 세안파스타</b>(📸 @karen_kkultip \"5년 넘게 쓰는 중\", 548엔). ⚠️ <b>센카 퍼펙트 휩</b>은 피부과 의사들이 비추하는 클렌징 타입이고 @karen_kkultip도 '너무 당기고 건조'라 비추천 — 무난한 인기템이지만 참고용.","warn":["yt3_duo_black","d_senka"]},{"e":"🌞","t":"선크림","ids":["v1_biore","sh_biore_mist","v1_astalift","sh_skinaqua","s3_nivea_uv","yt2_pollu_uv_gel","ig4_by365","yt_elixir_uv"],"pick":"피클의 선택 — <b>눈시림 적은 데일리 = 비오레 아쿠아리치</b>, <b>외출 중 덧바르기 = 비오레 瞬感미스트 UV</b>(백탁·끈적임 없음), <b>톤업·모공 블러 = 아스타리프트 D-UV 톤업</b>, <b>수분크림처럼 = 스킨아쿠아 톤업 에센스</b>. 역할이 달라서 아쿠아리치 + 瞬感미스트 조합이 답. <b>일본인이 실제로 쓰는 = by365 선크림</b>(📸 @karen_kkultip — 가볍고 백탁 없음, 900엔대)."},{"e":"👄","t":"구내염","ids":["v2_mouth_oint","v2_aftach","s3_taisho_patch","yt_moalip"],"pick":"피클의 선택 — <b>바르는 게 편하면 다이쇼 구내염 연고 퀵케어</b>(트리암시놀론, 오라메디와 같은 성분, 오라메디보다 덜 아프다는 평). <b>앞쪽·볼 안쪽을 즉시 덮어 통증을 막으려면 아프타치A 패치</b>(목 안쪽 구내염까지 커버). ⚠️ <b>다이쇼 구내염 패치 퀵케어</b>는 누누(일본 7년 거주)가 ❌ 비추 표시 — 패치보다는 연고 쪽을 권합니다.","warn":["s3_taisho_patch"]},{"e":"🧴","t":"여드름·피부진정","ids":["v2_acne","yt2_care_no_cure","yt2_acnes_labo_spot","ex_mk_ihada_powder","yt_pair_acne"],"pick":"피클의 선택 — <b>여드름 자체를 잡으려면 안나자르베 에이스</b>(유황3%+레조르시놀, 한국 미수입), <b>닭살·모낭염엔 케어노큐아</b>(아린 ⭕ '2주에 싹'), <b>등·가슴 여드름엔 액네스25 메디컬 미스트</b>(종희비행기·타이거투어), <b>지성·홍조 진정 = 아누아 아젤라익 마스크</b>. ⚠️ <b>이하다 파우더는 헤블이 '바르고 여드름 폭발, 피부 답답'이라 ❌ 비추</b> — 돈키 직원 추천과 정반대 평가라 사기 전에 한 번 더 보세요.","warn":["ex_mk_ihada_powder"]},{"e":"💊","t":"상비약","ids":["v2_stoppa","b_otaigan","yt3_corack2","v2_breathcare","n_inochi","s3_otaisan_tab","s3_travelmin_c","bg_eve_threeshot","so_hibipro_lp","x_loxonin","yt_aneron","yt_muhi_patch","yt_ibokorori"],"pick":"피클의 선택 — <b>급똥 = 스톱파 EX</b>(물 없이, 30분 벌기), <b>과식·소화 = 오타이산</b>, <b>변비 = 코라크 II</b>(대휘 픽), <b>입냄새 = 브레스케어</b>, <b>PMS = 이노치노하하 화이트</b>. 여행 파우치에 이 다섯 개면 대부분 커버.","warn":[]},{"e":"✂️","t":"손톱깎이","ids":["b_feather","v2_kai","c_kiya"],"pick":"피클의 선택 — <b>가성비 = 페더(800엔)</b>, <b>선물·품질 = 카이 세키손로쿠 프리미엄</b>, <b>'30년 애착' 최상급 = 키야(KIYA)</b>. 선물용은 키야, 실사용은 페더가 답."},{"e":"🖌️","t":"화장 브러시","ids":["v2_brush","v2_picasso","cuxli_rosyrosa","ig4_rosyrosa_brush","md_rosyrosa_brush"],"pick":"피클의 선택 — <b>제대로 된 쿠마노 수제 브러시를 원하면 하쿠호도·치쿠호도</b>(오이타/후쿠오카 백화점). <b>가성비로 피카소 시그니처를 싸게 = 출국 면세점</b>(한국 8.5만 → 4.5만). 추가로 <b>로지로사 더블엔드 컨실러 브러시(770엔)</b> — 평붓+극소 붓 2단이라 쿠마·잡티 커버용(📸 @may._.mew), <b>로지로사 퍼프</b>는 \"100개 쟁여오라\"는 픽."},{"e":"🪮","t":"헤어 브러시·콤","ids":["t1_refa_brush","ex_cx_libecroom","ex_cx_refa_comb","md_salonia_kassacomb"],"pick":"피클의 선택 — <b>엉킨 머리·볼륨엔 리파 하트 브러시</b>(사쿠 픽 '찐은 꼬리빗이 아니라 이거', @_llxq7e도 강추). ⚠️ <b>리브크롭(11,880엔)과 리파 하트 콤은 누누·@rnrnrnrinna·@3iirnzlx_가 ❌</b> — '리브크롭만 있으면 충분, 하트 콤은 잘 부러지고 일본에선 디자인만 예쁘다는 이미지'라는 평. 둘 다 3만원 안팎이라 사기 전에 한 번 더.","warn":["ex_cx_libecroom","ex_cx_refa_comb"]},{"e":"💧","t":"헤어오일·세럼","ids":["ex_mk_ululis","yt2_scalpd_serum","yt2_melt_water","bb_refa_lockoil_bloom","rb_moton_hairmilk","rb_vt_reedle_brush","rb_kerastase_oil","rb_rmk_oil","gy_matsuyama_haircream","ex_mk_elujuda","ch_andhoney_oil","ig4_pluseau_oil","ig4_yolu_mist","ig4_momori_cream","md_elujuda_emulsion","md_beautylabo_milk","j9_cape_sky"],"pick":"피클의 선택 — <b>가성비·향 = 울리스 비타시(노란색) 1,450엔</b>('가격 싸고 향이 진짜 좋다'), <b>숱·두피 고민이면 스칼프D 보테 세럼</b>(아린 ⭕⭕ '두 달에 숱 회복'), <b>오일이 부담스러우면 melt 워터</b>(아린 픽). ⚠️ <b>앤허니 오일은 아린 ❌</b>(향만 좋고 머리결 개선 없음), <b>울리스 오일은 헤블 ❌</b>(기름지고 다음 날까지 떡짐), <b>엘주다 세럼은 한국이 더 싸서 비추</b> — 대신 츠바키·피노 마스크나 melt로. <b>미용사 추천 살롱 오일 = plus eau 헤어오일</b>(📸 @karen_kkultip), <b>자기 전 뿌리는 미스트 = YOLU 카무 나이트 부스터 미스트</b>(1,540엔), <b>복숭아 향으로 정리 = 모모리 헤어 크림</b>(800엔).","warn":["ex_mk_elujuda","ch_andhoney_oil"]},{"e":"💈","t":"헤어·향","ids":["t1_kao_spray","yt2_tsubaki_mask","bb_jill_head","sh_nizel_veil","sh_nizel_jelly","yt2_diane_dryshampoo","p_samurai","sh_product_wax","p_momori","p_macherie","cuxli_orbis","bb_pluseau_lypo","bb_milbon_melty","rb_melt_shampoo","gy_andhoney_melty","rb_medicube_brush","ig4_thalasso","ig4_tmr","x_aujua","yt_fino","x_aiam_ch8"],"pick":"피클의 선택 — <b>고정력 = 카오 케이프 보라</b>(쇼츠 픽, '한국 스프레이와 차원이 다르다'), <b>손상모·향 = 츠바키 프리미엄EX 리페어 마스크</b>(아린 ⭕, 피노 대체), <b>두피에 향이 오래 = 질스튜어트 딥 헤드 클렌즈</b>(아린, 향 2일 지속), <b>고데기 유지 = 니제르 홀드피트 베일</b>(미세 안개라 안 딱딱해짐), <b>웨트 단발 = 니제르 젤리 M</b>. <b>살롱급 데일리 케어 = 에이트 더 달라소 모로칸 뷰티 081 샴푸+3in1 트리트먼트</b>(1,480엔) · <b>+tmr 스무스 트리트먼트</b>(1,320엔).","warn":[]},{"e":"🌟","t":"하이라이터","ids":["t1_cezanne_hi","p_cezanne_pearl","cx2_canmake_moonglow","t1_canmake_high","ig4_judydoll_high","ig4_colorrose"],"pick":"피클의 선택 — <b>칙칙함·다크서클·팔자주름엔 세잔느 톤 필터 01 무펄</b>(@3sunii3 강추, @nico__miel은 02 필터 핑크 — 일본에서도 구하기 힘들어 '발견하면 쟁여'), <b>화려한 윤광 = 세잔느 펄 글로우 01 샴페인 베이지</b>(coxlus 인생템). ⚠️ <b>캔메이크 하이라이터는 @3iirnzlx_ '하이라이트는 한국 화장품이 낫다' ❌</b> — 비싼 돈 주고 살 이유 없음. <b>가성비 광 = 컬러로즈 02 스나하마 샴페인·주디돌 오라무스 03</b>(📸 @may._.mew).","warn":["t1_canmake_high"]},{"e":"🧽","t":"파우더·마무리","ids":["ex_cx_canmake_veil","cx2_cezanne_urufuwa","t1_canmake_powder","ex_mk_babypowder","y_suppin","d_canmake_secret","cuxli_cezanne_powder"],"pick":"피클의 선택 — <b>맑은 마무리 1픽 = 캔메이크 클리어 베일 01</b>(누누 ⭕ '마무리감이 맑고 화장도 잘 안 무너짐'), <b>모공 요철·데코르테 대안 = 세잔느 우루후와 03 루센트 클리어</b>, <b>밤·여행 민낯 파우더 = 클럽 슷핀</b>(바르고 자도 됨). 캔메이크 마시멜로는 케이스가 커서 거울 보기 편함.","warn":[]},{"e":"👁️","t":"아이라이너·마스카라","ids":["yt3_loveliner_r5","t1_canmake_liner","m_kate_liner","ex_cx_quick_lash","t1_mascara","cx2_cezanne_futae30","nc_minum_liner","bg_yutori_liner","y_canmake_metallook","m_chiikawa_liner","bg_canmake_lash_remover","bg_heroine_remover","ig4_dejavu","d_shiseido_curler"],"pick":"피클의 선택 — <b>번짐 없이 하루 종일 = 러브라이너 R5</b>(헤블 '20개 이상 산 1픽', 0.01mm 극세필), <b>가성비·뒷트임 = 캔메이크 크리미터치</b>(사쿠·쇼츠 픽, coxlus도 '일본인들이 다 좋아하는 제품'), <b>마스카라 = 히로인메이크 인생 마스카라</b>, <b>컬링 오래 = 캔메이크 퀵래쉬컬</b>, <b>속눈썹 영양 = 마죠리카 래시 젤리</b>. <b>마스카라 = 데자뷰 라쉬니스타 롱</b>(📸 @karen_kkultip), <b>점막 라이너까지 = 캔메이크 크리미 터치 라이너 05 허니핑크</b>(715엔 · 일본 신포장 「とろけるジェルライナー」와 같은 제품).","warn":[]},{"e":"👁️","t":"속눈썹영양제","ids":["bb_majolica_lash_prem","sh_majolica_lash","gy_lashaddict"],"pick":"피클의 선택 — <b>하나만 산다면 마죠리카 마죠르카 래쉬 젤리 드롭 EX 프리미엄</b>(2,420엔, 미용성분 20종·모발 팽윤 성분, 𝕏 @03fmfm12 '2026 베스트바이 — 일반 말고 무조건 프리미엄', 색소침착 성분 없어 안심). <b>1,200엔대 입문·눈 예민 = 같은 라인 래시 젤리 드롭 롱</b>(7종, 🎬 밤과장 픽 — 눈시림 적고 눈곱 안 낌). <b>고효능·최고가 = 라쉬어딕트</b>(@cosme 2026 속눈썹 미용액 1위, 𝕏 @GiBY7ltqy '속눈썹은 결국 이거') — 다만 공식 정가가 5mL 11,000엔·살롱/공식몰 판매라, 매대의 1,980엔 표기는 용량·정품을 먼저 확인하세요. 2026.7 마죠르카 프리미엄은 '롱 프리미엄'(2,640엔)으로 리뉴얼돼 매장엔 신형만 있을 수 있어요. 마스카라·리무버는 위 <b>아이라이너·마스카라</b> 그룹에서.","warn":[]},{"e":"💨","t":"픽서·프라이머","ids":["v2_primer","v2_fixmist","bb_vim_primer","y_fixer","ex_cx_poreless","rb_sonatural_fixer","ex_cx_makekeep_mist","j9_chacott_cool"],"pick":"피클의 선택 — <b>화장 전 땀·피지 방어 = 코세 메이크킵 프라이머</b>, <b>마무리 고정 가성비 = 세잔느 메이크픽스 미스트</b>(600엔대). 픽서는 고정 전에 눈물 흘리면 자국 나니 조심. ⚠️ <b>코세 메이크킵 미스트 EX+는 @coxlus ✕</b> — '픽서 원조일 뿐 지금은 더 좋은 게 많다'(토모토모는 흰색 3통을 다 쓸 만큼 애용, 평가 갈림).","warn":["ex_cx_makekeep_mist"]},{"e":"💋","t":"립","ids":["x26_chanel_duo","x26_kanebo_rouge","x26_kate_lipmonster","ex_cx_muice","bb_decorte_tint","ig_rmk_dewy","x_ysl_plumper44","ex_mk_peony","d_canmake_tint","ex_cx_bihini","m_gillette","t1_lipfondue","ex_cx_mellow_dew","ig4_nenmaku","ig4_mansol_lip","md_revlon_sugarsrub","rb_dior_lipglow_oil"],"pick":"피클의 선택 — <b>선물·특별한 날 = 샤넬 르루쥬 듀오(면세)</b>, <b>데일리 = 케이트 립몬스터·캔메이크 무치푸루</b>, <b>글로시·플럼핑 = muice 츄루 립</b>. ⚠️ <b>멘소래담 립퐁듀는 누누 ❌</b>('글쎄·돈값할까' — 토모토모는 '플럼퍼' 버전만 ⭕), <b>캔메이크 멜로우 듀도 누누 ❌</b>('뮤드 립마스크와 존똑'). <b>점막 컬러 립 = 비세 넨마쿠 페이크 루주 II</b>(1,650엔), <b>가성비 약용 립밤 = 멘소래담 메디케이티드 립스틱 98엔</b>(📸 @karen_kkultip).","warn":["t1_lipfondue","ex_cx_mellow_dew"]},{"e":"🍑","t":"치크·블러셔","ids":["sh_sheglam_blush","sh_excel_blush","ex_cx_cream_cheek","cx2_cezanne_cheek03","bg_aztk_cheek","ig4_judydoll_blush","ig4_pyt_blush"],"pick":"피클의 선택 — <b>발색·멀티 = 시글램 컬러블룸 리퀴드 블러셔</b>(볼·입술·눈 아래, 인기색은 품절 잦음), <b>디올 감성 = 엑셀 오라틱 블러시</b>(브러시 내장, 쿨톤은 AB), <b>가성비 = 캔메이크 크림치크</b>(coxlus '저렴해서 가성비 추천'). <b>러블리 핑크 = 주디돌 와가마마 치크 05</b>, <b>물광 리퀴드 = PYT 블러셔 04</b>(📸 @may._.mew)."},{"e":"🎨","t":"아이섀도·팔레트","ids":["sh_excel_shadow","t1_dior","ex_mk_canmake_lame","bb_snidel_eye07","cx2_canmake_eyebase_pp","ig_decorte_eye","ig_elegance_eye","md_canmake_plumpuku","y_majolica","p_canmake_shadow"],"pick":"피클의 선택 — <b>디올 저렴이 = 엑셀 스키니 리치 4색</b>(습식이라 손가락으로도 발림), <b>제대로 = 디올 팔레트(면세)</b>, <b>잼메용 = 캔메이크 라메마니아 03 슈가유니콘</b>(일본 코덕 붐업). <b>2026 @cosme 1위 = 코스메 데코르테 스킨 섀도우</b>(벳푸 미입점 — 오이타 토키와 본점·후쿠오카 백화점), <b>LIPS 대상 = 엘레강스 파르페 쿨루르</b>."},{"e":"👁️","t":"눈가 케어","ids":["sh_lululun_eye","bg_sana_vibrating","ex_cx_sana_eye","gy_vt_eye_lifter","md_country_stream_eye","th_kumargic"],"pick":"피클의 선택 — <b>자기 전 붙이는 눈가 패치 = 루루룬 하이드라 아이 필러</b>(폰 보는 사람 필수템), <b>붓기·흡수력 = 나메라카혼포 진동 마사지 아이크림</b>(@dead_assistant '일녀들 사이 하입, 돈키에만 팔아요' — 일반 제품 말고 진동 헤드 달린 것), <b>가성비 크림 = 사나 두유 아이크림</b>(coxlus '가격 대비 괜찮다').","warn":[]},{"e":"🧖","t":"마스크팩","ids":["p_lululun","sh_lululun_ex","ig_anua_mask_pdrn","y_gomene","p_kose_mask","ex_cx_3coins_mask","y_anuamask","y_skinpad","ex_cx_carena","yt_quality1st","ig4_yunth","nunu_lululun_az","sh_momopuri","bg_wonjungyo_pack"],"pick":"피클의 선택 — <b>향·물광 = 루루룬 복숭아</b>, <b>에센스 듬뿍 = 루루룬 하이드라 EX</b>(니서 픽, 여행 중 매일), <b>다음날 찰진 피부 = 고멘네 스하다</b>, <b>지성·여드름 = 아누아 아젤라익</b>. ⚠️ <b>케어나 쌀 마스크는 누누·@rnrnrnrinna ❌</b>('더 좋은 팩이 한국에 많아'), <b>퀄리티퍼스트 더마 레이저는 헤블 ❌</b>(턱 위치 안 맞고 따가움) — 대신 루루룬이 답. <b>비타민C 100 마스크 = 유스(Yunth) 퓨어 비타민C 100</b>(7매 1,980엔, 📸 @karen_kkultip).","warn":["ex_cx_carena","yt_quality1st"]},{"e":"🧴","t":"핸드·바디 보습","ids":["ex_cx_atrix","yt3_nivea_cream","k_curel","sh_mansoledam","yt2_nivea_bodywash","so_atrix_premium_hand","s3_bioreu_milk","cuxli_curel_cream","ex_cx_kanso_mist","gy_skincotton_hand","so_carecera_lotion","so_avene_trixera","so_avene_coldcream","bg_curel_bathtime","bg_yuskin","yt2_decorte_kimono","yt2_pollu_body_milk","p_pelican_lotion","k_koenrich","so_landrin_bodymilk","p_fiance","j9_curel_balm"],"pick":"피클의 선택 — <b>샤워 후 바로 = 큐렐 걸어쓰는 로션</b>(무향·아토피 부위도 안 따가움), <b>손 자주 씻으면 아토릭스 뷰티차지</b>(누누 ⭕), <b>온몸 가성비 = 니베아 크림 대관 599엔</b>(대휘 '라메르 대체'), <b>튼 손 진정 = 맨소레담 핸드베일</b>. ⚠️ <b>코엔리치 Q10 핸드크림은 누누 ❌</b>('글쎄·돈값할까') — @realkimchiboy는 '20년째 쓰는 사람이 수두룩'이라 평이 갈립니다.","warn":["k_koenrich"]},{"e":"🫧","t":"스킨케어·보습","ids":["ex_mk_curel_spray","ex_cx_touver","ex_cx_carecera","ex_cx_elixir","ig_kanebo_day2","ig_skii_renew","ig_elixir_wrinkle","ig_dprog_lotion","ig_sofina_night","ig_sofina_basic","bb_drk_abcg","bb_acseine_ad","rb_ultimune","rb_sofina_ip_serum","yt3_gokujyun_cream","ex_cx_muji_retinol","v1_dprogram","v2_azelaic","yt_elixir_mist","b_calami","b_biore_nosepack"],"pick":"피클의 선택 — <b>기초 미스트 = 큐렐 딥모이스처 스프레이</b>(누누 '아벤느보다 좋다'), <b>믿는 브랜드 = 투베르 GA 로션·케어세라 AP 크림</b>(누누 ⭕⭕⭕), <b>가성비 화장수 = 엘릭실 마스크 인 고보습</b>(시세이도 기술력, 액체류라 위탁). ⚠️ <b>무인양품 고농도 레티놀은 누누 ❌</b>('무인양품에선 식품을 사라'), 하다라보 고쿠쥰 크림은 헤블 '세모템'.","warn":["ex_cx_muji_retinol"]},{"e":"🍫","t":"초콜릿·기념품","ids":["f_royce","f_shiroi","f_royce_chips","sh_royce_baton","sh_wagashi_set","f_tokyo_banana","bly_sugar","sh_kamakura_dora","s3_ny_cheese","bg_noixdebour","bg_tokyo_milk_cheese","yt2_lotte_ramy","th_harada","p3_royce_pistache","p3_royce_chip"],"pick":"피클의 선택 — <b>실패 없는 선물 1순위 = 로이즈 생초콜릿(오리지널·카라멜)</b>, <b>단짠 = 로이즈 감자칩</b>, <b>고급 쿠키 = 시로이코이비토</b>, <b>로이즈 바톤 = 커피와</b>, <b>어르신 선물 = 장인의 밤 화과자</b>(영상에선 브랜드 미확인 — 매장에 사진 보여주기). 전부 후쿠오카 공항·백화점 면세.","warn":[]},{"e":"🍫","t":"초콜릿·컵과자","ids":["ex_qz_meltykiss","ex_qz_morinaga_bake","ex_qz_galbo","ex_qz_blackthunder","s3_alfort_147","s3_alfort_vanilla","s3_toppo_berry"],"pick":"피클의 선택 — <b>겨울 한정 = 메이지 멜티키스</b>(입에서 녹는 생초콜릿), <b>구운 초콜릿 = BAKE 야키쵸코</b>, <b>한입 국민 초콜릿 = 브라크선더(초코감 200%)</b>·<b>갈보</b>. 전부 150~300엔대 — 편의점·돈키에서 집어오는 잔심부름템."},{"e":"🍰","t":"편의점 디저트","ids":["c_souffle","c_mochiroll","c_brulee","c_rollcake","c_mochipuyo","s3_karaage_kun","th_luna","th_morinaga","t1_brulee7","d_minipudding","p_ice","c_egg_onigiri","n_yakiimo"],"pick":"피클의 선택 — <b>하나만 먹는다면 패밀리마트 수플레 푸딩</b>, <b>쫀득 크림이면 로손 모찌食感 롤</b>, <b>달달 마무리 = 크림 브륄레</b>.","warn":[]},{"e":"🍬","t":"젤리·캔디","ids":["d_pettucine","c_petagu","p_mintea","c_chocotto","p_macamoto","p_puccho","bg_kanro_puregumi","bg_uha_gumisuppli_c","th_kirafuwa","th_bontan","th_kinako","d_salt_tomato","p3_orenomilk"],"pick":"피클의 선택 — <b>무조건 페투치네 구미</b>(어떤 맛이든 성공), <b>중독성 = 노벨 페타구 포도</b>, <b>향·캔디 = 칼피스 민티아 브리즈</b>(알 큰 버전), <b>식감 신기 = 초콧토 샤인머스캣</b>. 대량 쟁여는 페투치네.","warn":[]},{"e":"🍪","t":"과자","ids":["d_jagariko","d_morinaga","d_kitkat","d_hunwari","p_matcha","ex_qz_langue_roll","ex_qz_lumando","ex_qz_millefas","ex_qz_pakila","ex_qz_zeitaku_lumando","ex_qz_uha_osatsu","ex_qz_seika_caramel","th_cheetara","th_avocado","p3_yakiebi","p3_scone"],"pick":"피클의 선택 — <b>선물 = 킷캣(말차·사쿠라)</b>, <b>맥주 안주 = 자가리코 봉지</b>·<b>칼디 야키에다마메</b>, <b>커피 곁들임 = 모리나가 베이크 치즈</b>, <b>버터 향 = 부르봉 제츠루 랑그롤</b>, <b>고구마 = 칼디 시오켄피</b>·<b>세이카 사츠마이모 캬라멜</b>, <b>표고 스낵 = 칼디 오레시이타케</b>. 부르봉 6종은 170~250엔대라 여러 개 집어오기 좋아요.","warn":[]},{"e":"🍜","t":"집에서 일본맛","ids":["d_ichiran","p3_sugumen","p3_hotate","d_curry","c_donbei","bb_kaldi_pakchee","th_maratang","cr_wakame","cr_ippei","cr_butakimu","cr_akamidori","cr_nakamoto","cr_santouka","cr_chilitomato","cr_ippudo","p3_cookdo","s3_pokemon_ocha","d_furikake"],"pick":"피클의 선택 — <b>라멘은 이치란 키트</b>(가게와 꽤 비슷), <b>카레는 골든커리 중간맛</b>(꾸덕하고 진함), <b>가볍게 = 돈베이 키츠네 우동</b>.","warn":[]},{"e":"🧂","t":"양념·소스·음료","ids":["sh_ebara","yt3_kyuuri_umatare","s3_teraoka_tamago","sh_yuzukosho","s3_momoya_rayu","s3_kaldi_portion","s3_daiso_gyoza","s3_milky_whip","sh_gaban_pepper","sh_moheji_peach","sh_ucc_meister","th_furikake","th_lipton","th_pepsi","x_momoya_negiyu","x_goma_ninniku","tt_kaldi_lemonade","yt_jojoen_salad"],"pick":"피클의 선택 — <b>야키니쿠엔 에바라 黄金の味 간마구치</b>(한국 소스보다 훨씬 달달), <b>계란밥엔 테라오카 타마고 간장</b>(모모야 라유와 같이 — 대휘), <b>오이·샐러드엔 쿠바라 오이 우마타레</b>(대휘 픽 291엔), <b>유즈코쇼 = 닭꼬치·삼겹살</b>(마요네즈와 섞으면 청양마요), <b>갸반 통후추 청통 = 라멘집 그 통</b>(100g 소형도 있음).","warn":[]},{"e":"🌿","t":"2030 X 스킨케어 트렌드","ids":["x26_matsuyama","x26_kneipp","x26_anua_pdrn"],"pick":"피클의 선택 — <b>수부지·저자극 = 마츠야마유지 아미노산 젤</b>, <b>멀티 보습 = 쿠나이프 비오 오일</b>, <b>물광 베이스 = 아누아 PDRN 세럼</b>(한국가 비교 필수), <b>아토피·샤워 직후 = 큐렐 바디로션</b>."},{"e":"✨","t":"2030 X 베이스·치크","ids":["x26_decorte_palette","x26_suqqu_blush","x26_integrate_fdt","x26_tirtir_glow"],"pick":"피클의 선택 — <b>다크·잡티 커버 = 코스메 데코르테 팔레트</b>, <b>여리여리 수채화 치크 = SUQQU 블러링 블러시</b>(후쿠오카 경유 시 강추), <b>수정화장 가성비 = 인테그레이트 파우더 파데</b>, <b>촉촉 광채 = 티르티르 글로우 쿠션</b>."},{"e":"🧣","t":"겨울 보온·수면 (누누 픽)","ids":["nunu_kotatsu","yt2_mediqtto","nunu_bakune","d_megurism","b_gorilla","s3_perorin_wakan","bg_azuki_arm","s3_salonpas_ae","s3_netsusama","yt_kyusoku","yt3_netsusama_eyemask","th_montbell","bb_nitori_roller"],"pick":"피클의 선택 — <b>발 시림 = 오카모토 마루데 코타츠 양말</b>(누누 ⭕⭕⭕ 강추), <b>여행 후 다리 붓기·피로 = 메디큐토 자면서 신는 압박스타킹</b>(아린 ⭕ — 휴족시간 대체), <b>목 건조 = 노도누루 젖은 마스크</b>(누누 ⭕), <b>눈 피로 = 메구리즘</b>(가성비) 또는 <b>BAKUNE 아이마스크</b>(후쿠오카 경유 시). ⚠️ <b>휴족시간은 아린 ❌</b>('일회용·가성비↓'), <b>네츠사마 젤 아이마스크는 헤블 ❌</b>('눈 위에 파스, 너무 차갑고 금방 떨어짐').","warn":["yt_kyusoku","yt3_netsusama_eyemask"]},{"e":"🚽","t":"화장실·탈취","ids":["ex_cx_kobayashi_drop","p_cosotto","p_sawaday","tt_osudake_vape","b_anpanman"],"pick":"피클의 선택 — <b>한두 방울 = 고바야시 1滴 소취겐</b>(coxlus '최고 — 내가 쓰고 바로 들어와도 걱정 없음'). <b>볼일 후 = 코소토 미스트</b>(돈키 똥템보다 낫다는 평), <b>은은한 방향 = 사와데</b>."},{"e":"🏠","t":"생활용품","ids":["sh_saran","sh_look_kun","ex_cx_kabeppy","so_curel_bathmilk","so_onpo_mori","so_matsukiyo_yakusou","yt2_laundrin_mist","yt2_bath_roman","yt2_skin_vape","x_facetowel","s3_panda_towel","b_careleaves","v2_parasol","v2_delfonics","v2_kurutoga","tt_montbell_wallet","bb_feiler_neko","v1_usuhari"],"pick":"피클의 선택 — <b>사란랩 = '여덟 통째 쓸 정도' 픽</b>(가볍고 안 찢어짐), <b>욕실 곰팡이 = 룩 훈연제</b>(두 달에 한 번 피우면 핑크 물때까지), <b>밀대 세워두기 = 카베피 MAX</b>."},{"e":"🍳","t":"주방·세정","ids":["sh_utamaro_cleaner","ex_cx_marna_paddle","sh_kamenoko","bg_quickle_homereset","bg_kitchen_magiclin","sh_kyukutto","bg_kyukutto_clear"],"pick":"피클의 선택 — <b>만능 클리너 = 우타마로 클리너</b>(누누 ⭕⭕⭕, 중성인데 기름때·물때 강함), <b>밥주걱 = MARNA 극 밥주걱</b>(누누 ⭕⭕⭕), <b>주방세제 = 큐큐토</b>(짜서 쓰는 타입, 거품·헹굼 빨라 물절약). ⚠️ <b>큐큐토 CLEAR 거품 스프레이는 누누 ❌❌❌</b> — 일반 큐큐토와 다른 제품이니 헷갈리지 마세요.","warn":["bg_kyukutto_clear"]},{"e":"⚡","t":"피로회복·영양제 (약사 픽 vs 유명템)","ids":["yt3_hepalyze","yt_kyoleopin_w","yt3_chondroitin","yt_crema_exp","yt_alinamin_ex","yt2_dhc_ukon","yt3_uha_nmn10000","p3_yunker","yt2_ukon_chikara","yt2_mukumi_lemon","bb_aojiru","yt_bofutsushosan"],"pick":"피클의 선택 — <b>술 마시는 날 = 헤파리제 플러스 II</b>(대휘 추천 NO.1 '달고 사는' 간 영양제), <b>일본인 실제 최애 = 키요레오핀 w</b>(약사 1픽, 숙성 마늘+비타민), <b>부모님 관절 선물 = 콘드로이친 ZS정</b>(대휘 효도템 1픽), <b>눈·어깨·허리 피로 가성비 = 크레마에이스 EXP</b>(아리나민 EX와 성분 100% 동일한 반값).","warn":[]},{"e":"🧺","t":"세탁비즈·젤볼·유연제","ids":["p3_lenor_jewel","p3_ariel","p3_bold","p3_laundrin_camomile","p3_lenor_audlux","p3_laundrin_greentea","p_laurier","t1_sarasaty","n_shimitore"],"pick":"피클의 선택 — <b>향만 더하고 싶으면 레노아 아로마쥴 향기비즈</b>(평소 세제·유연제에 같이), <b>하나로 끝 = 아리에르 바이오사이언스 젤볼 4D</b>(세정+항균+실내건조 향, 12개 470엔), <b>향+유연제 = 볼드 젤볼 4D</b>, <b>섬유유연제는 랜드린 카모마일 티</b>(@cona_anoco 픽). ⚠️ <b>우타마로 세탁비누는 누누 ❌</b> — 얼룩 세탁은 어택 ZERO 스틱이 실사용 1픽.","warn":["sh_utamaro_soap"]},{"e":"🧺","t":"세탁·얼룩","ids":["ex_cx_attack_zero","sh_utamaro_soap"],"pick":"피클의 선택 — <b>계량 없이 툭 = 어택 ZERO 퍼펙트 스틱</b>(coxlus 실사용 추천). ⚠️ <b>우타마로 세탁비누는 누누 ❌</b>('글쎄·돈값할까') — 목깃·흰옷 얼룩용으로만 쓰고 주력은 어택 ZERO.","warn":["sh_utamaro_soap"]},{"e":"🎀","t":"캐릭터·선물 잡화","ids":["t1_chiikawa_tin","t1_cake_tin","m_sanrio_puff","d_sanrio_coin","p_sanrio_bath","p_spinns","rb_iittala_mug"],"pick":"피클의 선택 — <b>3~4천원대 실용 선물 = 산리오 쿠션 퍼프</b>, <b>과자 들은 틴케이스 = 치이카와/케이크</b>, <b>동전지갑 = 다이소 산리오</b>, <b>배쓰밤 = 다이소</b>, <b>가방·잡화는 스핀즈</b>(후쿠오카)."},{"e":"🥘","t":"다시·육수 (명품 카야노야 vs 가성비)","ids":["tt_kayanoya","x_umami_dashi"],"pick":"피클의 선택 — <b>선물용·깊은 국물 요리 = 카야노야 아고다시</b>(구운 날치+가쓰오+다시마 4종 배합 명품 티백, 2,268엔), <b>가성비 국물요리 = 돈키호테 우마미 다시팩</b>(36봉 598엔 황금 대용량), <b>파스타·감칠맛 = 칼디 시지미 조개 스프</b>."},{"e":"🤧","t":"코막힘·목 건조","ids":["yt3_nazal_lavender","nunu_nodonuru","yt_ryukakusan","yt3_nodonuru_spray"],"pick":"피클의 선택 — <b>코막힘 = 나자르 스프레이 라벤더</b>(헤블 '자극이 덜해 다섯 개째 재구매'), <b>목 건조·기침 = 노도누루 젖은 마스크</b>(자기 전 10시간), <b>목 칼칼 = 류카쿠산 노도스킷리</b>. ⚠️ <b>노도누루 스프레이B는 대휘 ❌</b>('목 통증에 뚜렷한 효과 못 느낌, 국내 목앤이 낫다').","warn":["yt3_nodonuru_spray"]},{"e":"🦶","t":"발·힙 케어","ids":["yt3_butenarock_soap","tt_namerakato","d_pelican","th_footsup","so_inouenohaha_kairo"],"pick":"피클의 선택 — <b>발 냄새·무좀 예방 = 부테나로크Vα 발 씻는 비누</b>(무향 약용, 승무원 픽), <b>발뒤꿈치 갈라짐 = 나메라카카토 보습 스틱</b>, <b>엉덩이 각질 = 펠리칸 恋するおしり 힙케어 소프</b>(제니 템, 호불호 있음).","warn":[]},{"e":"🥃","t":"주류·사케 (위탁수하물)","ids":["yt3_kakubin","f_dassai"],"pick":"피클의 선택 — <b>하이볼용 = 산토리 가쿠빈 700ml</b>(한국보다 저렴, 돈키 주류 코너), <b>선물·냉장 = 닷사이 준마이 다이긴죠 23</b>. 액체는 기내 반입 불가 — 위탁수하물 2L·면세 한도 확인."},{"e":"🚿","t":"입욕제·발한","ids":["ig4_bakkanto","ig4_germanium","ig4_yolu_bath","s3_bathclin_14","s3_kitty_magma","bg_tsumura_bush"],"pick":"피클의 선택 — <b>여행 첫날 피로 = 폭한탕 + 게르마바스 白湯</b>(📸 @may._.mew \"이 조합 하고 피로가 싹\"), <b>향으로 고르면 YOLU 카무 나이트</b>(라벤더 계열, 낱개라 쟁여오기 좋음)."},{"e":"💇","t":"앞머리 정리 스틱","ids":["ig4_andhoney_stick","ig4_ululis_stick"],"pick":"피클의 선택 — <b>앤허니 前髪マスチックステイック 4.0</b>(📸 @karen_kkultip \"10통째 쓰는 중\", 자연스럽게 정리). ⚠️ <b>울리스 앞머리 스틱은 액이 과하게 나와 굳는다는 ❌</b> — 사지 마세요.","warn":["ig4_ululis_stick"]},{"e":"🔴","t":"등·데콜테 여드름","ids":["ig4_senacure","tt_acnes25"],"pick":"피클의 선택 — <b>이미 올라온 등드름을 잡으려면 세나큐아 메디컬 스프레이</b>(제2류 의약품, 살리실산 0.5%+알란토인, 📸 @may._.mew \"쓰고 다 사라짐\"), <b>예방·진정 스프레이는 액네스25</b>(로토). 둘은 역할이 달라 같이 써도 됩니다."},{"e":"🖋","t":"아이브로우","ids":["ig4_excel_brow","bb_cezanne_brow08","cuxli_kate_brow","rb_romnd_browcara"],"pick":"피클의 선택 — <b>파우더+펜슬 3in1 = 엑셀 파우더&펜슬 아이브로우 EX</b>(📸 @may._.mew), <b>0.02mm 초세심 = 세잔느 08 비터 그레쥬</b>. 눈썹 결을 살리려면 엑셀, 한 올씩 그리려면 세잔느."},{"e":"🎨","t":"쉐이딩·컨투어","ids":["ig4_sheglam_contour","ig4_judydoll_shade"],"pick":"피클의 선택 — <b>리퀴드로 자연스럽게 = 시글램 리퀴드 컨투어 Stone</b>(📸 @may._.mew), <b>팔레트로 음영+눈썹 한 번에 = 주디돌 쉐이딩 팔레트 01 웜브라운</b>. 둘 다 돈키호테 취급 매장에서 확인."},{"e":"🛁","t":"바디 스크럽·샤워 (러쉬는 오이타·후쿠오카 텐진)","ids":["ig4_lush_scrub","ig4_lush_shower","so_dove_scrub","nc_biore_handsoap"],"pick":"피클의 선택 — <b>러쉬는 벳푸에 없어요. 오이타역 아뮤플라자 2F LUSH(10:00~20:00)에서 사면 됩니다</b> — <b>럽 럽 럽 보디 스크럽 300g(3,080엔)</b>은 한국 35,000원 대비 절반 이하, <b>로드 오브 미스룰 샤워 젤 100g(1,400엔)</b>은 한국 22,000원. <b>돈키에서 바로 집어오는 가성비 = 도브 크리미 스크럽 사쿠라</b>(600엔 · 한국 10,500원). 액체류는 위탁수하물로.","warn":[]},{"e":"👗","t":"스트레이트 체형 옷 — 유니클로 (일본 가성비 19종)","ids":["uq_cashmere_vneck","uq_fleece_jacket","uq_barrel_pants","uq_merino_henley","uq_smooth_cotton_crew","uq_sweat_halfzip","uq_soft_rib_crew","uq_heattech_uneck8","uq_washable_vneck","uq_merino_rib_turtle","uq_furry_fleece_fullzip","uq_warm_easy_pants","uq_brushed_wide_herringbone","uq_heattech_mittens","uq_sheer_tee","uq_hooded_rib","uq_pufftech_vest","uq_washable_pants","uq_room_socks"],"pick":"피클의 선택 — <b>하나만 사면 플러피 캐시미어 V넥 스웨터</b>(두 영상 모두 앞자리, 149,000원 → 12,900엔), <b>아우터는 플리스 재킷</b>(짧은 기장·스탠드 칼라로 상체 부피 억제), <b>하의는 브러시드 저지 배럴 레그 팬츠</b>(배럴 라인으로 I라인), <b>니트는 메리노 헨리넥·스무드 코튼 크루넥</b>(오픈 칼라·셋인 슬리브), <b>이너는 소프트 립 T·히트텍 U넥 8부</b>. 19종 모두 한국 정가보다 일본이 10~61% 싸요(환율 ¥1=9원, 2026.12.14 공식몰 기준)."},{"e":"👗","t":"스트레이트 체형 옷 — GU (벳푸 유메타운 2F·후쿠오카 미나 텐진 3F)","ids":["gu_fg_vcardigan","gu_fakeleather_baby","gu_pencil_skirt","gu_swearlike_oversize","gu_frill_blouse","gu_ribbon_cardigan","gu_satin_camisole","gu_puffy_polo_cardigan","gu_soft_sheer_cardigan","gu_soft_sheer_crew","tt_gu_pajama","gu_ballet","gu_dumpling","gu_moccasin","gu_pants","gu_skirt","x_gu_shorts","x_gu_drape_t"],"pick":"피클의 선택 — <b>하나만 사면 GU 파인게이지 V넥 카디건</b>(얇은 게이지·V넥으로 상체 부피 최소), <b>아우터는 페이크레더 베이비 재킷</b>(짧은 기장+하리), <b>하의는 페이크레더 펜슬 스커트</b>(I라인). <b>한국 GU 코너와 겹치는 3종</b>(파피 폴로 카디건·소프트 시어 카디건·크루넥 T)은 일본이 3,000~5,300원 싸서 넣었어요 — 차액은 작지만 여행 중에 같이 사기 좋습니다."},{"e":"🍞","t":"칼디 스프레드·소스","ids":["kd_truffle_mayo","kd_belgian_potato","kd_ao_ninniku_rayu","kd_iburigakko_tartar","kd_curry_pan","t1_kaldi_spread","t1_kaldi_cabbage","kd_moheji_noributter","t1_kaldi_clam","kd_asazuke_umi","th_teba","kd_prosciutto"],"pick":"피클의 선택 — 빵·밥에 바로 쓰는 <b>칼디 퀸아망 스프레드</b>(우유맛·커피맛), 샐러드엔 <b>양배추 우마타레</b>, 구운 고기엔 <b>이부리가코 타르타르</b>. 매운맛 하나만 고르면 <b>아오이 닌니쿠 라유(청고추)</b>, 감자튀김엔 <b>벨기에 포테이토 딥소스</b>·<b>트러플 향 마요</b>. 다 367~550엔대라 두세 개 골라도 부담 없어요. 액체류는 위탁수하물!","warn":[]},{"e":"🍫","t":"칼디 과자·초콜릿","ids":["kd_choco_creams","kd_nougatelli","kd_speculoos_poppetjes","kd_maromash","kd_milka_bubbly","ex_qz_gavarni","ex_qz_shio_kenpi","ex_qz_yaki_edamame","ex_qz_ore_shiitake","ex_qz_captain_danny"],"pick":"피클의 선택 — 선물·기념품은 <b>칼디 초콜릿 크림즈(바닐라 100g)</b>, 커피 곁들임은 <b>누가텔리 쿠키</b>·<b>스페큘루스 미니돌</b>, 맥주 안주는 <b>야키에다마메(발효버터 소금)</b>·<b>시오켄피</b>. 마시멜로는 <b>마로마시 더블 초콜릿</b>, 초콜릿 과자는 <b>밀카 버블리</b>가 무난해요. 220~969엔대."},{"e":"🍰","t":"칼디 디저트·간편식","ids":["kd_strawberry_can","kd_montblanc_whip","kd_cinnamon_roll","kd_sunsqueeze_grapefruit","kd_honey_umedama","kd_clam_chowder","kd_saba_mizuni","kd_meatloaf"],"pick":"피클의 선택 — 바로 먹는 디저트는 <b>딸기 쇼트케이크 통조림(949엔)</b>·<b>몽블랑 휩크림</b>, 빵은 <b>시나몬롤(345엔)</b>, 짭짤한 한 끼는 <b>클램차우더 컵수프(278엔)</b>·<b>사바 미즈니</b>. ⚠️ 미트로프는 냉장이라 반입 불가."},{"e":"🧈","t":"버터·유제품 (빵에 발라 먹기)","ids":["th_yukijirushi","th_butter_can"],"pick":"피클의 선택 — <b>편의점·마트 어디서나 = 설인 홋카이도 버터</b>(가염 추천·미니팩 8개입이 편함), <b>선물·기념품 = 홋카이도缶버터</b>(개봉 전 실온 보관 OK, 황금 캔)","warn":[]},{"e":"🧺","t":"무인양품 (토키와 벳푸 1F·캐널시티 하카타)","ids":["th_muji_potato","th_muji_baum","th_muji_scalp","x26_muji_slipper","n_muji"],"pick":"피클의 선택 — <b>술안주·파티 = 로디드 포테이토 프라이의 소스</b>(감자만 있으면 완성), <b>선물 = 바나나 바움쿠헨</b>(¥190), <b>샴푸할 때 = 실리콘 두피 브러시</b>","warn":[]},{"e":"🪥","t":"칫솔·치약·구강 관리","ids":["x_toothbrush","bg_clinica_brush","p3_cleandental","yt_apagard","yt_shumitect","bg_concool_gelcoat","bg_dentalpro_floss","b_mintia"],"pick":"피클의 선택 — <b>칫솔 하나만 바꿔도 잇몸이 편해짐 = 기적의 칫솔(HaRENO!)</b> 또는 <b>라이온 크리니카 4열 초슬림</b>. <b>치아 미백·재광화 = 아파가드 프리미오</b>(mHAP), <b>시린 이·치주병 = 슈미테크토</b>(고불소 1450ppm), <b>입 냄새 대비 = 민티아</b>. 치약은 클린덴탈·콘쿨 젤코트, 치실은 덴탈프로 치실픽."},{"e":"☕","t":"칼디 커피·음료","ids":["tt_kaldi_cafemocha","tt_kaldi_waterdrip"],"pick":"피클의 선택 — <b>아침 한 잔은 무당 포션 커피</b>(18g×10, 파란 봉지), <b>달콤한 쪽은 카페모카</b>(10개입), <b>여름엔 워터드립 콜드브루</b>(4개입). 전부 칼디 PB라 벳푸 유메타운 1F·후쿠오카 텐진 지하상가에서."},{"e":"🧴","t":"베이스·컨실러·파운데이션","ids":["m_maybelline","so_maquillage_liquid","ex_mk_cezanne_concealer","bg_cezanne_concealer"],"pick":"피클의 선택 — <b>지속력 파운데이션 = 메이블린 수퍼스테이 N10</b>(한국보다 저렴), <b>얇고 결 좋은 리퀴드 = 마키아쥬 에센스 리퀴드 EX</b>, <b>다크서클·팔자주름 커버 = 세잔느 메리하리 컨실러</b>, <b>모공 커버 = 세잔느 모공리스 컨실러</b>. 프라이머는 코세 메이크킵으로 먼저 잡고."}];
+
+// ── 화면에 쓰는 이름 (이모지 없이) ─────────────────────────────
+const CATS = [["skincare", "기초화장품"], ["cleansing", "얼굴 클렌징"], ["body", "바디"], ["makeup", "색조화장품"], ["hair", "헤어"], ["med", "의약·건강"], ["oral", "구강"], ["food", "간식·식품"], ["etc", "생활·잡화"], ["fashion", "의류·패션"]];
+const STORES = [["donki", "돈키호테"], ["drug", "드럭스토어"], ["mart", "마트"], ["dept", "백화점·로프트"], ["daiso", "다이소"], ["muji", "무인양품"], ["kaldi", "칼디"], ["cvs", "편의점"], ["gu", "GU"], ["uniqlo", "유니클로"], ["other", "기타·공항·온천"]];
+const STORE_NOTE = { gu: "유메타운 2F", uniqlo: "유메타운 3F" };
+const CITIES = [["all", "전체"], ["beppu", "벳푸"], ["fukuoka", "후쿠오카"], ["fkuonly", "후쿠오카만"]];
+const SORTS = [
+  ["price_asc", "낮은 가격순", ""],
+  ["price_desc", "높은 가격순", ""],
+  ["kr_value", "한국 대비 가성비순", "한국 정식가보다 많이 아끼는 순서"],
+  ["rec_jp", "일본 강추순", "한국 미판매 품목 먼저, 추천 언급이 많은 순서"],
+  ["newest", "최근 추가순", ""],
+  ["default", "기본순", ""]
+];
+const CAT_NAME = Object.fromEntries(CATS);
+const STORE_NAME = Object.fromEntries(STORES);
+const SORT_NAME = Object.fromEntries(SORTS.map(s => [s[0], s[1]]));
+const PICKLE_PROMPT = "prompt:일본쇼핑리스트에 물건 추가해 줘";
+
+// ── 작은 도구 ──────────────────────────────────────────────
+const $ = s => document.querySelector(s);
+const ESC = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" };
+const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ESC[c]);
+const yen = v => "¥" + (v || 0).toLocaleString();
+const krw = v => Math.round((v || 0) * JPY_TO_KRW).toLocaleString();
+const cssq = s => (window.CSS && CSS.escape) ? CSS.escape(s) : String(s).replace(/["\\]/g, "\\$&");
+const ico = (name, cls) => `<svg class="ico${cls ? " " + cls : ""}" aria-hidden="true"><use href="#i-${name}"/></svg>`;
+function catName(it) { return CAT_NAME[it.cat] || String(it.catLabel || "").replace(/^[^\p{L}\p{N}]+/u, "").trim() || "기타"; }
+
+// ── 저장 (폰에 남는 값) — 예전과 같은 키를 써서 담아 둔 목록이 그대로 이어집니다 ──
+//   bp_bought_<id>  바구니에 담음("1")   bp_qty_<id>  수량   bp_done_<id>  구매 완료("1")
+//   bp_custom  직접 추가한 물건   sessionStorage: bp_q 검색어, bp_cmp_filter 비교 그룹, bp_city·bp_store·bp_cat·bp_sort·bp_mode
+const MEM = Object.create(null);
+function sget(k) { if (k in MEM) return MEM[k]; try { return localStorage.getItem(k); } catch (e) { return null; } }
+function sset(k, v) { v = String(v); try { localStorage.setItem(k, v); delete MEM[k]; return true; } catch (e) { MEM[k] = v; return false; } }
+function sdel(k) { delete MEM[k]; try { localStorage.removeItem(k); } catch (e) {} }
+function ssget(k) { try { return sessionStorage.getItem(k); } catch (e) { return null; } }
+function ssset(k, v) { try { sessionStorage.setItem(k, String(v)); } catch (e) {} }
+
+let ITEMS = null, BY_ID = null;
+function getCustomItems() { try { return JSON.parse(sget("bp_custom") || "[]") || []; } catch (e) { return []; } }
+function getAllItems() {
+  if (!ITEMS) {
+    ITEMS = [...PRESET_ITEMS, ...getCustomItems().map((x, i) => ({ ...x, isCustom: true, order: 100000 + i }))];
+    BY_ID = new Map(ITEMS.map(it => [it.id, it]));
+  }
+  return ITEMS;
+}
+function itemById(id) { getAllItems(); return BY_ID.get(id); }
+function invalidateItems() { ITEMS = null; BY_ID = null; HAY.clear(); }
+
+const isBought = id => sget("bp_bought_" + id) === "1";
+const isDone = id => sget("bp_done_" + id) === "1";
+const getQty = id => Number(sget("bp_qty_" + id) || 1) || 1;
+
+// ── 🇰🇷 한국 대비 가성비 계산 (원래 계산 그대로) ───────────────────
 // it.kr 문장에서 원화 가격만 뽑는다. 괄호 안(정가·개입수·용량)은 먼저 지워
 // "정가 20,000원", "40/300/370ml", "15개입", "2026" 같은 숫자가 섞이지 않게 한다.
 // 범위(12,000~14,000원)는 최소값 기준 → 화면의 절약률·절약액은 '보장되는' 값.
@@ -770,115 +834,6 @@ function krSortTier(it) {
   if (v.savePct != null && v.savePct > 0) return 0;         // 일본이 더 쌈
   return 1;                                                // 동일·한국이 더 쌈·가격 미확정
 }
-function krSaveLine(it) {
-  const v = krValue(it);
-  if (!v) return "";
-  if (v.savePct != null && v.savePct > 0) {
-    const amt = Math.round(v.saveKrw).toLocaleString();
-    const pct = Math.round(v.savePct * 100);
-    if (isNo(it)) return `<div class="kr-save muted">⚠️ 일본이 약 ${amt}원 저렴 <span class="kr-save-amt">(${pct}%↓)</span> · 비추 품목</div>`;
-    return `<div class="kr-save">💸 약 ${amt}원 절감 <span class="kr-save-amt">(${pct}%↓)</span></div>`;
-  }
-  if (currentSort !== "kr_value") return "";              // 가성비순일 때만 비교 불리한 이유까지 보여 준다
-  if (v.savePct == null) return `<div class="kr-save muted">한국 가격 확인 필요</div>`;
-  if (Math.round(v.saveKrw) === 0) return `<div class="kr-save muted">한국과 비슷한 가격</div>`;
-  return `<div class="kr-save muted">한국이 약 ${Math.round(-v.saveKrw).toLocaleString()}원 더 저렴</div>`;
-}
-
-let currentQuery = "";
-try { currentQuery = sessionStorage.getItem("bp_q") || ""; } catch (e) { currentQuery = ""; }
-function normQ(s) { return String(s || "").toLowerCase().replace(/\s+/g, ""); }
-function matchQuery(it) {
-  if (!currentQuery.trim()) return true;
-  const q = normQ(currentQuery);
-  const hay = [it.name, it.jp, it.desc, it.store, it.fk, it.brand, it.catLabel, CAT_LABELS[it.cat] || "", it.kr].join(" ");
-  return normQ(hay).indexOf(q) >= 0;
-}
-
-function getCustomItems() {
-  try { return JSON.parse(localStorage.getItem("bp_custom") || "[]"); } catch { return []; }
-}
-function getAllItems() {
-  return [...PRESET_ITEMS, ...getCustomItems().map((x, i) => ({ ...x, isCustom: true, order: 100000 + i }))];
-}
-function isBought(id) { return localStorage.getItem("bp_bought_" + id) === "1"; }
-function toggleBought(id) { localStorage.setItem("bp_bought_" + id, isBought(id) ? "0" : "1"); render(); if (document.getElementById("compare-view").style.display !== "none") renderCompare(); }
-function getQty(id) { return Number(localStorage.getItem("bp_qty_" + id) || 1) || 1; }
-function changeQty(id, delta) {
-  const next = Math.max(1, getQty(id) + delta);
-  localStorage.setItem("bp_qty_" + id, String(next));
-  render();
-}
-function deleteCustom(id) {
-  const arr = getCustomItems().filter(x => x.id !== id);
-  localStorage.setItem("bp_custom", JSON.stringify(arr));
-  render();
-}
-
-const SHEET_COLS = 4, SHEET_ROWS = 5;
-function sheetBg(sheet, pos, big) {
-  if (!sheet) return "";
-  const c = pos ? pos[0] : 0, r = pos ? pos[1] : 0;
-  const x = SHEET_COLS > 1 ? (c / (SHEET_COLS - 1)) * 100 : 0;
-  const y = SHEET_ROWS > 1 ? (r / (SHEET_ROWS - 1)) * 100 : 0;
-  return `background-image:url('${sheet}');background-size:${SHEET_COLS*100}% ${SHEET_ROWS*100}%;background-position:${x}% ${y}%;background-repeat:no-repeat;`;
-}
-function photoInner(it) {
-  if (it.image) return `<img src="${it.image}" alt="${it.name}">`;
-  if (it.sheet) return `<div style="width:100%;height:100%;${sheetBg(it.sheet, it.pos)}"></div>`;
-  return "🛍️";
-}
-function zoomPhoto(id) {
-  const it = getAllItems().find(x => x.id === id);
-  if (!it) return;
-  const box = document.getElementById("zoom-img");
-  if (it.image) { box.innerHTML = `<img src="${it.image}" style="max-width:100%;max-height:70vh;border-radius:12px;">`; }
-  else if (it.sheet) { box.innerHTML = `<div style="width:min(78vw,360px);height:min(78vw,360px);border-radius:14px;${sheetBg(it.sheet, it.pos)}"></div>`; }
-  else { box.innerHTML = "🛍️"; }
-  document.getElementById("zoom-cap").textContent = it.name;
-  document.getElementById("photo-modal").classList.add("open");
-}
-
-function openAddModal() { document.getElementById("add-modal").classList.add("open"); }
-function closeAddModal() { document.getElementById("add-modal").classList.remove("open"); }
-function saveItem() {
-  const name = document.getElementById("f-name").value.trim();
-  if (!name) return;
-  const cat = document.getElementById("f-cat").value;
-  const storeType = document.getElementById("f-store-type").value;
-  const store = document.getElementById("f-store").value.trim() || "벳푸 시내 매장";
-  const price = Number(document.getElementById("f-price").value) || 0;
-  const desc = document.getElementById("f-desc").value.trim() || "";
-  const fileInput = document.getElementById("f-file");
-
-  const finish = (imgData) => {
-    const arr = getCustomItems();
-    arr.push({
-      id: "c_" + Date.now(),
-      cat, catLabel: CAT_LABELS[cat],
-      storeTypes: [storeType],
-      store, name, price, desc,
-      brand: "", fk: "확인 필요", bpOff: false,
-      image: imgData || ""
-    });
-    localStorage.setItem("bp_custom", JSON.stringify(arr));
-    document.getElementById("f-name").value = "";
-    document.getElementById("f-store").value = "";
-    document.getElementById("f-price").value = "";
-    document.getElementById("f-desc").value = "";
-    fileInput.value = "";
-    closeAddModal();
-    render();
-  };
-
-  if (fileInput.files && fileInput.files[0]) {
-    const reader = new FileReader();
-    reader.onload = e => finish(e.target.result);
-    reader.readAsDataURL(fileInput.files[0]);
-  } else {
-    finish("");
-  }
-}
 
 // 벳푸(1/18~20)에서 실제 살 수 있는 품목인지 — 걸리는 이유를 돌려주고, 살 수 있으면 빈 문자열
 function buyBlock(it) {
@@ -899,18 +854,358 @@ function bpLine(it) {
   return s || "확인 필요";
 }
 
-function render() {
-  const items = getAllItems();
-  let remCount = 0, totalJpy = 0, boughtJpy = 0;
-  items.forEach(it => {
-    const sub = (it.price || 0) * getQty(it.id);
-    totalJpy += sub;
-    if (isBought(it.id)) boughtJpy += sub;
-    else remCount++;
-  });
+// ── 사진 (사진 시트 한 칸 잘라 쓰기) ──────────────────────────────
+const SHEET_COLS = 4, SHEET_ROWS = 5;
+const SHEET_URL = {};
+function sheetUrl(s) {   // 미리보기 파일에서는 시트를 파일 안에 넣어 두므로 그쪽을 먼저 쓴다
+  if (!s) return "";
+  if (s in SHEET_URL) return SHEET_URL[s];
+  let u = s;
+  try {
+    const b64 = window.SHEET_DATA && window.SHEET_DATA[s];
+    if (b64) {
+      const bin = atob(b64), arr = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+      u = URL.createObjectURL(new Blob([arr], { type: "image/jpeg" }));
+    }
+  } catch (e) {}
+  return (SHEET_URL[s] = u);
+}
+function sheetPos(pos) {
+  const c = pos ? pos[0] : 0, r = pos ? pos[1] : 0;
+  const x = SHEET_COLS > 1 ? (c / (SHEET_COLS - 1)) * 100 : 0;
+  const y = SHEET_ROWS > 1 ? (r / (SHEET_ROWS - 1)) * 100 : 0;
+  return `background-size:${SHEET_COLS * 100}% ${SHEET_ROWS * 100}%;background-position:${x}% ${y}%;`;
+}
+function sheetBg(sheet, pos) {
+  if (!sheet) return "";
+  return `background-image:url('${sheet}');${sheetPos(pos)}background-repeat:no-repeat;`;
+}
+function thumbInner(it) {
+  if (it.image) return `<img src="${esc(it.image)}" alt="" loading="lazy">`;
+  if (it.sheet) return `<span class="ph" data-sheet="${esc(it.sheet)}" style="${sheetPos(it.pos)}"></span>`;
+  return ico("image");
+}
+// 화면 가까이 온 사진만 불러온다 (해외 데이터 절약)
+const io = ("IntersectionObserver" in window)
+  ? new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { loadPh(e.target); io.unobserve(e.target); } }), { rootMargin: "700px 0px" })
+  : null;
+function loadPh(el) {
+  const s = el.getAttribute("data-sheet");
+  if (!s) return;
+  el.style.backgroundImage = `url("${sheetUrl(s)}")`;
+  el.removeAttribute("data-sheet");
+}
+function watchPhotos(root) { root.querySelectorAll(".ph[data-sheet]").forEach(el => io ? io.observe(el) : loadPh(el)); }
 
-  // 도시별 실제 구매 가능 합계 — 벳푸(1/18~20) / 후쿠오카(1/20~22)
-  const cityStats = (mode) => {
+// ── 상태 ─────────────────────────────────────────────────────
+const pickValid = (v, list, d) => list.some(x => x[0] === v) ? v : d;
+const MODES = [["shop"], ["basket"], ["compare"], ["guide"]];
+const state = {
+  mode: pickValid(ssget("bp_mode"), MODES, "shop"),
+  city: pickValid(ssget("bp_city"), CITIES, "all"),
+  store: pickValid(ssget("bp_store"), [["all"], ...STORES], "all"),
+  cat: pickValid(ssget("bp_cat"), [["all"], ...CATS], "all"),
+  sort: pickValid(ssget("bp_sort"), SORTS, "price_asc"),
+  q: ssget("bp_q") || "",
+  cmp: ssget("bp_cmp_filter") || "all",
+  open: new Set(),        // 펼친 카드 ("s:id" 목록, "c:id" 비교)
+  clearArm: false,
+  scroll: {}
+};
+
+// ── 검색·필터 ─────────────────────────────────────────────────
+const HAY = new Map();
+function normQ(s) { return String(s || "").toLowerCase().replace(/\s+/g, ""); }
+function matchQuery(it) {
+  if (!state.q.trim()) return true;
+  let h = HAY.get(it);
+  if (h == null) {
+    h = normQ([it.name, it.jp, it.desc, it.store, it.fk, it.brand, it.catLabel, CAT_LABELS[it.cat] || "", catName(it), it.kr].join(" "));
+    HAY.set(it, h);
+  }
+  return h.indexOf(normQ(state.q)) >= 0;
+}
+function cityOk(it, c) { return c === "all" || (c === "beppu" ? it.bpOff !== true : (c === "fkuonly" ? it.bpOff === true : !!it.fk)); }
+function storeOk(it, s) { return s === "all" || (it.storeTypes || []).includes(s); }
+function catOk(it, c) { return c === "all" || it.cat === c; }
+function compareItems(a, b) {
+  const ba = isBought(a.id) ? 1 : 0, bb = isBought(b.id) ? 1 : 0;
+  if (ba !== bb) return ba - bb;                         // 이미 담은 물건은 아래로
+  const s = state.sort;
+  if (s === "newest") return (b.order || 0) - (a.order || 0);
+  if (s === "rec_jp") {
+    const tier = it => isNo(it) ? 2 : (it.kr ? 1 : 0);
+    const ta = tier(a), tb = tier(b);
+    if (ta !== tb) return ta - tb;
+    const ma = a.mentions || 0, mb = b.mentions || 0;
+    if (ma !== mb) return mb - ma;
+    const ra = a.rec || 0, rb = b.rec || 0;
+    if (ra !== rb) return rb - ra;
+    return (a.price || 999999) - (b.price || 999999);
+  }
+  if (s === "kr_value") {
+    const ta = krSortTier(a), tb = krSortTier(b);
+    if (ta !== tb) return ta - tb;
+    const va = krValue(a), vb = krValue(b);
+    const pa = (va && va.savePct != null) ? va.savePct : -Infinity;
+    const pb = (vb && vb.savePct != null) ? vb.savePct : -Infinity;
+    const sa = (va && va.saveKrw != null) ? va.saveKrw : -Infinity;
+    const sb = (vb && vb.saveKrw != null) ? vb.saveKrw : -Infinity;
+    if (ta === 3) return ((a.price || 999999) - (b.price || 999999)) || ((b.rec || 0) - (a.rec || 0));
+    if (ta === 2) {
+      const ma = a.mentions || 0, mb = b.mentions || 0;
+      return (mb - ma) || ((a.price || 999999) - (b.price || 999999)) || ((a.order || 0) - (b.order || 0));
+    }
+    return (sb - sa) || (pb - pa) || ((a.order || 0) - (b.order || 0));
+  }
+  if (s === "price_asc") return (a.price || 999999) - (b.price || 999999);
+  if (s === "price_desc") return (b.price || 0) - (a.price || 0);
+  return 0;
+}
+function shopList() {
+  return getAllItems()
+    .filter(it => cityOk(it, state.city) && storeOk(it, state.store) && catOk(it, state.cat) && matchQuery(it))
+    .sort(compareItems);
+}
+
+// ── 카드 ─────────────────────────────────────────────────────
+function priceHTML(it) {
+  const qty = getQty(it.id), sub = (it.price || 0) * qty;
+  if (!it.price) return `<span class="krw">가격 미정</span>`;
+  return `<span class="yen num">${yen(sub)}</span><span class="krw num">약 ${krw(sub)}원</span>` +
+    (qty > 1 ? `<span class="qtyx num">${qty}개</span>` : "");
+}
+function krTag(it) {
+  const v = krValue(it);
+  if (!v) return "";
+  if (v.savePct != null && v.savePct > 0) return isNo(it) ? "" : `<span class="tag pop">한국보다 ${Math.round(v.savePct * 100)}% 저렴</span>`;
+  if (state.sort !== "kr_value") return "";               // 가성비순일 때만 불리한 비교까지 보여 준다
+  if (v.savePct == null) return `<span class="tag line">한국 가격 확인 필요</span>`;
+  if (Math.round(v.saveKrw) === 0) return `<span class="tag line">한국과 비슷한 가격</span>`;
+  return `<span class="tag line">한국이 약 ${Math.round(-v.saveKrw).toLocaleString()}원 더 저렴</span>`;
+}
+function metaHTML(it, o) {
+  const t = [`<span>${esc(catName(it))}</span>`];
+  if (isBought(it.id) && isDone(it.id)) t.push(`<span class="tag done">구매 완료</span>`);
+  if (isNo(it) && !(o && o.rank === -1)) t.push(`<span class="tag warn">비추·참고</span>`);
+  const k = krTag(it); if (k) t.push(k);
+  if (it.ban) t.push(`<span class="tag warn">반입 불가</span>`);
+  if (it.bpOff === true && state.city !== "fkuonly") t.push(`<span class="tag line">후쿠오카만</span>`);
+  if ((it.mentions || 0) >= 2) t.push(`<span class="rec-n">추천 ${it.mentions}회</span>`);
+  return t.join("");
+}
+function pickInner(on) { return on ? ico("check") + "<span>담음</span>" : "<span>담기</span>"; }
+function stepperHTML(id, qty, cls) {
+  return `<div class="stepper${cls ? " " + cls : ""}" role="group" aria-label="수량">` +
+    `<button type="button" data-act="qty" data-id="${esc(id)}" data-d="-1" aria-label="하나 빼기"${qty <= 1 ? " disabled" : ""}>${ico("minus")}</button>` +
+    `<output class="num" aria-live="polite">${qty}</output>` +
+    `<button type="button" data-act="qty" data-id="${esc(id)}" data-d="1" aria-label="하나 더">${ico("plus")}</button></div>`;
+}
+function krDetail(it) {
+  const v = krValue(it);
+  if (!v || v.savePct == null) return "";
+  if (v.savePct > 0) return `<br><span class="tag pop">약 ${Math.round(v.saveKrw).toLocaleString()}원 절감 (${Math.round(v.savePct * 100)}%↓)</span>`;
+  if (Math.round(v.saveKrw) === 0) return `<br><span class="tag line">한국과 비슷한 가격</span>`;
+  return `<br><span class="tag line">한국이 약 ${Math.round(-v.saveKrw).toLocaleString()}원 더 저렴</span>`;
+}
+function moreHTML(it) {
+  const id = it.id, qty = getQty(id), rows = [];
+  if (it.jp) rows.push(["일본어", `<span lang="ja">${esc(it.jp)}</span>`]);
+  if (it.kr) rows.push(["한국", esc(it.kr) + krDetail(it)]);
+  rows.push(["벳푸", `<span class="${it.bpOff === true ? "off" : ""}">${esc(bpLine(it))}</span>`]);
+  rows.push(["후쿠오카", esc(it.fk || "확인 필요")]);
+  if (it.mentions) rows.push(["추천", `언급 ${it.mentions}회`]);
+  return `<div class="more-pad">` +
+    (it.desc ? `<p class="desc">${esc(it.desc)}</p>` : "") +
+    `<dl class="facts">${rows.map(r => `<dt>${r[0]}</dt><dd>${r[1]}</dd>`).join("")}</dl>` +
+    `<div class="more-actions"><span class="qty-lbl">수량</span>${stepperHTML(id, qty)}` +
+    (it.price ? `<span class="subtotal">합계 <b class="num">${yen(it.price * qty)}</b></span>` : "") +
+    (it.isCustom ? `<button type="button" class="text-btn danger" data-act="del" data-id="${esc(id)}">삭제</button>` : "") +
+    `</div></div>`;
+}
+function rankHTML(rank) {
+  if (rank == null) return "";
+  if (rank < 0) return `<span class="rank warn">비추·참고</span>`;
+  return `<span class="rank${rank === 0 ? " r1" : ""}">${rank + 1}위</span>`;
+}
+function cardHTML(it, o) {
+  o = o || {};
+  const scope = o.scope || "s", id = it.id, bought = isBought(id);
+  const open = state.open.has(scope + ":" + id);
+  return `<article class="item${bought ? " in-basket" : ""}${open ? " open" : ""}" data-id="${esc(id)}" data-scope="${scope}"${o.rank != null ? ` data-rank="${o.rank}"` : ""}>` +
+    `<button type="button" class="thumb" data-act="zoom" data-id="${esc(id)}" aria-label="${esc(it.name)} 사진 크게 보기">${thumbInner(it)}</button>` +
+    `<button type="button" class="item-main" data-act="more" aria-expanded="${open}">` +
+      rankHTML(o.rank) +
+      `<span class="name">${esc(it.name)}</span>` +
+      `<span class="price">${priceHTML(it)}</span>` +
+      `<span class="meta">${metaHTML(it, o)}</span>` +
+    `</button>` +
+    `<button type="button" class="pick" data-act="pick" data-id="${esc(id)}" aria-pressed="${bought}" aria-label="${esc(it.name)} 바구니에 담기">${pickInner(bought)}</button>` +
+    `<div class="more"><div class="more-inner">${open ? moreHTML(it) : ""}</div></div>` +
+  `</article>`;
+}
+// 바뀐 물건 하나만 화면에서 고친다 (목록이 튀지 않게)
+function syncItem(id) {
+  const it = itemById(id);
+  if (!it) return;
+  document.querySelectorAll(`.item[data-id="${cssq(id)}"]`).forEach(card => {
+    const bought = isBought(id);
+    const rank = card.dataset.rank != null ? Number(card.dataset.rank) : null;
+    card.classList.toggle("in-basket", bought);
+    const pick = card.querySelector(".pick");
+    pick.setAttribute("aria-pressed", bought);
+    pick.innerHTML = pickInner(bought);
+    card.querySelector(".price").innerHTML = priceHTML(it);
+    card.querySelector(".meta").innerHTML = metaHTML(it, { rank: rank });
+    if (card.classList.contains("open")) card.querySelector(".more-inner").innerHTML = moreHTML(it);
+  });
+}
+
+// ── 목록 그리기 ───────────────────────────────────────────────
+function renderCity() {
+  const items = getAllItems();
+  const n = {
+    all: items.length,
+    beppu: items.filter(it => it.bpOff !== true).length,
+    fukuoka: items.filter(it => !!it.fk).length,
+    fkuonly: items.filter(it => it.bpOff === true).length
+  };
+  $("#city-grid").innerHTML = CITIES.map(([k, l]) =>
+    `<button type="button" role="radio" aria-checked="${state.city === k}" data-act="city" data-v="${k}"><span class="c-l">${l}</span><span class="c-n num">${n[k]}종</span></button>`).join("");
+}
+function renderActive() {
+  const parts = [];
+  if (state.store !== "all") parts.push(`<button type="button" class="af" data-act="clear" data-k="store" aria-label="${STORE_NAME[state.store]} 필터 빼기">${STORE_NAME[state.store]}${ico("x")}</button>`);
+  if (state.cat !== "all") parts.push(`<button type="button" class="af" data-act="clear" data-k="cat" aria-label="${CAT_NAME[state.cat]} 필터 빼기">${CAT_NAME[state.cat]}${ico("x")}</button>`);
+  const row = $("#active-row");
+  row.hidden = !parts.length;
+  row.innerHTML = parts.join("") + (parts.length > 1 ? `<button type="button" class="af-reset" data-act="reset-filters">모두 빼기</button>` : "");
+  const b = $("#filter-n");
+  b.hidden = !parts.length;
+  b.textContent = parts.length;
+  $("#filter-btn").classList.toggle("on", parts.length > 0);
+}
+function emptyHTML() {
+  const q = state.q.trim();
+  const pickle = `<a class="btn-ghost" href="${PICKLE_PROMPT}">${ico("chat")}피클에게 추가 요청</a>`;
+  if (!getAllItems().length) {
+    return `<div class="empty"><p><b>아직 담긴 쇼핑 품목이 없어요</b></p><p>링크나 캡처 사진을 보내면 벳푸에서 살 수 있는 곳·가격·설명까지 찾아서 사진과 함께 넣어 드려요.</p><div class="empty-actions">${pickle}</div></div>`;
+  }
+  if (q) {
+    return `<div class="empty"><p><b>‘${esc(q)}’에 맞는 물건이 없어요</b></p><p>제품명·일본어명·매장·카테고리로 다시 찾아보거나, 목록에 없는 물건이면 피클에게 추가해 달라고 해 보세요.</p>` +
+      `<div class="empty-actions"><button type="button" class="btn-ghost" data-act="search-clear">검색어 지우기</button>${pickle}</div></div>`;
+  }
+  return `<div class="empty"><p><b>이 조건에 맞는 물건이 없어요</b></p><p>도시·매장·카테고리를 바꿔 보세요.</p>` +
+    `<div class="empty-actions"><button type="button" class="btn-ghost" data-act="reset-filters">필터 초기화</button></div></div>`;
+}
+function renderShop() {
+  renderCity();
+  renderActive();
+  const list = shopList();
+  $("#result-count").innerHTML = `<b class="num">${list.length.toLocaleString()}</b>개 · 가격은 세금 포함(税込)`;
+  $("#sort-label").textContent = SORT_NAME[state.sort];
+  $("#sort-note").hidden = state.sort !== "kr_value";
+  const box = $("#list");
+  box.innerHTML = list.length ? list.map(it => cardHTML(it, { scope: "s" })).join("") : emptyHTML();
+  box.classList.toggle("is-empty", !list.length);
+  watchPhotos(box);
+  if (openSheetEl && openSheetEl.id === "sheet-filter") renderFilterSheet();
+}
+
+// ── 바구니 ─────────────────────────────────────────────────────
+function basketStats() {
+  const all = getAllItems().filter(it => isBought(it.id));
+  const todo = all.filter(it => !isDone(it.id)), done = all.filter(it => isDone(it.id));
+  const sum = a => a.reduce((s, it) => s + (it.price || 0) * getQty(it.id), 0);
+  return { all, todo, done, todoJpy: sum(todo), doneJpy: sum(done) };
+}
+// 바구니에서 묶을 매장 — 벳푸 매장 이름과 맞는 구분을 먼저, 없으면 첫 번째 구분
+function primaryStore(it) {
+  const types = it.storeTypes || [], s = String(it.store || "");
+  return types.find(t => STORE_NAME[t] && s.indexOf(STORE_NAME[t]) === 0) || types[0] || "other";
+}
+function basketRow(it, done) {
+  const id = it.id, qty = getQty(id), sub = (it.price || 0) * qty;
+  return `<div class="b-row${done ? " done" : ""}" data-id="${esc(id)}">` +
+    `<button type="button" class="check" role="checkbox" aria-checked="${done}" data-act="done" data-id="${esc(id)}" aria-label="${esc(it.name)} 구매 완료"><span class="box">${ico("check")}</span></button>` +
+    `<button type="button" class="thumb" data-act="zoom" data-id="${esc(id)}" aria-label="${esc(it.name)} 사진 크게 보기">${thumbInner(it)}</button>` +
+    `<div class="b-body">` +
+      `<div class="b-name">${esc(it.name)}</div>` +
+      `<div class="b-price"><b class="num">${it.price ? yen(sub) : "가격 미정"}</b><span class="num">${qty > 1 ? `${yen(it.price)} × ${qty} · ` : ""}${it.price ? `약 ${krw(sub)}원` : ""}</span></div>` +
+      `<div class="b-where"><b>벳푸</b> ${esc(bpLine(it))}<br><b>후쿠오카</b> ${esc(it.fk || "확인 필요")}</div>` +
+      (done ? "" : `<div class="b-actions">${stepperHTML(id, qty, "sm")}<button type="button" class="text-btn" data-act="pick" data-id="${esc(id)}">빼기</button></div>`) +
+    `</div></div>`;
+}
+function renderBasket() {
+  const box = $("#basket-view");
+  const s = basketStats();
+  if (!s.all.length) {
+    box.innerHTML = `<div class="empty"><p><b>아직 담은 물건이 없어요</b></p><p>목록이나 비교·추천에서 <b>담기</b>를 누르면 여기에 매장별로 모여요.</p>` +
+      `<div class="empty-actions"><button type="button" class="btn-ghost" data-act="mode" data-v="shop">목록 보기</button></div></div>`;
+    return;
+  }
+  const fkOnly = s.todo.filter(it => it.bpOff === true).length;
+  let html = `<section class="b-summary">` +
+    `<div class="b-label">살 것 ${s.todo.length}개</div>` +
+    `<div class="b-total"><span class="yen num">${yen(s.todoJpy)}</span><span class="krw num">약 ${krw(s.todoJpy)}원</span></div>` +
+    (fkOnly ? `<p class="b-sub">이 중 ${fkOnly}개는 후쿠오카에서만 살 수 있어요.</p>` : "") +
+    (s.done.length ? `<p class="b-sub">구매 완료 ${s.done.length}개 · ${yen(s.doneJpy)}</p>` : "") +
+    `<div class="b-tools">` + (state.clearArm
+      ? `<span class="b-confirm">담은 ${s.all.length}개를 모두 뺄까요?</span><button type="button" class="text-btn" data-act="clear-cancel">취소</button><button type="button" class="text-btn danger" data-act="clear-all">모두 빼기</button>`
+      : `<button type="button" class="text-btn" data-act="clear-arm">바구니 비우기</button>`) +
+    `</div></section>`;
+  const groups = {};
+  s.todo.forEach(it => { const k = primaryStore(it); (groups[k] = groups[k] || []).push(it); });
+  const order = STORES.map(x => x[0]).concat(Object.keys(groups).filter(k => !STORE_NAME[k]));
+  order.filter(k => groups[k]).forEach(k => {
+    const g = groups[k], sub = g.reduce((t, it) => t + (it.price || 0) * getQty(it.id), 0);
+    html += `<div class="b-group-h"><h2>${esc(STORE_NAME[k] || "기타")}${STORE_NOTE[k] ? `<small>${STORE_NOTE[k]}</small>` : ""}</h2><span class="num">${g.length}개 · ${yen(sub)}</span></div>` +
+      `<div class="b-list">${g.map(it => basketRow(it, false)).join("")}</div>`;
+  });
+  if (s.done.length) {
+    html += `<div class="b-group-h"><h2>구매 완료</h2><span class="num">${s.done.length}개 · ${yen(s.doneJpy)}</span></div>` +
+      `<div class="b-list">${s.done.map(it => basketRow(it, true)).join("")}</div>`;
+  }
+  box.innerHTML = html;
+  watchPhotos(box);
+}
+
+// ── 비교·추천 ─────────────────────────────────────────────────
+function cmpGroupData(all) {
+  return CMP_GROUPS.map((g, gi) => {
+    const rows = g.ids.map((id, idx) => {
+      const it = all.find(x => x.id === id);
+      return it ? { id: id, idx: idx, it: it } : null;
+    }).filter(Boolean);
+    return { g: g, gi: gi, rows: rows };
+  }).filter(o => o.rows.length);
+}
+function renderCompare() {
+  const groups = cmpGroupData(getAllItems());
+  if (state.cmp !== "all" && !groups.some(o => String(o.gi) === state.cmp)) state.cmp = "all";
+  const sel = $("#cmp-select");
+  sel.innerHTML = `<option value="all">전체 그룹 보기 (${groups.length}개)</option>` +
+    groups.map(o => `<option value="${o.gi}">${esc(o.g.e)} ${esc(o.g.t)} · ${o.rows.length}종</option>`).join("");
+  sel.value = state.cmp;
+  const shown = state.cmp === "all" ? groups : groups.filter(o => String(o.gi) === state.cmp);
+  $("#cmp-groups").innerHTML = shown.map(o => {
+    const g = o.g;
+    // 비추·참고는 각 그룹 맨 아래로 내리고, 순위 번호는 추천 품목만 1,2,3…으로 매긴다
+    const prepared = o.rows.map(r => ({ r: r, isWarn: (g.warn || []).indexOf(r.id) >= 0 || isNo(r.it) }));
+    prepared.sort((a, b) => (a.isWarn === b.isWarn) ? 0 : (a.isWarn ? 1 : -1));
+    let n = 0;
+    const cards = prepared.map(p => cardHTML(p.r.it, { scope: "c", rank: p.isWarn ? -1 : n++ })).join("");
+    return `<section class="cmp-group"><h2>${esc(g.e)} ${esc(g.t)}<span class="n">${o.rows.length}종</span></h2>` +
+      `<div class="cmp-pick">${g.pick}</div><div class="list">${cards}</div></section>`;
+  }).join("");
+  watchPhotos($("#cmp-groups"));
+}
+
+// ── 동선·매장 (목록 요약 숫자) ────────────────────────────────
+function renderGuide() {
+  const items = getAllItems();
+  const cityStats = mode => {
     let jpy = 0, cnt = 0;
     const ex = { no: 0, off: 0, air: 0, ban: 0, season: 0 };
     items.forEach(it => {
@@ -921,8 +1216,6 @@ function render() {
     });
     return { jpy, cnt, ex };
   };
-  const bpSum = cityStats("beppu"), fkSum = cityStats("fukuoka");
-  const krwTxt = (v) => "약 " + Math.round(v * JPY_TO_KRW).toLocaleString() + "원";
   const noteOf = (s, city) => {
     const ex = s.ex, parts = [];
     if (ex.no) parts.push("비추·참고 " + ex.no);
@@ -930,379 +1223,307 @@ function render() {
     if (city === "beppu" && ex.air) parts.push("공항·출국장 전용 " + ex.air);
     if (ex.ban) parts.push("반입 불가 " + ex.ban);
     if (ex.season) parts.push("계절 한정 " + ex.season);
-    return s.cnt + "종 기준 · " + (items.length - s.cnt) + "종 제외" +
-      (parts.length ? " (" + parts.join(" · ") + ")" : "") + " · 모든 가격 税込";
+    return (items.length - s.cnt) + "종 제외" + (parts.length ? " (" + parts.join(" · ") + ")" : "");
   };
-  const bsRow = (icon, label, s, city) => `<div class="bs-row"><div class="bs-main"><span class="bs-lbl">${icon} ${label}</span>` +
-    `<span class="bs-val">¥${s.jpy.toLocaleString()} <span style="font-family:'Pretendard',sans-serif;font-size:12px;font-weight:600;color:var(--muted);">${krwTxt(s.jpy)}</span></span></div>` +
-    `<div class="bs-note">${noteOf(s, city)}</div></div>`;
-
-  document.getElementById("cnt-rem").textContent = remCount;
-  document.getElementById("sum-jpy").textContent = "¥" + totalJpy.toLocaleString();
-  document.getElementById("sum-krw").textContent = "약 " + Math.round(totalJpy * JPY_TO_KRW).toLocaleString() + "원";
-  document.getElementById("bought-jpy").textContent = "¥" + boughtJpy.toLocaleString();
-  const buyBox = document.getElementById("buy-box");
-  if (buyBox) {
-    const onlyFk = items.filter(it => it.bpOff === true).length;
-    if (currentCity === "beppu") {
-      buyBox.innerHTML = bsRow("♨️", "벳푸에서 살 수 있는 합계", bpSum, "beppu");
-    } else if (currentCity === "fukuoka" || currentCity === "fkuonly") {
-      buyBox.innerHTML = bsRow("✈️", currentCity === "fkuonly" ? "후쿠오카에서만 사는 품목 합계" : "후쿠오카에서 살 수 있는 합계", fkSum, "fukuoka") +
-        `<div class="bs-note">벳푸 미입점 ${onlyFk}종 포함 — 카드의 ♨️ 벳푸 줄이 '미입점'이면 후쿠오카에서만 살 수 있어요.</div>`;
-    } else {
-      buyBox.innerHTML = bsRow("♨️", "벳푸에서 살 수 있는 합계", bpSum, "beppu") + bsRow("✈️", "후쿠오카 합계", fkSum, "fukuoka");
-    }
-  }
-  updateBasketCount();
-
-  document.querySelectorAll("#city-tabs .tab").forEach(btn => btn.classList.toggle("active", btn.dataset.city === currentCity));
-  const setCnt = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = "(" + v + ")"; };
-  setCnt("cnt-all", items.length);
-  setCnt("cnt-bp", items.filter(it => it.bpOff !== true).length);
-  setCnt("cnt-fk", items.filter(it => it.fk).length);
-  setCnt("cnt-fku", items.filter(it => it.bpOff === true).length);
-  const rb = document.getElementById("route-bp"), rf = document.getElementById("route-fk");
-  if (rb) rb.style.display = (currentCity === "fukuoka" || currentCity === "fkuonly") ? "none" : "";
-  if (rf) rf.style.display = currentCity === "beppu" ? "none" : "";
-  document.querySelectorAll("#store-tabs .tab").forEach(btn => btn.classList.toggle("active", btn.dataset.store === currentStore));
-  document.querySelectorAll("#cat-tabs .tab").forEach(btn => btn.classList.toggle("active", btn.dataset.cat === currentCat));
-  document.querySelectorAll("#sort-tabs .tab").forEach(btn => btn.classList.toggle("active", btn.dataset.sort === currentSort));
-  document.getElementById("sort-note").style.display = currentSort === "kr_value" ? "" : "none";
-
-  const filtered = items
-    .filter(it => currentCity === "all" || (currentCity === "beppu" ? it.bpOff !== true : (currentCity === "fkuonly" ? it.bpOff === true : !!it.fk)))
-    .filter(it => currentStore === "all" || (it.storeTypes || []).includes(currentStore))
-    .filter(it => currentCat === "all" || it.cat === currentCat)
-    .filter(matchQuery)
-    .sort((a, b) => {
-      const ba = isBought(a.id) ? 1 : 0;
-      const bb = isBought(b.id) ? 1 : 0;
-      if (ba !== bb) return ba - bb;
-      if (currentSort === "newest") return (b.order || 0) - (a.order || 0);
-      if (currentSort === "rec_jp") {
-        const tier = it => isNo(it) ? 2 : (it.kr ? 1 : 0);
-        const ta = tier(a), tb = tier(b);
-        if (ta !== tb) return ta - tb;
-        const ma = a.mentions || 0, mb = b.mentions || 0;
-        if (ma !== mb) return mb - ma;
-        const ra = a.rec || 0, rb = b.rec || 0;
-        if (ra !== rb) return rb - ra;
-        return (a.price || 999999) - (b.price || 999999);
-      }
-      if (currentSort === "kr_value") {
-        const ta = krSortTier(a), tb = krSortTier(b);
-        if (ta !== tb) return ta - tb;
-        const va = krValue(a), vb = krValue(b);
-        const pa = (va && va.savePct != null) ? va.savePct : -Infinity;
-        const pb = (vb && vb.savePct != null) ? vb.savePct : -Infinity;
-        const sa = (va && va.saveKrw != null) ? va.saveKrw : -Infinity;
-        const sb = (vb && vb.saveKrw != null) ? vb.saveKrw : -Infinity;
-        if (ta === 3) return ((a.price || 999999) - (b.price || 999999)) || ((b.rec || 0) - (a.rec || 0));
-        if (ta === 2) {
-          const ma = a.mentions || 0, mb = b.mentions || 0;
-          return (mb - ma) || ((a.price || 999999) - (b.price || 999999)) || ((a.order || 0) - (b.order || 0));
-        }
-        return (sb - sa) || (pb - pa) || ((a.order || 0) - (b.order || 0));
-      }
-      if (currentSort === "price_asc") return (a.price || 999999) - (b.price || 999999);
-      if (currentSort === "price_desc") return (b.price || 0) - (a.price || 0);
-      return 0;
-    });
-
-  const list = document.getElementById("list");
-  if (!filtered.length) {
-    const q = currentQuery.trim();
-    const filteredOut = items.length > 0 && (currentCat !== "all" || currentStore !== "all" || currentCity !== "all" || q);
-    list.innerHTML = q
-      ? `<div class="empty">‘${q}’ 검색 결과가 없어요.<br>제품명·일본어명·매장·카테고리로 다시 찾아보세요.<br><button class="mini-btn" onclick="clearSearch()">검색어 지우기</button></div>`
-      : (filteredOut
-        ? `<div class="empty">이 조건에 맞는 품목이 없어요.<br>도시·매장·카테고리를 다시 골라 보세요.</div>`
-        : `<div class="empty">아직 담긴 쇼핑 품목이 없어요.<br>채팅으로 <strong>링크나 캡처 사진</strong>을 보내주시면<br>벳푸에서 살 수 있는 곳·가격·설명까지 찾아서 사진과 함께 넣어 드릴게요!</div>`);
-    return;
-  }
-
-  list.innerHTML = filtered.map(it => {
-    const bought = isBought(it.id);
-    const qty = getQty(it.id);
-    const subJpy = (it.price || 0) * qty;
-    const subKrw = Math.round(subJpy * JPY_TO_KRW);
-    return `
-      <article class="card ${bought ? 'is-bought' : ''}">
-        <div class="card-body">
-          <div class="item-photo" onclick="zoomPhoto('${it.id}')">
-            ${photoInner(it)}
-          </div>
-          <div class="item-main">
-            <div class="card-top">
-              <span class="cat-tag">${it.catLabel}</span>
-              <span class="price-tag">${subJpy ? `¥${subJpy.toLocaleString()} (약 ${subKrw.toLocaleString()}원)` : "가격 미정"}</span>
-            </div>
-            <h2 class="item-title">${it.name}</h2>
-            ${it.desc ? `<p class="item-desc">${it.desc}</p>` : ""}
-            ${isNo(it) ? `<span class="rec-badge no">⚠️ 비추·참고</span>` : (it.mentions > 0 ? `<span class="rec-badge">🔥 추천 언급 ${it.mentions}회</span>` : "")}${it.kr ? `<div class="kr-row"><div class="kr-badge">🇰🇷 ${it.kr}</div>${krSaveLine(it)}</div>` : ""}
-          </div>
-        </div>
-        <div class="store-row">
-          <div class="store-line bp${it.bpOff === true ? " off" : ""}"><span class="sl-k">♨️ 벳푸</span>${bpLine(it)}</div>
-          <div class="store-line fk"><span class="sl-k">✈️ 후쿠오카</span>${it.fk || "확인 필요"}</div>
-        </div>
-        <div class="card-foot">
-          <div class="qty-box">
-            <button class="qty-btn" onclick="changeQty('${it.id}', -1)">-</button>
-            <span class="qty-val">${qty}</span>
-            <button class="qty-btn" onclick="changeQty('${it.id}', 1)">+</button>
-            ${it.isCustom ? `<button class="del-btn" onclick="deleteCustom('${it.id}')">삭제</button>` : ""}
-          </div>
-          <button class="buy-btn ${bought ? 'bought' : ''}" onclick="toggleBought('${it.id}')">${bought ? '담았어요 ✓' : '살 것 체크'}</button>
-        </div>
-      </article>
-    `;
-  }).join("");
+  const bp = cityStats("beppu"), fk = cityStats("fukuoka");
+  const row = (label, s, city) => `<dt>${label}</dt><dd><b class="num">${s.cnt}종</b> 살 수 있음 · 전부 합치면 <b class="num">${yen(s.jpy)}</b> (약 ${krw(s.jpy)}원)<small>${noteOf(s, city)}</small></dd>`;
+  $("#guide-stats").innerHTML = row("벳푸", bp, "beppu") + row("후쿠오카", fk, "fukuoka");
 }
 
-document.getElementById("city-tabs").addEventListener("click", e => {
-  const btn = e.target.closest(".tab");
-  if (!btn) return;
-  currentCity = btn.dataset.city;
-  render();
-  if (document.getElementById("compare-view").style.display !== "none") renderCompare();
-});
-document.getElementById("store-tabs").addEventListener("click", e => {
-  const btn = e.target.closest(".tab");
-  if (!btn) return;
-  currentStore = btn.dataset.store;
-  render();
-});
-document.getElementById("cat-tabs").addEventListener("click", e => {
-  const btn = e.target.closest(".tab");
-  if (!btn) return;
-  currentCat = btn.dataset.cat;
-  render();
-});
-document.getElementById("sort-tabs").addEventListener("click", e => {
-  const btn = e.target.closest(".tab");
-  if (!btn) return;
-  currentSort = btn.dataset.sort;
-  render();
-});
+// ── 담은 합계 바 ──────────────────────────────────────────────
+function updateReceipt(bump) {
+  const s = basketStats();
+  $("#basket-n").textContent = s.todo.length ? s.todo.length : "";
+  const r = $("#receipt");
+  if (!s.all.length) { r.setAttribute("data-hidden", ""); return; }
+  r.removeAttribute("data-hidden");
+  const inBasket = state.mode === "basket";
+  $("#r-n").textContent = (inBasket ? `남은 물건 ${s.todo.length}개` : `살 것 ${s.todo.length}개`) + (s.done.length ? ` · 구매 완료 ${s.done.length}개` : "");
+  $("#r-jpy").textContent = yen(s.todoJpy);
+  $("#r-krw").textContent = `약 ${krw(s.todoJpy)}원`;
+  $("#r-go").hidden = inBasket;
+  if (bump) { r.classList.remove("bump"); void r.offsetWidth; r.classList.add("bump"); }
+}
 
-const searchInput = document.getElementById("search-input");
-const searchBox = document.getElementById("search-box");
+// ── 동작 ─────────────────────────────────────────────────────
+function togglePick(id) {
+  const on = !isBought(id);
+  sset("bp_bought_" + id, on ? "1" : "0");
+  if (!on) sdel("bp_done_" + id);
+  syncItem(id);
+  updateReceipt(on);
+  if (state.mode === "basket") renderBasket();
+}
+function toggleDone(id) {
+  sset("bp_done_" + id, isDone(id) ? "0" : "1");
+  syncItem(id);
+  renderBasket();
+  updateReceipt(false);
+}
+function changeQty(id, d) {
+  const next = Math.max(1, getQty(id) + d);
+  sset("bp_qty_" + id, String(next));
+  syncItem(id);
+  if (state.mode === "basket") renderBasket();
+  updateReceipt(false);
+}
+function toggleMore(btn) {
+  const card = btn.closest(".item");
+  const key = card.dataset.scope + ":" + card.dataset.id;
+  const open = !card.classList.contains("open");
+  if (open) {
+    const inner = card.querySelector(".more-inner");
+    if (!inner.firstChild) inner.innerHTML = moreHTML(itemById(card.dataset.id));
+    state.open.add(key);
+  } else {
+    state.open.delete(key);
+  }
+  card.classList.toggle("open", open);
+  btn.setAttribute("aria-expanded", open);
+}
+function scrollToResults() {
+  const a = $("#city-grid");
+  if (!a || state.mode !== "shop") return;
+  const top = a.getBoundingClientRect().top + window.scrollY - 76;
+  if (window.scrollY > top) window.scrollTo(0, top);
+}
+function setCity(v) { state.city = v; ssset("bp_city", v); renderShop(); scrollToResults(); }
+function setFilter(k, v) { state[k] = v; ssset("bp_" + k, v); renderShop(); scrollToResults(); }
+function resetFilters() { state.store = "all"; state.cat = "all"; ssset("bp_store", "all"); ssset("bp_cat", "all"); renderShop(); scrollToResults(); }
+function setSort(v) { state.sort = v; ssset("bp_sort", v); renderSortSheet(); closeSheet(); renderShop(); scrollToResults(); }
+function rerenderCurrent() {
+  if (state.mode === "shop") renderShop();
+  else if (state.mode === "basket") renderBasket();
+  else if (state.mode === "compare") renderCompare();
+  else renderGuide();
+  updateReceipt(false);
+}
+function setMode(m, first) {
+  if (!first) state.scroll[state.mode] = window.scrollY;
+  state.mode = m;
+  ssset("bp_mode", m);
+  document.querySelectorAll(".modes [role=tab]").forEach(t => t.setAttribute("aria-selected", t.dataset.v === m));
+  ["shop", "basket", "compare", "guide"].forEach(k => { $("#" + k + "-view").hidden = k !== m; });
+  if (m !== "basket") state.clearArm = false;
+  rerenderCurrent();
+  window.scrollTo(0, first ? 0 : (state.scroll[m] || 0));
+  onScroll();
+}
+
+// 검색
+const searchInput = $("#search-input");
+let qTimer = 0;
 function syncSearchUI() {
-  if (searchInput.value !== currentQuery) searchInput.value = currentQuery;
-  searchBox.classList.toggle("empty", !currentQuery);
+  if (searchInput.value !== state.q) searchInput.value = state.q;
+  $("#search-clear").hidden = !state.q;
 }
 function clearSearch() {
-  currentQuery = "";
-  try { sessionStorage.setItem("bp_q", ""); } catch (e) {}
+  state.q = "";
+  ssset("bp_q", "");
   syncSearchUI();
-  render();
+  renderShop();
+  searchInput.focus({ preventScroll: true });
 }
-if (searchInput) {
-  searchInput.value = currentQuery;
+searchInput.addEventListener("input", e => {
+  state.q = e.target.value;
+  ssset("bp_q", state.q);
   syncSearchUI();
-  searchInput.addEventListener("input", e => {
-    currentQuery = e.target.value;
-    try { sessionStorage.setItem("bp_q", currentQuery); } catch (err) {}
-    syncSearchUI();
-    render();
-  });
-  searchInput.addEventListener("keydown", e => {
-    if (e.key === "Enter") { e.preventDefault(); searchInput.blur(); }
-  });
-}
-
-const CMP_GROUPS = [{"e":"💧","t":"인공눈물·안약","ids":["x_lycee","v2_eyedrop","b_namida5","ex_qz_digiaipc","x_vrohto","x_sante","t1_c3cube","t1_lycee_contact","b_rohto_cool40","b_rohto_vita40","y_youjunsui","y_lycee_rich","ig4_meme"],"pick":"피클의 선택 — <b>일상·메이크업엔 로토 리세 글로우</b>(부드럽고 눈에 쏙), <b>렌즈 낀 채 촉촉함 오래 = 나미다 로토 드라이에이드 콘택트</b>, <b>무방부제·개별포장 = 나미다 로토 파이브</b>, <b>PC·스마트폰 장시간 = 로토 디지아이 PC</b>, <b>눈 피로 확실히 = V로토 프리미엄</b>. 11개나 되니 하나만 고르면 드라이에이드 콘택트 + V로토 조합. 렌즈를 낄 때는 <b>로토 me:me 수광동 장착액</b>(880엔)까지 있으면 더 편해요."},{"e":"🩸","t":"생리대","ids":["x_slimguard","x_centerin","yt_sofy_organic","s3_sofy_tampon","s3_sofy_syncro","ig4_sofy_sheet"],"pick":"피클의 선택 — <b>피부 자극 최소화·일본인 최애 = 소피 오가닉 코튼</b>(빨간 표기=슬림형), <b>양 많은 날엔 로리에 슬림가드</b>, <b>휴대·냄새 커버엔 소피 Center-in 금목서향</b>."},{"e":"✨","t":"미백세럼","ids":["v1_haku","v1_melanoshot","v1_obagi","so_melanocc_premium","gy_kansosan_brightening","yt_transino"],"pick":"피클의 선택 — <b>효과·신뢰 1순위는 하쿠 멜라노포커스 EV</b>(시세이도, 21년 1위). <b>절반 가격으로 코직산 제대로 = 원바이코세 멜라노샷 W</b>. 오바지 C10은 '원조' 상징성일 뿐 지금은 우선순위 낮음."},{"e":"🧼","t":"클렌징·세안","ids":["v1_shu","x_suisai_gold","sh_biore_oil","sh_bifesta","d_senka","m_kissme_cleanser","ex_cx_biore_clay","b_biore_gel","bb_curel_milk_cleanser","bb_norganic_gel","ig_orbis_oil","rb_curel_foam","gy_clayge_balm","so_arouge_cleansing","yt3_duo_black","ig4_softymo","ig4_rosette","md_suisai_pastewash","yt_naturedeau"],"pick":"피클의 선택 — <b>진짜 메이크업까지 = 슈에무라 알티움8∞</b>(한국 수입 중단, 백화점·면세), <b>여행·모공관리 = 수이사이 골드</b>, <b>10통 넘게 쓴 픽 = 비오레 퍼펙트 클렌징 오일</b>(젖은 손·얼굴도 OK), <b>아침 세안 편하게 = 비페스타 탄산포</b>(파랑·초록), <b>블랙헤드 = 비오레 딥클레이</b>. <b>2026 @cosme 1위 = 오르비스 더 클렌징 오일</b>(모공·메이크업 세정력 최고). <b>대용량 가성비 클렌징 오일 = 소프티모 스피디 230mL</b>(600엔대, 📸 @eunhalu_), <b>국민 세안제 = 로제트 세안파스타</b>(📸 @karen_kkultip \"5년 넘게 쓰는 중\", 548엔). ⚠️ <b>센카 퍼펙트 휩</b>은 피부과 의사들이 비추하는 클렌징 타입이고 @karen_kkultip도 '너무 당기고 건조'라 비추천 — 무난한 인기템이지만 참고용.","warn":["yt3_duo_black","d_senka"]},{"e":"🌞","t":"선크림","ids":["v1_biore","sh_biore_mist","v1_astalift","sh_skinaqua","s3_nivea_uv","yt2_pollu_uv_gel","ig4_by365","yt_elixir_uv"],"pick":"피클의 선택 — <b>눈시림 적은 데일리 = 비오레 아쿠아리치</b>, <b>외출 중 덧바르기 = 비오레 瞬感미스트 UV</b>(백탁·끈적임 없음), <b>톤업·모공 블러 = 아스타리프트 D-UV 톤업</b>, <b>수분크림처럼 = 스킨아쿠아 톤업 에센스</b>. 역할이 달라서 아쿠아리치 + 瞬感미스트 조합이 답. <b>일본인이 실제로 쓰는 = by365 선크림</b>(📸 @karen_kkultip — 가볍고 백탁 없음, 900엔대)."},{"e":"👄","t":"구내염","ids":["v2_mouth_oint","v2_aftach","s3_taisho_patch","yt_moalip"],"pick":"피클의 선택 — <b>바르는 게 편하면 다이쇼 구내염 연고 퀵케어</b>(트리암시놀론, 오라메디와 같은 성분, 오라메디보다 덜 아프다는 평). <b>앞쪽·볼 안쪽을 즉시 덮어 통증을 막으려면 아프타치A 패치</b>(목 안쪽 구내염까지 커버). ⚠️ <b>다이쇼 구내염 패치 퀵케어</b>는 누누(일본 7년 거주)가 ❌ 비추 표시 — 패치보다는 연고 쪽을 권합니다.","warn":["s3_taisho_patch"]},{"e":"🧴","t":"여드름·피부진정","ids":["v2_acne","yt2_care_no_cure","yt2_acnes_labo_spot","ex_mk_ihada_powder","yt_pair_acne"],"pick":"피클의 선택 — <b>여드름 자체를 잡으려면 안나자르베 에이스</b>(유황3%+레조르시놀, 한국 미수입), <b>닭살·모낭염엔 케어노큐아</b>(아린 ⭕ '2주에 싹'), <b>등·가슴 여드름엔 액네스25 메디컬 미스트</b>(종희비행기·타이거투어), <b>지성·홍조 진정 = 아누아 아젤라익 마스크</b>. ⚠️ <b>이하다 파우더는 헤블이 '바르고 여드름 폭발, 피부 답답'이라 ❌ 비추</b> — 돈키 직원 추천과 정반대 평가라 사기 전에 한 번 더 보세요.","warn":["ex_mk_ihada_powder"]},{"e":"💊","t":"상비약","ids":["v2_stoppa","b_otaigan","yt3_corack2","v2_breathcare","n_inochi","s3_otaisan_tab","s3_travelmin_c","bg_eve_threeshot","so_hibipro_lp","x_loxonin","yt_aneron","yt_muhi_patch","yt_ibokorori"],"pick":"피클의 선택 — <b>급똥 = 스톱파 EX</b>(물 없이, 30분 벌기), <b>과식·소화 = 오타이산</b>, <b>변비 = 코라크 II</b>(대휘 픽), <b>입냄새 = 브레스케어</b>, <b>PMS = 이노치노하하 화이트</b>. 여행 파우치에 이 다섯 개면 대부분 커버.","warn":[]},{"e":"✂️","t":"손톱깎이","ids":["b_feather","v2_kai","c_kiya"],"pick":"피클의 선택 — <b>가성비 = 페더(800엔)</b>, <b>선물·품질 = 카이 세키손로쿠 프리미엄</b>, <b>'30년 애착' 최상급 = 키야(KIYA)</b>. 선물용은 키야, 실사용은 페더가 답."},{"e":"🖌️","t":"화장 브러시","ids":["v2_brush","v2_picasso","cuxli_rosyrosa","ig4_rosyrosa_brush","md_rosyrosa_brush"],"pick":"피클의 선택 — <b>제대로 된 쿠마노 수제 브러시를 원하면 하쿠호도·치쿠호도</b>(오이타/후쿠오카 백화점). <b>가성비로 피카소 시그니처를 싸게 = 출국 면세점</b>(한국 8.5만 → 4.5만). 추가로 <b>로지로사 더블엔드 컨실러 브러시(770엔)</b> — 평붓+극소 붓 2단이라 쿠마·잡티 커버용(📸 @may._.mew), <b>로지로사 퍼프</b>는 \"100개 쟁여오라\"는 픽."},{"e":"🪮","t":"헤어 브러시·콤","ids":["t1_refa_brush","ex_cx_libecroom","ex_cx_refa_comb","md_salonia_kassacomb"],"pick":"피클의 선택 — <b>엉킨 머리·볼륨엔 리파 하트 브러시</b>(사쿠 픽 '찐은 꼬리빗이 아니라 이거', @_llxq7e도 강추). ⚠️ <b>리브크롭(11,880엔)과 리파 하트 콤은 누누·@rnrnrnrinna·@3iirnzlx_가 ❌</b> — '리브크롭만 있으면 충분, 하트 콤은 잘 부러지고 일본에선 디자인만 예쁘다는 이미지'라는 평. 둘 다 3만원 안팎이라 사기 전에 한 번 더.","warn":["ex_cx_libecroom","ex_cx_refa_comb"]},{"e":"💧","t":"헤어오일·세럼","ids":["ex_mk_ululis","yt2_scalpd_serum","yt2_melt_water","bb_refa_lockoil_bloom","rb_moton_hairmilk","rb_vt_reedle_brush","rb_kerastase_oil","rb_rmk_oil","gy_matsuyama_haircream","ex_mk_elujuda","ch_andhoney_oil","ig4_pluseau_oil","ig4_yolu_mist","ig4_momori_cream","md_elujuda_emulsion","md_beautylabo_milk","j9_cape_sky"],"pick":"피클의 선택 — <b>가성비·향 = 울리스 비타시(노란색) 1,450엔</b>('가격 싸고 향이 진짜 좋다'), <b>숱·두피 고민이면 스칼프D 보테 세럼</b>(아린 ⭕⭕ '두 달에 숱 회복'), <b>오일이 부담스러우면 melt 워터</b>(아린 픽). ⚠️ <b>앤허니 오일은 아린 ❌</b>(향만 좋고 머리결 개선 없음), <b>울리스 오일은 헤블 ❌</b>(기름지고 다음 날까지 떡짐), <b>엘주다 세럼은 한국이 더 싸서 비추</b> — 대신 츠바키·피노 마스크나 melt로. <b>미용사 추천 살롱 오일 = plus eau 헤어오일</b>(📸 @karen_kkultip), <b>자기 전 뿌리는 미스트 = YOLU 카무 나이트 부스터 미스트</b>(1,540엔), <b>복숭아 향으로 정리 = 모모리 헤어 크림</b>(800엔).","warn":["ex_mk_elujuda","ch_andhoney_oil"]},{"e":"💈","t":"헤어·향","ids":["t1_kao_spray","yt2_tsubaki_mask","bb_jill_head","sh_nizel_veil","sh_nizel_jelly","yt2_diane_dryshampoo","p_samurai","sh_product_wax","p_momori","p_macherie","cuxli_orbis","bb_pluseau_lypo","bb_milbon_melty","rb_melt_shampoo","gy_andhoney_melty","rb_medicube_brush","ig4_thalasso","ig4_tmr","x_aujua","yt_fino","x_aiam_ch8"],"pick":"피클의 선택 — <b>고정력 = 카오 케이프 보라</b>(쇼츠 픽, '한국 스프레이와 차원이 다르다'), <b>손상모·향 = 츠바키 프리미엄EX 리페어 마스크</b>(아린 ⭕, 피노 대체), <b>두피에 향이 오래 = 질스튜어트 딥 헤드 클렌즈</b>(아린, 향 2일 지속), <b>고데기 유지 = 니제르 홀드피트 베일</b>(미세 안개라 안 딱딱해짐), <b>웨트 단발 = 니제르 젤리 M</b>. <b>살롱급 데일리 케어 = 에이트 더 달라소 모로칸 뷰티 081 샴푸+3in1 트리트먼트</b>(1,480엔) · <b>+tmr 스무스 트리트먼트</b>(1,320엔).","warn":[]},{"e":"🌟","t":"하이라이터","ids":["t1_cezanne_hi","p_cezanne_pearl","cx2_canmake_moonglow","t1_canmake_high","ig4_judydoll_high","ig4_colorrose"],"pick":"피클의 선택 — <b>칙칙함·다크서클·팔자주름엔 세잔느 톤 필터 01 무펄</b>(@3sunii3 강추, @nico__miel은 02 필터 핑크 — 일본에서도 구하기 힘들어 '발견하면 쟁여'), <b>화려한 윤광 = 세잔느 펄 글로우 01 샴페인 베이지</b>(coxlus 인생템). ⚠️ <b>캔메이크 하이라이터는 @3iirnzlx_ '하이라이트는 한국 화장품이 낫다' ❌</b> — 비싼 돈 주고 살 이유 없음. <b>가성비 광 = 컬러로즈 02 스나하마 샴페인·주디돌 오라무스 03</b>(📸 @may._.mew).","warn":["t1_canmake_high"]},{"e":"🧽","t":"파우더·마무리","ids":["ex_cx_canmake_veil","cx2_cezanne_urufuwa","t1_canmake_powder","ex_mk_babypowder","y_suppin","d_canmake_secret","cuxli_cezanne_powder"],"pick":"피클의 선택 — <b>맑은 마무리 1픽 = 캔메이크 클리어 베일 01</b>(누누 ⭕ '마무리감이 맑고 화장도 잘 안 무너짐'), <b>모공 요철·데코르테 대안 = 세잔느 우루후와 03 루센트 클리어</b>, <b>밤·여행 민낯 파우더 = 클럽 슷핀</b>(바르고 자도 됨). 캔메이크 마시멜로는 케이스가 커서 거울 보기 편함.","warn":[]},{"e":"👁️","t":"아이라이너·마스카라","ids":["yt3_loveliner_r5","t1_canmake_liner","m_kate_liner","ex_cx_quick_lash","t1_mascara","cx2_cezanne_futae30","nc_minum_liner","bg_yutori_liner","y_canmake_metallook","m_chiikawa_liner","bg_canmake_lash_remover","bg_heroine_remover","ig4_dejavu","d_shiseido_curler"],"pick":"피클의 선택 — <b>번짐 없이 하루 종일 = 러브라이너 R5</b>(헤블 '20개 이상 산 1픽', 0.01mm 극세필), <b>가성비·뒷트임 = 캔메이크 크리미터치</b>(사쿠·쇼츠 픽, coxlus도 '일본인들이 다 좋아하는 제품'), <b>마스카라 = 히로인메이크 인생 마스카라</b>, <b>컬링 오래 = 캔메이크 퀵래쉬컬</b>, <b>속눈썹 영양 = 마죠리카 래시 젤리</b>. <b>마스카라 = 데자뷰 라쉬니스타 롱</b>(📸 @karen_kkultip), <b>점막 라이너까지 = 캔메이크 크리미 터치 라이너 05 허니핑크</b>(715엔 · 일본 신포장 「とろけるジェルライナー」와 같은 제품).","warn":[]},{"e":"👁️","t":"속눈썹영양제","ids":["bb_majolica_lash_prem","sh_majolica_lash","gy_lashaddict"],"pick":"피클의 선택 — <b>하나만 산다면 마죠리카 마죠르카 래쉬 젤리 드롭 EX 프리미엄</b>(2,420엔, 미용성분 20종·모발 팽윤 성분, 𝕏 @03fmfm12 '2026 베스트바이 — 일반 말고 무조건 프리미엄', 색소침착 성분 없어 안심). <b>1,200엔대 입문·눈 예민 = 같은 라인 래시 젤리 드롭 롱</b>(7종, 🎬 밤과장 픽 — 눈시림 적고 눈곱 안 낌). <b>고효능·최고가 = 라쉬어딕트</b>(@cosme 2026 속눈썹 미용액 1위, 𝕏 @GiBY7ltqy '속눈썹은 결국 이거') — 다만 공식 정가가 5mL 11,000엔·살롱/공식몰 판매라, 매대의 1,980엔 표기는 용량·정품을 먼저 확인하세요. 2026.7 마죠르카 프리미엄은 '롱 프리미엄'(2,640엔)으로 리뉴얼돼 매장엔 신형만 있을 수 있어요. 마스카라·리무버는 위 <b>아이라이너·마스카라</b> 그룹에서.","warn":[]},{"e":"💨","t":"픽서·프라이머","ids":["v2_primer","v2_fixmist","bb_vim_primer","y_fixer","ex_cx_poreless","rb_sonatural_fixer","ex_cx_makekeep_mist","j9_chacott_cool"],"pick":"피클의 선택 — <b>화장 전 땀·피지 방어 = 코세 메이크킵 프라이머</b>, <b>마무리 고정 가성비 = 세잔느 메이크픽스 미스트</b>(600엔대). 픽서는 고정 전에 눈물 흘리면 자국 나니 조심. ⚠️ <b>코세 메이크킵 미스트 EX+는 @coxlus ✕</b> — '픽서 원조일 뿐 지금은 더 좋은 게 많다'(토모토모는 흰색 3통을 다 쓸 만큼 애용, 평가 갈림).","warn":["ex_cx_makekeep_mist"]},{"e":"💋","t":"립","ids":["x26_chanel_duo","x26_kanebo_rouge","x26_kate_lipmonster","ex_cx_muice","bb_decorte_tint","ig_rmk_dewy","x_ysl_plumper44","ex_mk_peony","d_canmake_tint","ex_cx_bihini","m_gillette","t1_lipfondue","ex_cx_mellow_dew","ig4_nenmaku","ig4_mansol_lip","md_revlon_sugarsrub","rb_dior_lipglow_oil"],"pick":"피클의 선택 — <b>선물·특별한 날 = 샤넬 르루쥬 듀오(면세)</b>, <b>데일리 = 케이트 립몬스터·캔메이크 무치푸루</b>, <b>글로시·플럼핑 = muice 츄루 립</b>. ⚠️ <b>멘소래담 립퐁듀는 누누 ❌</b>('글쎄·돈값할까' — 토모토모는 '플럼퍼' 버전만 ⭕), <b>캔메이크 멜로우 듀도 누누 ❌</b>('뮤드 립마스크와 존똑'). <b>점막 컬러 립 = 비세 넨마쿠 페이크 루주 II</b>(1,650엔), <b>가성비 약용 립밤 = 멘소래담 메디케이티드 립스틱 98엔</b>(📸 @karen_kkultip).","warn":["t1_lipfondue","ex_cx_mellow_dew"]},{"e":"🍑","t":"치크·블러셔","ids":["sh_sheglam_blush","sh_excel_blush","ex_cx_cream_cheek","cx2_cezanne_cheek03","bg_aztk_cheek","ig4_judydoll_blush","ig4_pyt_blush"],"pick":"피클의 선택 — <b>발색·멀티 = 시글램 컬러블룸 리퀴드 블러셔</b>(볼·입술·눈 아래, 인기색은 품절 잦음), <b>디올 감성 = 엑셀 오라틱 블러시</b>(브러시 내장, 쿨톤은 AB), <b>가성비 = 캔메이크 크림치크</b>(coxlus '저렴해서 가성비 추천'). <b>러블리 핑크 = 주디돌 와가마마 치크 05</b>, <b>물광 리퀴드 = PYT 블러셔 04</b>(📸 @may._.mew)."},{"e":"🎨","t":"아이섀도·팔레트","ids":["sh_excel_shadow","t1_dior","ex_mk_canmake_lame","bb_snidel_eye07","cx2_canmake_eyebase_pp","ig_decorte_eye","ig_elegance_eye","md_canmake_plumpuku","y_majolica","p_canmake_shadow"],"pick":"피클의 선택 — <b>디올 저렴이 = 엑셀 스키니 리치 4색</b>(습식이라 손가락으로도 발림), <b>제대로 = 디올 팔레트(면세)</b>, <b>잼메용 = 캔메이크 라메마니아 03 슈가유니콘</b>(일본 코덕 붐업). <b>2026 @cosme 1위 = 코스메 데코르테 스킨 섀도우</b>(벳푸 미입점 — 오이타 토키와 본점·후쿠오카 백화점), <b>LIPS 대상 = 엘레강스 파르페 쿨루르</b>."},{"e":"👁️","t":"눈가 케어","ids":["sh_lululun_eye","bg_sana_vibrating","ex_cx_sana_eye","gy_vt_eye_lifter","md_country_stream_eye","th_kumargic"],"pick":"피클의 선택 — <b>자기 전 붙이는 눈가 패치 = 루루룬 하이드라 아이 필러</b>(폰 보는 사람 필수템), <b>붓기·흡수력 = 나메라카혼포 진동 마사지 아이크림</b>(@dead_assistant '일녀들 사이 하입, 돈키에만 팔아요' — 일반 제품 말고 진동 헤드 달린 것), <b>가성비 크림 = 사나 두유 아이크림</b>(coxlus '가격 대비 괜찮다').","warn":[]},{"e":"🧖","t":"마스크팩","ids":["p_lululun","sh_lululun_ex","ig_anua_mask_pdrn","y_gomene","p_kose_mask","ex_cx_3coins_mask","y_anuamask","y_skinpad","ex_cx_carena","yt_quality1st","ig4_yunth","nunu_lululun_az","sh_momopuri","bg_wonjungyo_pack"],"pick":"피클의 선택 — <b>향·물광 = 루루룬 복숭아</b>, <b>에센스 듬뿍 = 루루룬 하이드라 EX</b>(니서 픽, 여행 중 매일), <b>다음날 찰진 피부 = 고멘네 스하다</b>, <b>지성·여드름 = 아누아 아젤라익</b>. ⚠️ <b>케어나 쌀 마스크는 누누·@rnrnrnrinna ❌</b>('더 좋은 팩이 한국에 많아'), <b>퀄리티퍼스트 더마 레이저는 헤블 ❌</b>(턱 위치 안 맞고 따가움) — 대신 루루룬이 답. <b>비타민C 100 마스크 = 유스(Yunth) 퓨어 비타민C 100</b>(7매 1,980엔, 📸 @karen_kkultip).","warn":["ex_cx_carena","yt_quality1st"]},{"e":"🧴","t":"핸드·바디 보습","ids":["ex_cx_atrix","yt3_nivea_cream","k_curel","sh_mansoledam","yt2_nivea_bodywash","so_atrix_premium_hand","s3_bioreu_milk","cuxli_curel_cream","ex_cx_kanso_mist","gy_skincotton_hand","so_carecera_lotion","so_avene_trixera","so_avene_coldcream","bg_curel_bathtime","bg_yuskin","yt2_decorte_kimono","yt2_pollu_body_milk","p_pelican_lotion","k_koenrich","so_landrin_bodymilk","p_fiance","j9_curel_balm"],"pick":"피클의 선택 — <b>샤워 후 바로 = 큐렐 걸어쓰는 로션</b>(무향·아토피 부위도 안 따가움), <b>손 자주 씻으면 아토릭스 뷰티차지</b>(누누 ⭕), <b>온몸 가성비 = 니베아 크림 대관 599엔</b>(대휘 '라메르 대체'), <b>튼 손 진정 = 맨소레담 핸드베일</b>. ⚠️ <b>코엔리치 Q10 핸드크림은 누누 ❌</b>('글쎄·돈값할까') — @realkimchiboy는 '20년째 쓰는 사람이 수두룩'이라 평이 갈립니다.","warn":["k_koenrich"]},{"e":"🫧","t":"스킨케어·보습","ids":["ex_mk_curel_spray","ex_cx_touver","ex_cx_carecera","ex_cx_elixir","ig_kanebo_day2","ig_skii_renew","ig_elixir_wrinkle","ig_dprog_lotion","ig_sofina_night","ig_sofina_basic","bb_drk_abcg","bb_acseine_ad","rb_ultimune","rb_sofina_ip_serum","yt3_gokujyun_cream","ex_cx_muji_retinol","v1_dprogram","v2_azelaic","yt_elixir_mist","b_calami","b_biore_nosepack"],"pick":"피클의 선택 — <b>기초 미스트 = 큐렐 딥모이스처 스프레이</b>(누누 '아벤느보다 좋다'), <b>믿는 브랜드 = 투베르 GA 로션·케어세라 AP 크림</b>(누누 ⭕⭕⭕), <b>가성비 화장수 = 엘릭실 마스크 인 고보습</b>(시세이도 기술력, 액체류라 위탁). ⚠️ <b>무인양품 고농도 레티놀은 누누 ❌</b>('무인양품에선 식품을 사라'), 하다라보 고쿠쥰 크림은 헤블 '세모템'.","warn":["ex_cx_muji_retinol"]},{"e":"🍫","t":"초콜릿·기념품","ids":["f_royce","f_shiroi","f_royce_chips","sh_royce_baton","sh_wagashi_set","f_tokyo_banana","bly_sugar","sh_kamakura_dora","s3_ny_cheese","bg_noixdebour","bg_tokyo_milk_cheese","yt2_lotte_ramy","th_harada","p3_royce_pistache","p3_royce_chip"],"pick":"피클의 선택 — <b>실패 없는 선물 1순위 = 로이즈 생초콜릿(오리지널·카라멜)</b>, <b>단짠 = 로이즈 감자칩</b>, <b>고급 쿠키 = 시로이코이비토</b>, <b>로이즈 바톤 = 커피와</b>, <b>어르신 선물 = 장인의 밤 화과자</b>(영상에선 브랜드 미확인 — 매장에 사진 보여주기). 전부 후쿠오카 공항·백화점 면세.","warn":[]},{"e":"🍫","t":"초콜릿·컵과자","ids":["ex_qz_meltykiss","ex_qz_morinaga_bake","ex_qz_galbo","ex_qz_blackthunder","s3_alfort_147","s3_alfort_vanilla","s3_toppo_berry"],"pick":"피클의 선택 — <b>겨울 한정 = 메이지 멜티키스</b>(입에서 녹는 생초콜릿), <b>구운 초콜릿 = BAKE 야키쵸코</b>, <b>한입 국민 초콜릿 = 브라크선더(초코감 200%)</b>·<b>갈보</b>. 전부 150~300엔대 — 편의점·돈키에서 집어오는 잔심부름템."},{"e":"🍰","t":"편의점 디저트","ids":["c_souffle","c_mochiroll","c_brulee","c_rollcake","c_mochipuyo","s3_karaage_kun","th_luna","th_morinaga","t1_brulee7","d_minipudding","p_ice","c_egg_onigiri","n_yakiimo"],"pick":"피클의 선택 — <b>하나만 먹는다면 패밀리마트 수플레 푸딩</b>, <b>쫀득 크림이면 로손 모찌食感 롤</b>, <b>달달 마무리 = 크림 브륄레</b>.","warn":[]},{"e":"🍬","t":"젤리·캔디","ids":["d_pettucine","c_petagu","p_mintea","c_chocotto","p_macamoto","p_puccho","bg_kanro_puregumi","bg_uha_gumisuppli_c","th_kirafuwa","th_bontan","th_kinako","d_salt_tomato","p3_orenomilk"],"pick":"피클의 선택 — <b>무조건 페투치네 구미</b>(어떤 맛이든 성공), <b>중독성 = 노벨 페타구 포도</b>, <b>향·캔디 = 칼피스 민티아 브리즈</b>(알 큰 버전), <b>식감 신기 = 초콧토 샤인머스캣</b>. 대량 쟁여는 페투치네.","warn":[]},{"e":"🍪","t":"과자","ids":["d_jagariko","d_morinaga","d_kitkat","d_hunwari","p_matcha","ex_qz_langue_roll","ex_qz_lumando","ex_qz_millefas","ex_qz_pakila","ex_qz_zeitaku_lumando","ex_qz_uha_osatsu","ex_qz_seika_caramel","th_cheetara","th_avocado","p3_yakiebi","p3_scone"],"pick":"피클의 선택 — <b>선물 = 킷캣(말차·사쿠라)</b>, <b>맥주 안주 = 자가리코 봉지</b>·<b>칼디 야키에다마메</b>, <b>커피 곁들임 = 모리나가 베이크 치즈</b>, <b>버터 향 = 부르봉 제츠루 랑그롤</b>, <b>고구마 = 칼디 시오켄피</b>·<b>세이카 사츠마이모 캬라멜</b>, <b>표고 스낵 = 칼디 오레시이타케</b>. 부르봉 6종은 170~250엔대라 여러 개 집어오기 좋아요.","warn":[]},{"e":"🍜","t":"집에서 일본맛","ids":["d_ichiran","p3_sugumen","p3_hotate","d_curry","c_donbei","bb_kaldi_pakchee","th_maratang","cr_wakame","cr_ippei","cr_butakimu","cr_akamidori","cr_nakamoto","cr_santouka","cr_chilitomato","cr_ippudo","p3_cookdo","s3_pokemon_ocha","d_furikake"],"pick":"피클의 선택 — <b>라멘은 이치란 키트</b>(가게와 꽤 비슷), <b>카레는 골든커리 중간맛</b>(꾸덕하고 진함), <b>가볍게 = 돈베이 키츠네 우동</b>.","warn":[]},{"e":"🧂","t":"양념·소스·음료","ids":["sh_ebara","yt3_kyuuri_umatare","s3_teraoka_tamago","sh_yuzukosho","s3_momoya_rayu","s3_kaldi_portion","s3_daiso_gyoza","s3_milky_whip","sh_gaban_pepper","sh_moheji_peach","sh_ucc_meister","th_furikake","th_lipton","th_pepsi","x_momoya_negiyu","x_goma_ninniku","tt_kaldi_lemonade","yt_jojoen_salad"],"pick":"피클의 선택 — <b>야키니쿠엔 에바라 黄金の味 간마구치</b>(한국 소스보다 훨씬 달달), <b>계란밥엔 테라오카 타마고 간장</b>(모모야 라유와 같이 — 대휘), <b>오이·샐러드엔 쿠바라 오이 우마타레</b>(대휘 픽 291엔), <b>유즈코쇼 = 닭꼬치·삼겹살</b>(마요네즈와 섞으면 청양마요), <b>갸반 통후추 청통 = 라멘집 그 통</b>(100g 소형도 있음).","warn":[]},{"e":"🌿","t":"2030 X 스킨케어 트렌드","ids":["x26_matsuyama","x26_kneipp","x26_anua_pdrn"],"pick":"피클의 선택 — <b>수부지·저자극 = 마츠야마유지 아미노산 젤</b>, <b>멀티 보습 = 쿠나이프 비오 오일</b>, <b>물광 베이스 = 아누아 PDRN 세럼</b>(한국가 비교 필수), <b>아토피·샤워 직후 = 큐렐 바디로션</b>."},{"e":"✨","t":"2030 X 베이스·치크","ids":["x26_decorte_palette","x26_suqqu_blush","x26_integrate_fdt","x26_tirtir_glow"],"pick":"피클의 선택 — <b>다크·잡티 커버 = 코스메 데코르테 팔레트</b>, <b>여리여리 수채화 치크 = SUQQU 블러링 블러시</b>(후쿠오카 경유 시 강추), <b>수정화장 가성비 = 인테그레이트 파우더 파데</b>, <b>촉촉 광채 = 티르티르 글로우 쿠션</b>."},{"e":"🧣","t":"겨울 보온·수면 (누누 픽)","ids":["nunu_kotatsu","yt2_mediqtto","nunu_bakune","d_megurism","b_gorilla","s3_perorin_wakan","bg_azuki_arm","s3_salonpas_ae","s3_netsusama","yt_kyusoku","yt3_netsusama_eyemask","th_montbell","bb_nitori_roller"],"pick":"피클의 선택 — <b>발 시림 = 오카모토 마루데 코타츠 양말</b>(누누 ⭕⭕⭕ 강추), <b>여행 후 다리 붓기·피로 = 메디큐토 자면서 신는 압박스타킹</b>(아린 ⭕ — 휴족시간 대체), <b>목 건조 = 노도누루 젖은 마스크</b>(누누 ⭕), <b>눈 피로 = 메구리즘</b>(가성비) 또는 <b>BAKUNE 아이마스크</b>(후쿠오카 경유 시). ⚠️ <b>휴족시간은 아린 ❌</b>('일회용·가성비↓'), <b>네츠사마 젤 아이마스크는 헤블 ❌</b>('눈 위에 파스, 너무 차갑고 금방 떨어짐').","warn":["yt_kyusoku","yt3_netsusama_eyemask"]},{"e":"🚽","t":"화장실·탈취","ids":["ex_cx_kobayashi_drop","p_cosotto","p_sawaday","tt_osudake_vape","b_anpanman"],"pick":"피클의 선택 — <b>한두 방울 = 고바야시 1滴 소취겐</b>(coxlus '최고 — 내가 쓰고 바로 들어와도 걱정 없음'). <b>볼일 후 = 코소토 미스트</b>(돈키 똥템보다 낫다는 평), <b>은은한 방향 = 사와데</b>."},{"e":"🏠","t":"생활용품","ids":["sh_saran","sh_look_kun","ex_cx_kabeppy","so_curel_bathmilk","so_onpo_mori","so_matsukiyo_yakusou","yt2_laundrin_mist","yt2_bath_roman","yt2_skin_vape","x_facetowel","s3_panda_towel","b_careleaves","v2_parasol","v2_delfonics","v2_kurutoga","tt_montbell_wallet","bb_feiler_neko","v1_usuhari"],"pick":"피클의 선택 — <b>사란랩 = '여덟 통째 쓸 정도' 픽</b>(가볍고 안 찢어짐), <b>욕실 곰팡이 = 룩 훈연제</b>(두 달에 한 번 피우면 핑크 물때까지), <b>밀대 세워두기 = 카베피 MAX</b>."},{"e":"🍳","t":"주방·세정","ids":["sh_utamaro_cleaner","ex_cx_marna_paddle","sh_kamenoko","bg_quickle_homereset","bg_kitchen_magiclin","sh_kyukutto","bg_kyukutto_clear"],"pick":"피클의 선택 — <b>만능 클리너 = 우타마로 클리너</b>(누누 ⭕⭕⭕, 중성인데 기름때·물때 강함), <b>밥주걱 = MARNA 극 밥주걱</b>(누누 ⭕⭕⭕), <b>주방세제 = 큐큐토</b>(짜서 쓰는 타입, 거품·헹굼 빨라 물절약). ⚠️ <b>큐큐토 CLEAR 거품 스프레이는 누누 ❌❌❌</b> — 일반 큐큐토와 다른 제품이니 헷갈리지 마세요.","warn":["bg_kyukutto_clear"]},{"e":"⚡","t":"피로회복·영양제 (약사 픽 vs 유명템)","ids":["yt3_hepalyze","yt_kyoleopin_w","yt3_chondroitin","yt_crema_exp","yt_alinamin_ex","yt2_dhc_ukon","yt3_uha_nmn10000","p3_yunker","yt2_ukon_chikara","yt2_mukumi_lemon","bb_aojiru","yt_bofutsushosan"],"pick":"피클의 선택 — <b>술 마시는 날 = 헤파리제 플러스 II</b>(대휘 추천 NO.1 '달고 사는' 간 영양제), <b>일본인 실제 최애 = 키요레오핀 w</b>(약사 1픽, 숙성 마늘+비타민), <b>부모님 관절 선물 = 콘드로이친 ZS정</b>(대휘 효도템 1픽), <b>눈·어깨·허리 피로 가성비 = 크레마에이스 EXP</b>(아리나민 EX와 성분 100% 동일한 반값).","warn":[]},{"e":"🧺","t":"세탁비즈·젤볼·유연제","ids":["p3_lenor_jewel","p3_ariel","p3_bold","p3_laundrin_camomile","p3_lenor_audlux","p3_laundrin_greentea","p_laurier","t1_sarasaty","n_shimitore"],"pick":"피클의 선택 — <b>향만 더하고 싶으면 레노아 아로마쥴 향기비즈</b>(평소 세제·유연제에 같이), <b>하나로 끝 = 아리에르 바이오사이언스 젤볼 4D</b>(세정+항균+실내건조 향, 12개 470엔), <b>향+유연제 = 볼드 젤볼 4D</b>, <b>섬유유연제는 랜드린 카모마일 티</b>(@cona_anoco 픽). ⚠️ <b>우타마로 세탁비누는 누누 ❌</b> — 얼룩 세탁은 어택 ZERO 스틱이 실사용 1픽.","warn":["sh_utamaro_soap"]},{"e":"🧺","t":"세탁·얼룩","ids":["ex_cx_attack_zero","sh_utamaro_soap"],"pick":"피클의 선택 — <b>계량 없이 툭 = 어택 ZERO 퍼펙트 스틱</b>(coxlus 실사용 추천). ⚠️ <b>우타마로 세탁비누는 누누 ❌</b>('글쎄·돈값할까') — 목깃·흰옷 얼룩용으로만 쓰고 주력은 어택 ZERO.","warn":["sh_utamaro_soap"]},{"e":"🎀","t":"캐릭터·선물 잡화","ids":["t1_chiikawa_tin","t1_cake_tin","m_sanrio_puff","d_sanrio_coin","p_sanrio_bath","p_spinns","rb_iittala_mug"],"pick":"피클의 선택 — <b>3~4천원대 실용 선물 = 산리오 쿠션 퍼프</b>, <b>과자 들은 틴케이스 = 치이카와/케이크</b>, <b>동전지갑 = 다이소 산리오</b>, <b>배쓰밤 = 다이소</b>, <b>가방·잡화는 스핀즈</b>(후쿠오카)."},{"e":"🥘","t":"다시·육수 (명품 카야노야 vs 가성비)","ids":["tt_kayanoya","x_umami_dashi"],"pick":"피클의 선택 — <b>선물용·깊은 국물 요리 = 카야노야 아고다시</b>(구운 날치+가쓰오+다시마 4종 배합 명품 티백, 2,268엔), <b>가성비 국물요리 = 돈키호테 우마미 다시팩</b>(36봉 598엔 황금 대용량), <b>파스타·감칠맛 = 칼디 시지미 조개 스프</b>."},{"e":"🤧","t":"코막힘·목 건조","ids":["yt3_nazal_lavender","nunu_nodonuru","yt_ryukakusan","yt3_nodonuru_spray"],"pick":"피클의 선택 — <b>코막힘 = 나자르 스프레이 라벤더</b>(헤블 '자극이 덜해 다섯 개째 재구매'), <b>목 건조·기침 = 노도누루 젖은 마스크</b>(자기 전 10시간), <b>목 칼칼 = 류카쿠산 노도스킷리</b>. ⚠️ <b>노도누루 스프레이B는 대휘 ❌</b>('목 통증에 뚜렷한 효과 못 느낌, 국내 목앤이 낫다').","warn":["yt3_nodonuru_spray"]},{"e":"🦶","t":"발·힙 케어","ids":["yt3_butenarock_soap","tt_namerakato","d_pelican","th_footsup","so_inouenohaha_kairo"],"pick":"피클의 선택 — <b>발 냄새·무좀 예방 = 부테나로크Vα 발 씻는 비누</b>(무향 약용, 승무원 픽), <b>발뒤꿈치 갈라짐 = 나메라카카토 보습 스틱</b>, <b>엉덩이 각질 = 펠리칸 恋するおしり 힙케어 소프</b>(제니 템, 호불호 있음).","warn":[]},{"e":"🥃","t":"주류·사케 (위탁수하물)","ids":["yt3_kakubin","f_dassai"],"pick":"피클의 선택 — <b>하이볼용 = 산토리 가쿠빈 700ml</b>(한국보다 저렴, 돈키 주류 코너), <b>선물·냉장 = 닷사이 준마이 다이긴죠 23</b>. 액체는 기내 반입 불가 — 위탁수하물 2L·면세 한도 확인."},{"e":"🚿","t":"입욕제·발한","ids":["ig4_bakkanto","ig4_germanium","ig4_yolu_bath","s3_bathclin_14","s3_kitty_magma","bg_tsumura_bush"],"pick":"피클의 선택 — <b>여행 첫날 피로 = 폭한탕 + 게르마바스 白湯</b>(📸 @may._.mew \"이 조합 하고 피로가 싹\"), <b>향으로 고르면 YOLU 카무 나이트</b>(라벤더 계열, 낱개라 쟁여오기 좋음)."},{"e":"💇","t":"앞머리 정리 스틱","ids":["ig4_andhoney_stick","ig4_ululis_stick"],"pick":"피클의 선택 — <b>앤허니 前髪マスチックステイック 4.0</b>(📸 @karen_kkultip \"10통째 쓰는 중\", 자연스럽게 정리). ⚠️ <b>울리스 앞머리 스틱은 액이 과하게 나와 굳는다는 ❌</b> — 사지 마세요.","warn":["ig4_ululis_stick"]},{"e":"🔴","t":"등·데콜테 여드름","ids":["ig4_senacure","tt_acnes25"],"pick":"피클의 선택 — <b>이미 올라온 등드름을 잡으려면 세나큐아 메디컬 스프레이</b>(제2류 의약품, 살리실산 0.5%+알란토인, 📸 @may._.mew \"쓰고 다 사라짐\"), <b>예방·진정 스프레이는 액네스25</b>(로토). 둘은 역할이 달라 같이 써도 됩니다."},{"e":"🖋","t":"아이브로우","ids":["ig4_excel_brow","bb_cezanne_brow08","cuxli_kate_brow","rb_romnd_browcara"],"pick":"피클의 선택 — <b>파우더+펜슬 3in1 = 엑셀 파우더&펜슬 아이브로우 EX</b>(📸 @may._.mew), <b>0.02mm 초세심 = 세잔느 08 비터 그레쥬</b>. 눈썹 결을 살리려면 엑셀, 한 올씩 그리려면 세잔느."},{"e":"🎨","t":"쉐이딩·컨투어","ids":["ig4_sheglam_contour","ig4_judydoll_shade"],"pick":"피클의 선택 — <b>리퀴드로 자연스럽게 = 시글램 리퀴드 컨투어 Stone</b>(📸 @may._.mew), <b>팔레트로 음영+눈썹 한 번에 = 주디돌 쉐이딩 팔레트 01 웜브라운</b>. 둘 다 돈키호테 취급 매장에서 확인."},{"e":"🛁","t":"바디 스크럽·샤워 (러쉬는 오이타·후쿠오카 텐진)","ids":["ig4_lush_scrub","ig4_lush_shower","so_dove_scrub","nc_biore_handsoap"],"pick":"피클의 선택 — <b>러쉬는 벳푸에 없어요. 오이타역 아뮤플라자 2F LUSH(10:00~20:00)에서 사면 됩니다</b> — <b>럽 럽 럽 보디 스크럽 300g(3,080엔)</b>은 한국 35,000원 대비 절반 이하, <b>로드 오브 미스룰 샤워 젤 100g(1,400엔)</b>은 한국 22,000원. <b>돈키에서 바로 집어오는 가성비 = 도브 크리미 스크럽 사쿠라</b>(600엔 · 한국 10,500원). 액체류는 위탁수하물로.","warn":[]},{"e":"👗","t":"스트레이트 체형 옷 — 유니클로 (일본 가성비 19종)","ids":["uq_cashmere_vneck","uq_fleece_jacket","uq_barrel_pants","uq_merino_henley","uq_smooth_cotton_crew","uq_sweat_halfzip","uq_soft_rib_crew","uq_heattech_uneck8","uq_washable_vneck","uq_merino_rib_turtle","uq_furry_fleece_fullzip","uq_warm_easy_pants","uq_brushed_wide_herringbone","uq_heattech_mittens","uq_sheer_tee","uq_hooded_rib","uq_pufftech_vest","uq_washable_pants","uq_room_socks"],"pick":"피클의 선택 — <b>하나만 사면 플러피 캐시미어 V넥 스웨터</b>(두 영상 모두 앞자리, 149,000원 → 12,900엔), <b>아우터는 플리스 재킷</b>(짧은 기장·스탠드 칼라로 상체 부피 억제), <b>하의는 브러시드 저지 배럴 레그 팬츠</b>(배럴 라인으로 I라인), <b>니트는 메리노 헨리넥·스무드 코튼 크루넥</b>(오픈 칼라·셋인 슬리브), <b>이너는 소프트 립 T·히트텍 U넥 8부</b>. 19종 모두 한국 정가보다 일본이 10~61% 싸요(환율 ¥1=9원, 2026.12.14 공식몰 기준)."},{"e":"👗","t":"스트레이트 체형 옷 — GU (벳푸 유메타운 2F·후쿠오카 미나 텐진 3F)","ids":["gu_fg_vcardigan","gu_fakeleather_baby","gu_pencil_skirt","gu_swearlike_oversize","gu_frill_blouse","gu_ribbon_cardigan","gu_satin_camisole","gu_puffy_polo_cardigan","gu_soft_sheer_cardigan","gu_soft_sheer_crew","tt_gu_pajama","gu_ballet","gu_dumpling","gu_moccasin","gu_pants","gu_skirt","x_gu_shorts","x_gu_drape_t"],"pick":"피클의 선택 — <b>하나만 사면 GU 파인게이지 V넥 카디건</b>(얇은 게이지·V넥으로 상체 부피 최소), <b>아우터는 페이크레더 베이비 재킷</b>(짧은 기장+하리), <b>하의는 페이크레더 펜슬 스커트</b>(I라인). <b>한국 GU 코너와 겹치는 3종</b>(파피 폴로 카디건·소프트 시어 카디건·크루넥 T)은 일본이 3,000~5,300원 싸서 넣었어요 — 차액은 작지만 여행 중에 같이 사기 좋습니다."},{"e":"🍞","t":"칼디 스프레드·소스","ids":["kd_truffle_mayo","kd_belgian_potato","kd_ao_ninniku_rayu","kd_iburigakko_tartar","kd_curry_pan","t1_kaldi_spread","t1_kaldi_cabbage","kd_moheji_noributter","t1_kaldi_clam","kd_asazuke_umi","th_teba","kd_prosciutto"],"pick":"피클의 선택 — 빵·밥에 바로 쓰는 <b>칼디 퀸아망 스프레드</b>(우유맛·커피맛), 샐러드엔 <b>양배추 우마타레</b>, 구운 고기엔 <b>이부리가코 타르타르</b>. 매운맛 하나만 고르면 <b>아오이 닌니쿠 라유(청고추)</b>, 감자튀김엔 <b>벨기에 포테이토 딥소스</b>·<b>트러플 향 마요</b>. 다 367~550엔대라 두세 개 골라도 부담 없어요. 액체류는 위탁수하물!","warn":[]},{"e":"🍫","t":"칼디 과자·초콜릿","ids":["kd_choco_creams","kd_nougatelli","kd_speculoos_poppetjes","kd_maromash","kd_milka_bubbly","ex_qz_gavarni","ex_qz_shio_kenpi","ex_qz_yaki_edamame","ex_qz_ore_shiitake","ex_qz_captain_danny"],"pick":"피클의 선택 — 선물·기념품은 <b>칼디 초콜릿 크림즈(바닐라 100g)</b>, 커피 곁들임은 <b>누가텔리 쿠키</b>·<b>스페큘루스 미니돌</b>, 맥주 안주는 <b>야키에다마메(발효버터 소금)</b>·<b>시오켄피</b>. 마시멜로는 <b>마로마시 더블 초콜릿</b>, 초콜릿 과자는 <b>밀카 버블리</b>가 무난해요. 220~969엔대."},{"e":"🍰","t":"칼디 디저트·간편식","ids":["kd_strawberry_can","kd_montblanc_whip","kd_cinnamon_roll","kd_sunsqueeze_grapefruit","kd_honey_umedama","kd_clam_chowder","kd_saba_mizuni","kd_meatloaf"],"pick":"피클의 선택 — 바로 먹는 디저트는 <b>딸기 쇼트케이크 통조림(949엔)</b>·<b>몽블랑 휩크림</b>, 빵은 <b>시나몬롤(345엔)</b>, 짭짤한 한 끼는 <b>클램차우더 컵수프(278엔)</b>·<b>사바 미즈니</b>. ⚠️ 미트로프는 냉장이라 반입 불가."},{"e":"🧈","t":"버터·유제품 (빵에 발라 먹기)","ids":["th_yukijirushi","th_butter_can"],"pick":"피클의 선택 — <b>편의점·마트 어디서나 = 설인 홋카이도 버터</b>(가염 추천·미니팩 8개입이 편함), <b>선물·기념품 = 홋카이도缶버터</b>(개봉 전 실온 보관 OK, 황금 캔)","warn":[]},{"e":"🧺","t":"무인양품 (토키와 벳푸 1F·캐널시티 하카타)","ids":["th_muji_potato","th_muji_baum","th_muji_scalp","x26_muji_slipper","n_muji"],"pick":"피클의 선택 — <b>술안주·파티 = 로디드 포테이토 프라이의 소스</b>(감자만 있으면 완성), <b>선물 = 바나나 바움쿠헨</b>(¥190), <b>샴푸할 때 = 실리콘 두피 브러시</b>","warn":[]},{"e":"🪥","t":"칫솔·치약·구강 관리","ids":["x_toothbrush","bg_clinica_brush","p3_cleandental","yt_apagard","yt_shumitect","bg_concool_gelcoat","bg_dentalpro_floss","b_mintia"],"pick":"피클의 선택 — <b>칫솔 하나만 바꿔도 잇몸이 편해짐 = 기적의 칫솔(HaRENO!)</b> 또는 <b>라이온 크리니카 4열 초슬림</b>. <b>치아 미백·재광화 = 아파가드 프리미오</b>(mHAP), <b>시린 이·치주병 = 슈미테크토</b>(고불소 1450ppm), <b>입 냄새 대비 = 민티아</b>. 치약은 클린덴탈·콘쿨 젤코트, 치실은 덴탈프로 치실픽."},{"e":"☕","t":"칼디 커피·음료","ids":["tt_kaldi_cafemocha","tt_kaldi_waterdrip"],"pick":"피클의 선택 — <b>아침 한 잔은 무당 포션 커피</b>(18g×10, 파란 봉지), <b>달콤한 쪽은 카페모카</b>(10개입), <b>여름엔 워터드립 콜드브루</b>(4개입). 전부 칼디 PB라 벳푸 유메타운 1F·후쿠오카 텐진 지하상가에서."},{"e":"🧴","t":"베이스·컨실러·파운데이션","ids":["m_maybelline","so_maquillage_liquid","ex_mk_cezanne_concealer","bg_cezanne_concealer"],"pick":"피클의 선택 — <b>지속력 파운데이션 = 메이블린 수퍼스테이 N10</b>(한국보다 저렴), <b>얇고 결 좋은 리퀴드 = 마키아쥬 에센스 리퀴드 EX</b>, <b>다크서클·팔자주름 커버 = 세잔느 메리하리 컨실러</b>, <b>모공 커버 = 세잔느 모공리스 컨실러</b>. 프라이머는 코세 메이크킵으로 먼저 잡고."}];
-
-let cmMode = "shop";
-function isDone(id) { return localStorage.getItem("bp_done_" + id) === "1"; }
-function toggleDone(id) {
-  localStorage.setItem("bp_done_" + id, isDone(id) ? "0" : "1");
-  render(); renderBasket();
-}
-function basketItems() { return getAllItems().filter(it => isBought(it.id)); }
-let basketClearArm = false;
-function armBasketClear() { basketClearArm = true; renderBasket(); }
-function cancelBasketClear() { basketClearArm = false; renderBasket(); }
-function clearBasketAll() {
-  getAllItems().forEach(it => {
-    localStorage.removeItem("bp_bought_" + it.id);
-    localStorage.removeItem("bp_done_" + it.id);
-  });
-  basketClearArm = false;
-  renderBasket();
-  render();
-  updateBasketCount();
-}
-function updateBasketCount() {
-  const el = document.getElementById("basket-n");
-  if (el) el.textContent = "(" + basketItems().filter(it => !isDone(it.id)).length + ")";
-}
-const STORE_LABEL = { donki: "🐧 돈키호테", drug: "💊 드럭스토어", mart: "🛒 마트", dept: "🏬 백화점·로프트", daiso: "💯 다이소", muji: "🧺 무인양품", kaldi: "☕ 칼디", cvs: "🏪 편의점", gu: "👕 GU (유메타운 2F)", uniqlo: "🧵 유니클로 (유메타운 3F)", other: "✈️ 기타·공항·온천" };
-function basketRow(it, done) {
-  const qty = getQty(it.id), sum = (it.price || 0) * qty;
-  return `
-    <div class="cmp-row ${done ? 'done-row' : ''}">
-      <div class="cmp-thumb" onclick="zoomPhoto('${it.id}')">${cmpThumb(it)}</div>
-      <div class="cmp-body">
-        <p class="cmp-name">${it.name}</p>
-        <div class="cmp-meta">${qty}개 · ${sum.toLocaleString()}엔 (약 ${Math.round(sum*JPY_TO_KRW).toLocaleString()}원)</div>
-        <div class="cmp-meta">♨️ ${bpLine(it)}</div>
-        <div class="cmp-meta">✈️ ${it.fk || "확인 필요"}</div>
-      </div>
-      <div style="text-align:right;">
-        ${done
-          ? `<button class="mini-btn" onclick="toggleDone('${it.id}')">되돌리기</button>`
-          : `<button class="mini-btn done" onclick="toggleDone('${it.id}')">구매 완료 ✓</button>
-             <br><button class="mini-btn" onclick="toggleBought('${it.id}')">빼기</button>`}
-      </div>
-    </div>`;
-}
-function renderBasket() {
-  const box = document.getElementById("basket-view");
-  const all = basketItems();
-  const todo = all.filter(it => !isDone(it.id));
-  const done = all.filter(it => isDone(it.id));
-  const total = todo.reduce((s, it) => s + (it.price || 0) * getQty(it.id), 0);
-  const doneTotal = done.reduce((s, it) => s + (it.price || 0) * getQty(it.id), 0);
-
-  if (!all.length) {
-    box.innerHTML = `<div class="basket-empty">아직 담은 게 없어요.<br>카드나 비교·추천 탭에서 <strong>살 것 체크</strong>를 누르면 여기 모여요 🧺</div>`;
-    updateBasketCount(); return;
-  }
-  let html = `
-    ${basketClearArm
-      ? `<div class="basket-tools"><div class="confirm-row">정말 ${all.length}개 모두 바구니에서 뺄까요?
-           <button class="mini-btn danger" onclick="clearBasketAll()">전체 비우기</button>
-           <button class="mini-btn" onclick="cancelBasketClear()">취소</button></div></div>`
-      : `<div class="basket-tools"><button class="mini-btn danger" onclick="armBasketClear()">🧺 장바구니 전체 비우기</button></div>`}
-    <div class="basket-sum">
-      <div class="row"><span class="sub">담은 품목</span><span class="big">${todo.length}개</span></div>
-      <div class="row" style="margin-top:6px;"><span class="sub">예상 총액</span>
-        <span><span class="big">¥${total.toLocaleString()}</span>
-        <span class="sub"> · 약 ${Math.round(total*JPY_TO_KRW).toLocaleString()}원</span></span></div>
-      ${done.length ? `<div class="row" style="margin-top:6px;"><span class="sub">구매 완료 ${done.length}개</span><span class="sub">¥${doneTotal.toLocaleString()}</span></div>` : ""}
-    </div>`;
-
-  const groups = {};
-  todo.forEach(it => {
-    const key = (it.storeTypes && it.storeTypes[0]) || "other";
-    (groups[key] = groups[key] || []).push(it);
-  });
-  Object.keys(groups).forEach(k => {
-    html += `<div class="basket-store">${STORE_LABEL[k] || "기타"} · ${groups[k].length}개</div>`;
-    html += `<section class="cmp">${groups[k].map(it => basketRow(it, false)).join("")}</section>`;
-  });
-  if (done.length) {
-    html += `<div class="basket-store">✅ 구매 완료 · ${done.length}개</div>`;
-    html += `<section class="cmp">${done.map(it => basketRow(it, true)).join("")}</section>`;
-  }
-  box.innerHTML = html;
-  updateBasketCount();
-}
-
-function cmpThumb(it) {
-  if (it.image) return `<img src="${it.image}" alt="">`;
-  if (it.sheet) return `<div style="width:100%;height:100%;${sheetBg(it.sheet, it.pos)}"></div>`;
-  return "🛍️";
-}
-const RANK_BADGE = ["🥇 1위", "🥈 2위", "🥉 3위"];
-function rankBadge(g, id, idx) {
-  if (idx < 0 || (g.warn || []).indexOf(id) >= 0) return '<span class="rank-badge warn">⚠️ 비추/참고</span>';
-  const cls = idx === 0 ? ' rank-badge r1' : (idx < 3 ? ' rank-badge r123' : ' rank-badge');
-  const txt = RANK_BADGE[idx] || (idx + 1) + '위';
-  return '<span class="' + cls + '">' + txt + '</span>';
-}
-let cmpFilter = "all";
-try { const sv = sessionStorage.getItem("bp_cmp_filter"); if (sv) cmpFilter = sv; } catch (e) {}
-function setCmpFilter(v) {
-  cmpFilter = v;
-  try { sessionStorage.setItem("bp_cmp_filter", v); } catch (e) {}
-  renderCmpGroups();
-}
-function cmpGroupData(all) {
-  return CMP_GROUPS.map((g, gi) => {
-    const rows = g.ids.map((id, idx) => {
-      const it = all.find(x => x.id === id);
-      return it ? { id: id, idx: idx, it: it } : null;
-    }).filter(Boolean);
-    return { g: g, gi: gi, rows: rows };
-  }).filter(o => o.rows.length);
-}
-function renderCmpFilter(groups) {
-  const bar = document.getElementById("cmp-filter-bar");
-  if (!bar) return;
-  if (cmpFilter !== "all" && !groups.some(o => String(o.gi) === cmpFilter)) cmpFilter = "all";
-  const opts = groups.map(o =>
-    `<option value="${o.gi}"${String(o.gi) === cmpFilter ? " selected" : ""}>${o.g.e} ${o.g.t} · ${o.rows.length}종</option>`
-  ).join("");
-  bar.innerHTML = `
-    <div class="cmp-filter">
-      <div class="cmp-filter-top"><span>⚖️ 보고 싶은 그룹만 골라 보기</span><span class="cmp-filter-count">${groups.length}개 그룹</span></div>
-      <div class="cmp-select-wrap">
-        <select id="cmp-select" class="cmp-select" onchange="setCmpFilter(this.value)" aria-label="비교·추천 그룹 선택">
-          <option value="all"${cmpFilter === "all" ? " selected" : ""}>전체 보기 (${groups.length}개 그룹)</option>${opts}
-        </select>
-      </div>
-    </div>`;
-}
-function renderCmpGroups() {
-  const all = getAllItems();
-  const groups = cmpGroupData(all);
-  renderCmpFilter(groups);
-  const box = document.getElementById("cmp-groups");
-  if (!box) return;
-  const shown = cmpFilter === "all" ? groups : groups.filter(o => String(o.gi) === cmpFilter);
-  const head = '<div class="cmp-legend">🥇 추천 순위대로 정렬했어요 — 위에서부터 고르면 됩니다. <b>⚠️ 비추/참고</b>는 각 그룹 맨 아래.</div>';
-  box.innerHTML = head + shown.map(o => {
-    const g = o.g;
-    // 비추·참고는 각 그룹 맨 아래로 내리고, 순위 번호는 추천 품목만 1,2,3…으로 매긴다
-    const prepared = o.rows.map(r => ({
-      r: r,
-      isWarn: (g.warn || []).indexOf(r.id) >= 0 || isNo(r.it)
-    }));
-    prepared.sort((a, b) => (a.isWarn === b.isWarn) ? 0 : (a.isWarn ? 1 : -1));
-    let rankN = 0;
-    const rows = prepared.map(p => {
-      const it = p.r.it, id = p.r.id;
-      const bought = isBought(it.id);
-      const isWarn = p.isWarn;
-      const idx = isWarn ? -1 : rankN++;
-      return `
-        <div class="cmp-row${isWarn ? ' warn-row' : ''}">
-          <div class="cmp-thumb" onclick="zoomPhoto('${it.id}')">${cmpThumb(it)}</div>
-          <div class="cmp-body">
-            <p class="cmp-name">${rankBadge(g, id, idx)} ${it.name}</p>
-            <div class="cmp-meta">${it.desc || ""}</div>
-            ${it.kr ? `<div class="kr-badge" style="margin-top:4px;">🇰🇷 ${it.kr}</div>` : ""}
-            <div class="cmp-meta" style="margin-top:2px;">♨️ ${bpLine(it)}</div>
-            <div class="cmp-meta">✈️ ${it.fk || "확인 필요"}</div>
-          </div>
-          <div style="text-align:right;">
-            <div class="cmp-price">¥${(it.price||0).toLocaleString()}</div>
-            <button class="cmp-pick-btn ${bought?'bought':''}" onclick="toggleBought('${it.id}')" style="margin-top:6px;">${bought?'담았어요 ✓':'살 것 체크'}</button>
-          </div>
-        </div>`;
-    }).join("");
-    return `<section class="cmp"><h2>${g.e} ${g.t}</h2><div class="pick">${g.pick}</div>${rows}</section>`;
-  }).join("");
-}
-function renderCompare() {
-  renderCmpGroups();
-}
-
-document.getElementById("mode-seg").addEventListener("click", e => {
-  const b = e.target.closest("button"); if (!b) return;
-  cmMode = b.dataset.mode;
-  document.querySelectorAll("#mode-seg button").forEach(x => x.classList.toggle("on", x.dataset.mode === cmMode));
-  document.getElementById("shop-view").style.display = cmMode === "shop" ? "" : "none";
-  document.getElementById("compare-view").style.display = cmMode === "compare" ? "" : "none";
-  document.getElementById("basket-view").style.display = cmMode === "basket" ? "" : "none";
-  if (cmMode === "compare") renderCompare();
-  if (cmMode === "basket") renderBasket();
+  clearTimeout(qTimer);
+  qTimer = setTimeout(() => { renderShop(); scrollToResults(); }, 120);
 });
+searchInput.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); searchInput.blur(); } });
 
-render();
+// 시트 (필터·정렬·추가)
+let openSheetEl = null, lastFocus = null;
+function renderFilterSheet() {
+  const base = getAllItems().filter(it => cityOk(it, state.city) && matchQuery(it));
+  const opt = (kind, k, label, n, on) =>
+    `<button type="button" class="opt" role="radio" aria-checked="${on}" data-act="${kind}" data-v="${k}"${n === 0 && !on ? " disabled" : ""}>${label}<span class="n num">${n}</span></button>`;
+  $("#f-stores").innerHTML = [["all", "전체"], ...STORES].map(([k, l]) =>
+    opt("store", k, l, base.filter(it => catOk(it, state.cat) && storeOk(it, k)).length, state.store === k)).join("");
+  $("#f-cats").innerHTML = [["all", "전체"], ...CATS].map(([k, l]) =>
+    opt("cat", k, l, base.filter(it => storeOk(it, state.store) && catOk(it, k)).length, state.cat === k)).join("");
+  $("#f-apply").textContent = `${shopList().length.toLocaleString()}개 보기`;
+}
+function renderSortSheet() {
+  $("#sort-list").innerHTML = SORTS.map(([k, l, d]) =>
+    `<button type="button" class="radio" role="radio" aria-checked="${state.sort === k}" data-act="sort" data-v="${k}"><span>${l}${d ? `<small>${d}</small>` : ""}</span>${ico("check")}</button>`).join("");
+}
+function openSheet(name) {
+  if (openSheetEl) closeSheet(true);
+  const el = $("#sheet-" + name);
+  if (!el) return;
+  if (name === "filter") renderFilterSheet();
+  if (name === "sort") renderSortSheet();
+  lastFocus = document.activeElement;
+  el.classList.add("open");
+  el.setAttribute("aria-hidden", "false");
+  $("#scrim").classList.add("open");
+  document.documentElement.classList.add("lock");
+  openSheetEl = el;
+  setTimeout(() => el.focus({ preventScroll: true }), 30);
+}
+function closeSheet(silent) {
+  if (!openSheetEl) return;
+  openSheetEl.classList.remove("open");
+  openSheetEl.setAttribute("aria-hidden", "true");
+  $("#scrim").classList.remove("open");
+  document.documentElement.classList.remove("lock");
+  openSheetEl = null;
+  if (!silent && lastFocus && document.contains(lastFocus)) lastFocus.focus({ preventScroll: true });
+}
+
+// 사진 크게 보기
+function zoomPhoto(id) {
+  const it = itemById(id);
+  if (!it) return;
+  const box = $("#zoom-img");
+  box.innerHTML = "";
+  box.style.cssText = "";
+  if (it.image) box.innerHTML = `<img src="${esc(it.image)}" alt="">`;
+  else if (it.sheet) box.style.cssText = sheetBg(sheetUrl(it.sheet), it.pos);
+  $("#zoom-cap").innerHTML = esc(it.name) + (it.jp ? `<span class="zjp" lang="ja">${esc(it.jp)}</span>` : "");
+  $("#zoom").classList.add("open");
+}
+function closeZoom() { $("#zoom").classList.remove("open"); }
+
+// 직접 추가 — 사진은 640px로 줄여서 저장 (폰 저장 공간이 넘치지 않게)
+function shrinkImage(file) {
+  return new Promise(resolve => {
+    const reader = new FileReader();
+    reader.onerror = () => resolve("");
+    reader.onload = () => {
+      const src = reader.result, img = new Image();
+      img.onload = () => {
+        try {
+          const scale = Math.min(1, 640 / Math.max(img.width, img.height));
+          const c = document.createElement("canvas");
+          c.width = Math.round(img.width * scale);
+          c.height = Math.round(img.height * scale);
+          c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+          resolve(c.toDataURL("image/jpeg", 0.82));
+        } catch (e) { resolve(src); }
+      };
+      img.onerror = () => resolve(src);
+      img.src = src;
+    };
+    reader.readAsDataURL(file);
+  });
+}
+async function saveItem() {
+  const name = $("#f-name").value.trim();
+  if (!name) { $("#f-err").hidden = false; $("#f-name").focus(); return; }
+  $("#f-err").hidden = true;
+  const cat = $("#f-cat").value;
+  const storeType = $("#f-store-type").value;
+  const store = $("#f-store").value.trim() || "벳푸 시내 매장";
+  const price = Number($("#f-price").value) || 0;
+  const desc = $("#f-desc").value.trim() || "";
+  const fileInput = $("#f-file");
+  const image = (fileInput.files && fileInput.files[0]) ? await shrinkImage(fileInput.files[0]) : "";
+  const arr = getCustomItems();
+  arr.push({
+    id: "c_" + Date.now(),
+    cat, catLabel: CAT_LABELS[cat],
+    storeTypes: [storeType],
+    store, name, price, desc,
+    brand: "", fk: "확인 필요", bpOff: false,
+    image: image || ""
+  });
+  const saved = sset("bp_custom", JSON.stringify(arr));
+  ["#f-name", "#f-store", "#f-price", "#f-desc"].forEach(s => { $(s).value = ""; });
+  fileInput.value = "";
+  invalidateItems();
+  closeSheet();
+  rerenderCurrent();
+  toast(saved ? `‘${name}’ 추가했어요` : `‘${name}’ 추가했어요 · 저장 공간이 부족해 이번 접속 동안만 보여요`);
+}
+function deleteCustom(id, btn) {
+  if (btn.dataset.armed !== "1") {
+    btn.dataset.armed = "1";
+    btn.textContent = "한 번 더 누르면 삭제";
+    clearTimeout(btn._t);
+    btn._t = setTimeout(() => { btn.dataset.armed = ""; btn.textContent = "삭제"; }, 3000);
+    return;
+  }
+  sset("bp_custom", JSON.stringify(getCustomItems().filter(x => x.id !== id)));
+  ["bp_bought_", "bp_qty_", "bp_done_"].forEach(p => sdel(p + id));
+  state.open.forEach(k => { if (k.endsWith(":" + id)) state.open.delete(k); });
+  invalidateItems();
+  rerenderCurrent();
+  toast("삭제했어요");
+}
+function clearBasketAll() {
+  getAllItems().forEach(it => { sdel("bp_bought_" + it.id); sdel("bp_done_" + it.id); });
+  state.clearArm = false;
+  renderBasket();
+  updateReceipt(false);
+}
+let toastTimer = 0;
+function toast(msg) {
+  const t = $("#toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove("show"), 2600);
+}
+
+// 모든 버튼은 여기서 처리 (data-act)
+document.addEventListener("click", e => {
+  const el = e.target.closest("[data-act]");
+  if (!el || el.disabled) return;
+  const id = el.dataset.id, v = el.dataset.v;
+  switch (el.dataset.act) {
+    case "pick": togglePick(id); break;
+    case "more": toggleMore(el); break;
+    case "zoom": zoomPhoto(id); break;
+    case "zoom-close": closeZoom(); break;
+    case "qty": changeQty(id, Number(el.dataset.d)); break;
+    case "done": toggleDone(id); break;
+    case "del": deleteCustom(id, el); break;
+    case "city": setCity(v); break;
+    case "store": setFilter("store", v); break;
+    case "cat": setFilter("cat", v); break;
+    case "sort": setSort(v); break;
+    case "clear": setFilter(el.dataset.k, "all"); break;
+    case "reset-filters": resetFilters(); break;
+    case "mode": closeSheet(true); setMode(v); break;
+    case "open": openSheet(el.dataset.sheet); break;
+    case "close": closeSheet(); break;
+    case "search-clear": clearSearch(); break;
+    case "clear-arm": state.clearArm = true; renderBasket(); break;
+    case "clear-cancel": state.clearArm = false; renderBasket(); break;
+    case "clear-all": clearBasketAll(); break;
+    case "save-item": saveItem(); break;
+  }
+});
+document.addEventListener("keydown", e => {
+  if (e.key !== "Escape") return;
+  if ($("#zoom").classList.contains("open")) closeZoom();
+  else closeSheet();
+});
+$("#cmp-select").addEventListener("change", e => {
+  state.cmp = e.target.value;
+  ssset("bp_cmp_filter", state.cmp);
+  renderCompare();
+  const bar = $(".cmp-bar");
+  const top = bar.getBoundingClientRect().top + window.scrollY;
+  if (window.scrollY > top) window.scrollTo(0, top);
+});
+// 검색줄이 위에 붙으면 아래 그림자
+let scrollTick = false;
+function onScroll() {
+  const sb = $("#searchbar");
+  sb.classList.toggle("stuck", state.mode === "shop" && sb.getBoundingClientRect().top <= 0 && window.scrollY > 40);
+}
+window.addEventListener("scroll", () => {
+  if (scrollTick) return;
+  scrollTick = true;
+  requestAnimationFrame(() => { scrollTick = false; onScroll(); });
+}, { passive: true });
+
+syncSearchUI();
+setMode(state.mode, true);
 </script>
 </body>
 </html>
